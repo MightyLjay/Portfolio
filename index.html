@@ -1285,6 +1285,7 @@
       .project__links { margin-top: 1mm; gap: 0 5mm; }
       .project__links a { min-height: 0; font-weight: 500; font-size: 9pt; }
       .project__links a::after { content: " (" attr(href) ")"; }
+      .project__links a[data-print-url]::after { content: " (" attr(data-print-url) ")"; }
 
       .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm 10mm; }
       .skill-group { break-inside: avoid; }
@@ -1483,41 +1484,41 @@
           <li class="project" data-reveal>
             <div class="cover" aria-hidden="true">
               <div class="cover__band">No. 1</div>
-              <div class="cover__title"><span>[Project name 1]</span></div>
+              <div class="cover__title"><span>Docket</span></div>
               <div class="cover__band"><span class="cartouche">YN</span></div>
             </div>
             <div class="project__body">
-              <h3 class="project__title">[Project name 1]</h3>
-              <p class="project__lede lede">[Project 1: the problem it solves and who it is for, in one line.]</p>
+              <h3 class="project__title">Docket</h3>
+              <p class="project__lede lede">A private, offline-first kanban board: no account, no backend.</p>
               <dl class="project__facts">
                 <div>
                   <dt>Outcome</dt>
-                  <dd>[A number: users, load time, uptime, revenue or stars]</dd>
+                  <dd>Works offline after one visit. 129 automated checks, 0&nbsp;axe violations.</dd>
                 </div>
                 <div>
                   <dt>My role</dt>
-                  <dd>[e.g. Solo: design, build and deploy]</dd>
+                  <dd>[e.g. Solo: design, build and tests]</dd>
                 </div>
                 <div>
                   <dt>Built with</dt>
-                  <dd>[e.g. TypeScript, React, Vite, Playwright]</dd>
+                  <dd>JavaScript modules, IndexedDB, a service worker, BroadcastChannel.</dd>
                 </div>
                 <div class="span-all">
                   <dt>Hardest part</dt>
-                  <dd>[The hardest problem in project 1 and how you solved it, in one line.]</dd>
+                  <dd>Syncing tabs with no backend: one IndexedDB transaction per change.</dd>
                 </div>
               </dl>
               <ul class="project__links">
                 <li>
-                  <a class="link-icon" href="https://project-one.example/">
+                  <a class="link-icon" href="https://mightyljay.github.io/Docket/">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
-                    Live site<span class="visually-hidden">: [Project name 1]</span>
+                    Live site<span class="visually-hidden">: Docket</span>
                   </a>
                 </li>
                 <li>
-                  <a class="link-icon" href="https://github.com/YOUR-HANDLE/project-one">
+                  <a class="link-icon" href="https://github.com/MightyLjay/Docket">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg>
-                    Source code<span class="visually-hidden">: [Project name 1]</span>
+                    Source code<span class="visually-hidden">: Docket</span>
                   </a>
                 </li>
               </ul>
@@ -1921,6 +1922,12 @@
     window.addEventListener('beforeprint', revealAll);
 
     /* ---------- Download résumé = print to PDF ---------- */
+    // Project links print their address without the scheme, like the hero links, so a
+    // pair fits on one line and a relative link prints where it lives. A link can set a
+    // shorter data-print-url of its own.
+    forEach(document.querySelectorAll('.project__links a:not([data-print-url])'), function (a) {
+      a.setAttribute('data-print-url', a.href.replace(/^https?:\/\//, '').replace(/\/$/, ''));
+    });
     forEach(document.querySelectorAll('[data-action="print"]'), function (btn) {
       btn.addEventListener('click', function () {
         setMenu(false);

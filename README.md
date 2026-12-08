@@ -4,7 +4,7 @@ A one-page hiring site that is also the résumé. Everything lives in one file, 
 
 The page is styled like a mid-century paperback series called "The Non-Fiction Series". Navy bands open and close the page, the hero is a white cover, each project is a numbered book cover, skills read like a contents page, and a colophon closes the page.
 
-**Status (8 December 2026):** design, features and checks are done. All personal content is still placeholder text in `[square brackets]`, and the site is not hosted yet.
+**Status (8 December 2026):** design, features and checks are done, and project No. 1 is [Docket](https://github.com/MightyLjay/Docket), an offline-first kanban board built for this portfolio. Personal content is still placeholder text in `[square brackets]`, and the site is not hosted yet.
 
 ![Proof mode on the About section](proof-mode-preview.png)
 
@@ -101,6 +101,18 @@ The goal was to make an interviewer curious. The page now proves its own craft i
 - Keyboard flow, the `#proof` link, and live updates when the theme or window size changes.
 - The Impeccable detector reports 0 findings.
 
+### 3. Docket, project No. 1 (8 December 2026)
+
+The portfolio's first project, built to show front-end engineering an interviewer can check for themselves. It lives in its own public repository, [MightyLjay/Docket](https://github.com/MightyLjay/Docket), and is served from that repository's GitHub Pages at `https://mightyljay.github.io/Docket/` once Pages is switched on there (see "Host it" below). Its [README](https://github.com/MightyLjay/Docket#readme) covers running it, how it works and the tests.
+
+- **What it is.** A kanban board that works with no connection and no account. Changes are saved in the browser (IndexedDB), open tabs stay in step (BroadcastChannel), and after the first visit it runs offline from a service worker and can be installed as an app.
+- **The hook.** An "Under the hood" panel shows what is stored, what is cached, how many tabs are open and a journal of every change, so a reviewer can watch the offline and sync behaviour instead of taking a README's word for it.
+- **Design.** "The Departures Board": a black band with split-flap counters that flip when a count changes, departure yellow for action and movement, and white cards on a concrete ground. The system is in Docket's [`DESIGN.md`](https://github.com/MightyLjay/Docket/blob/main/DESIGN.md), separate from the portfolio's own design.
+- **Size.** Plain HTML, CSS and JavaScript modules with no framework, build step or runtime dependencies: under 45 KB of gzipped code, and 219 KB for everything it caches, fonts and icons included.
+- **Checks passed:** 23 unit tests (`npm test`), 97 functional and 9 touch checks in Chromium, and an axe-core audit of 20 states with 0 violations (`npm run test:browser`). Separate checks during the build swept every width from 1440 down to 320 px in both themes, and covered reduced motion, focus rings and keyboard order.
+- **Portfolio entry.** Project No. 1 now has Docket's one-liner, outcome, stack, hardest part, and live and source links. "My role" is still a placeholder for you to fill in. The copy is short on purpose: the printed résumé had no spare line on US Letter, so each field keeps to the length of the placeholder it replaced.
+- **Print.** Project links now print their address without `https://`, like the hero links, so each pair fits on one line. A link can set its own shorter `data-print-url`. With Docket's entry the résumé is still 2 pages on A4 and on Letter, checked with both the local and the hosted address.
+
 ---
 
 ## To develop
@@ -115,7 +127,7 @@ The goal was to make an interviewer curious. The page now proves its own craft i
    - **Links:** GitHub and LinkedIn handles, email address, your domain, and the live demo and source links for each project.
    - **About:** two paragraphs and four quick facts. A portrait slot is commented out with alt text ready.
    - **Experience:** for each role, the title, company, dates, location, a one-line company description and result bullets.
-   - **Projects:** an intro line, then for each project the name, a one-liner, Outcome, My role, Built with, Hardest part, and live and source links. Each project name appears 4 times: heading, cover and two hidden link labels.
+   - **Projects:** an intro line, then for each project the name, a one-liner, Outcome, My role, Built with, Hardest part, and live and source links. Each project name appears 4 times: heading, cover and two hidden link labels. Project 1 (Docket) is filled in except for My role.
    - **Skills:** names and levels. **Education:** degree, university, certifications and years.
    - **Contact:** an availability line. A phone line is commented out.
    - **Structured data:** skills, university and certifications are repeated in the JSON-LD at the top of the file, so change both. Set `dateModified` and the footer's "Last updated [Month YYYY]" when you publish.
@@ -124,17 +136,18 @@ The goal was to make an interviewer curious. The page now proves its own craft i
    - "Responsible for the design system" becomes "Built a component library now used by 6 teams, cutting new-screen build time by about 30%."
 3. **Make `og-image.png`** (1200 × 630). The tags already point to it, but the file does not exist yet, so shared links have no picture.
 4. **Host it.** This repo can serve the site with GitHub Pages, which is free for public repos. In the repo's Settings, open Pages, choose "Deploy from a branch", then pick branch `main` and folder `/ (root)`. The site goes live at `https://mightyljay.github.io/Portfolio/` within a few minutes. For a shorter address, rename the repo to `mightyljay.github.io` (the site is then `https://mightyljay.github.io/`) or add a custom domain. Then replace `your-domain.example` everywhere: canonical link, `og:url`, `og:image` and the JSON-LD ids.
+   - Docket has its own repository, so switch on Pages there as well, with the same steps. It then goes live at `https://mightyljay.github.io/Docket/`, which is where project 1's "Live site" link points.
+   - This repository is private, and GitHub Pages only serves private repositories on paid plans, so make it public to host the portfolio for free. Docket's repository is already public, so project 1's "Source code" link works now.
 5. **Re-check with real content.** Long names and titles behave differently from placeholders. Re-run the checks: print still fits 2 pages, nothing overflows at 320–1440 px, and the masthead name and cover titles fit.
 6. **Confirm the assumptions.** The target role is assumed to be front-end developer. The design name and colour names in `DESIGN.md` and the "(inferred)" lines in `PRODUCT.md` were written without your review.
 
-### Next: a new project to showcase
+### Next: projects 2 and 3
 
-Build one strong project and put it first (projects are ordered strongest first). Ideas:
-- **Offline-first notes or kanban app** that syncs once back online. This is the recommended pick, since it shows real front-end engineering: state, storage, service worker and accessibility.
+The offline-first kanban idea became Docket, project No. 1. Ideas for the other two slots (projects are ordered strongest first):
 - **Accessible colour-palette builder** that only produces colours passing WCAG contrast. It is small and pairs naturally with Proof mode.
 - **Dashboard on a public data source** (transit, weather or open government data) with fast tables and charts.
 
-To add it, copy a `<li class="project">` block in the Projects section. Present mode and the print layout pick it up automatically. Renumber the covers by hand ("No. 1", "No. 2" and so on), because each cover's number is written in the markup.
+To add a project, fill in a `<li class="project">` block in the Projects section. Present mode and the print layout pick it up automatically. Renumber the covers by hand ("No. 1", "No. 2" and so on), because each cover's number is written in the markup.
 
 ### Improvements (later)
 
@@ -142,7 +155,7 @@ To add it, copy a `<li class="project">` block in the Projects section. Present 
 - **Back up the skills.** Self-rated "Expert" invites doubt. Replace levels with evidence ("4 years, production") or list skills strongest first.
 - **Sharpen the role line** in the hero, for example "Front-end engineer, design systems and accessibility".
 - **Self-host the fonts.** This removes the only third-party request, which helps privacy and speed and lets the page work offline.
-- **Automate the checks.** Bring the Playwright check scripts into the repo (for example `tests/`) and run them, plus the Impeccable detector, on every push with GitHub Actions.
+- **Automate the checks.** Docket's browser checks are in its repository (`tests/browser`); the portfolio page's checks are not in a repository yet. Bring those in too, then run both, plus the Impeccable detector, on every push with GitHub Actions.
 - **Proof mode on phones.** It is only reachable through the menu or the footer there. Consider a visible entry point.
 - **Optional extras:**
   - privacy-friendly analytics, to see whether visitors open Present or Proof
