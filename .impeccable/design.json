@@ -1,0 +1,667 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T17:40:56+00:00",
+  "title": "Design System: Personal portfolio and résumé",
+  "extensions": {
+    "colorMeta": {
+      "series-navy": {
+        "role": "primary",
+        "displayName": "Series Navy",
+        "canonical": "#1E3A5F",
+        "tonalRamp": [
+          "oklch(15.0% 0.015 256.0)",
+          "oklch(26.4% 0.044 256.0)",
+          "oklch(37.9% 0.063 256.0)",
+          "oklch(49.3% 0.072 256.0)",
+          "oklch(60.7% 0.072 256.0)",
+          "oklch(72.1% 0.063 256.0)",
+          "oklch(83.6% 0.044 256.0)",
+          "oklch(95.0% 0.015 256.0)"
+        ]
+      },
+      "series-navy-deep": {
+        "role": "primary",
+        "displayName": "Series Navy, Pressed",
+        "canonical": "#172F4E",
+        "tonalRamp": [
+          "oklch(15.0% 0.013 255.6)",
+          "oklch(26.4% 0.038 255.6)",
+          "oklch(37.9% 0.055 255.6)",
+          "oklch(49.3% 0.063 255.6)",
+          "oklch(60.7% 0.063 255.6)",
+          "oklch(72.1% 0.055 255.6)",
+          "oklch(83.6% 0.038 255.6)",
+          "oklch(95.0% 0.013 255.6)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#F8FAFC",
+        "tonalRamp": [
+          "oklch(15.0% 0.001 247.9)",
+          "oklch(26.4% 0.002 247.9)",
+          "oklch(37.9% 0.003 247.9)",
+          "oklch(49.3% 0.003 247.9)",
+          "oklch(60.7% 0.003 247.9)",
+          "oklch(72.1% 0.003 247.9)",
+          "oklch(83.6% 0.002 247.9)",
+          "oklch(95.0% 0.001 247.9)"
+        ]
+      },
+      "paper-raised": {
+        "role": "neutral",
+        "displayName": "Cover White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(26.4% 0.000 89.9)",
+          "oklch(37.9% 0.000 89.9)",
+          "oklch(49.3% 0.000 89.9)",
+          "oklch(60.7% 0.000 89.9)",
+          "oklch(72.1% 0.000 89.9)",
+          "oklch(83.6% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "#0F172A",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 265.8)",
+          "oklch(26.4% 0.024 265.8)",
+          "oklch(37.9% 0.034 265.8)",
+          "oklch(49.3% 0.039 265.8)",
+          "oklch(60.7% 0.039 265.8)",
+          "oklch(72.1% 0.034 265.8)",
+          "oklch(83.6% 0.024 265.8)",
+          "oklch(95.0% 0.008 265.8)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Slate",
+        "canonical": "#475569",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 257.3)",
+          "oklch(26.4% 0.022 257.3)",
+          "oklch(37.9% 0.032 257.3)",
+          "oklch(49.3% 0.037 257.3)",
+          "oklch(60.7% 0.037 257.3)",
+          "oklch(72.1% 0.032 257.3)",
+          "oklch(83.6% 0.022 257.3)",
+          "oklch(95.0% 0.008 257.3)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#CBD5E1",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 252.9)",
+          "oklch(26.4% 0.012 252.9)",
+          "oklch(37.9% 0.017 252.9)",
+          "oklch(49.3% 0.020 252.9)",
+          "oklch(60.7% 0.020 252.9)",
+          "oklch(72.1% 0.017 252.9)",
+          "oklch(83.6% 0.012 252.9)",
+          "oklch(95.0% 0.004 252.9)"
+        ]
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Leader Grey",
+        "canonical": "#94A3B8",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 256.8)",
+          "oklch(26.4% 0.021 256.8)",
+          "oklch(37.9% 0.030 256.8)",
+          "oklch(49.3% 0.035 256.8)",
+          "oklch(60.7% 0.035 256.8)",
+          "oklch(72.1% 0.030 256.8)",
+          "oklch(83.6% 0.021 256.8)",
+          "oklch(95.0% 0.007 256.8)"
+        ]
+      },
+      "fill-muted": {
+        "role": "neutral",
+        "displayName": "Wash",
+        "canonical": "#E9EEF5",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 256.7)",
+          "oklch(26.4% 0.006 256.7)",
+          "oklch(37.9% 0.009 256.7)",
+          "oklch(49.3% 0.011 256.7)",
+          "oklch(60.7% 0.011 256.7)",
+          "oklch(72.1% 0.009 256.7)",
+          "oklch(83.6% 0.006 256.7)",
+          "oklch(95.0% 0.002 256.7)"
+        ]
+      },
+      "on-series": {
+        "role": "neutral",
+        "displayName": "On-Band White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(26.4% 0.000 89.9)",
+          "oklch(37.9% 0.000 89.9)",
+          "oklch(49.3% 0.000 89.9)",
+          "oklch(60.7% 0.000 89.9)",
+          "oklch(72.1% 0.000 89.9)",
+          "oklch(83.6% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "on-series-muted": {
+        "role": "neutral",
+        "displayName": "On-Band Mist",
+        "canonical": "#C7D3E3",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 255.6)",
+          "oklch(26.4% 0.015 255.6)",
+          "oklch(37.9% 0.022 255.6)",
+          "oklch(49.3% 0.025 255.6)",
+          "oklch(60.7% 0.025 255.6)",
+          "oklch(72.1% 0.022 255.6)",
+          "oklch(83.6% 0.015 255.6)",
+          "oklch(95.0% 0.005 255.6)"
+        ]
+      },
+      "series-navy-dark": {
+        "role": "primary",
+        "displayName": "Series Navy, Night",
+        "canonical": "#24476F",
+        "tonalRamp": [
+          "oklch(15.0% 0.017 253.2)",
+          "oklch(26.4% 0.047 253.2)",
+          "oklch(37.9% 0.068 253.2)",
+          "oklch(49.3% 0.078 253.2)",
+          "oklch(60.7% 0.078 253.2)",
+          "oklch(72.1% 0.068 253.2)",
+          "oklch(83.6% 0.047 253.2)",
+          "oklch(95.0% 0.017 253.2)"
+        ],
+        "mode": "dark"
+      },
+      "series-text-dark": {
+        "role": "primary",
+        "displayName": "Pale Series Blue",
+        "canonical": "#A9C6EE",
+        "tonalRamp": [
+          "oklch(15.0% 0.014 256.5)",
+          "oklch(26.4% 0.039 256.5)",
+          "oklch(37.9% 0.055 256.5)",
+          "oklch(49.3% 0.064 256.5)",
+          "oklch(60.7% 0.064 256.5)",
+          "oklch(72.1% 0.055 256.5)",
+          "oklch(83.6% 0.039 256.5)",
+          "oklch(95.0% 0.014 256.5)"
+        ],
+        "mode": "dark"
+      },
+      "series-text-dark-hover": {
+        "role": "primary",
+        "displayName": "Pale Series Blue, Hover",
+        "canonical": "#C3D7F3",
+        "tonalRamp": [
+          "oklch(15.0% 0.009 256.8)",
+          "oklch(26.4% 0.027 256.8)",
+          "oklch(37.9% 0.038 256.8)",
+          "oklch(49.3% 0.044 256.8)",
+          "oklch(60.7% 0.044 256.8)",
+          "oklch(72.1% 0.038 256.8)",
+          "oklch(83.6% 0.027 256.8)",
+          "oklch(95.0% 0.009 256.8)"
+        ],
+        "mode": "dark"
+      },
+      "paper-dark": {
+        "role": "neutral",
+        "displayName": "Night Paper",
+        "canonical": "#0B1220",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 263.4)",
+          "oklch(26.4% 0.018 263.4)",
+          "oklch(37.9% 0.026 263.4)",
+          "oklch(49.3% 0.030 263.4)",
+          "oklch(60.7% 0.030 263.4)",
+          "oklch(72.1% 0.026 263.4)",
+          "oklch(83.6% 0.018 263.4)",
+          "oklch(95.0% 0.006 263.4)"
+        ],
+        "mode": "dark"
+      },
+      "paper-raised-dark": {
+        "role": "neutral",
+        "displayName": "Night Cover",
+        "canonical": "#121C2F",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 262.5)",
+          "oklch(26.4% 0.024 262.5)",
+          "oklch(37.9% 0.034 262.5)",
+          "oklch(49.3% 0.039 262.5)",
+          "oklch(60.7% 0.039 262.5)",
+          "oklch(72.1% 0.034 262.5)",
+          "oklch(83.6% 0.024 262.5)",
+          "oklch(95.0% 0.008 262.5)"
+        ],
+        "mode": "dark"
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#E6EDF7",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 257.2)",
+          "oklch(26.4% 0.009 257.2)",
+          "oklch(37.9% 0.013 257.2)",
+          "oklch(49.3% 0.015 257.2)",
+          "oklch(60.7% 0.015 257.2)",
+          "oklch(72.1% 0.013 257.2)",
+          "oklch(83.6% 0.009 257.2)",
+          "oklch(95.0% 0.003 257.2)"
+        ],
+        "mode": "dark"
+      },
+      "ink-muted-dark": {
+        "role": "neutral",
+        "displayName": "Night Muted",
+        "canonical": "#A3B3C9",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 256.4)",
+          "oklch(26.4% 0.022 256.4)",
+          "oklch(37.9% 0.031 256.4)",
+          "oklch(49.3% 0.036 256.4)",
+          "oklch(60.7% 0.036 256.4)",
+          "oklch(72.1% 0.031 256.4)",
+          "oklch(83.6% 0.022 256.4)",
+          "oklch(95.0% 0.008 256.4)"
+        ],
+        "mode": "dark"
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Night Hairline",
+        "canonical": "#2B3B55",
+        "tonalRamp": [
+          "oklch(15.0% 0.011 259.9)",
+          "oklch(26.4% 0.030 259.9)",
+          "oklch(37.9% 0.043 259.9)",
+          "oklch(49.3% 0.049 259.9)",
+          "oklch(60.7% 0.049 259.9)",
+          "oklch(72.1% 0.043 259.9)",
+          "oklch(83.6% 0.030 259.9)",
+          "oklch(95.0% 0.011 259.9)"
+        ],
+        "mode": "dark"
+      },
+      "rule-strong-dark": {
+        "role": "neutral",
+        "displayName": "Night Leader",
+        "canonical": "#475A78",
+        "tonalRamp": [
+          "oklch(15.0% 0.011 259.4)",
+          "oklch(26.4% 0.033 259.4)",
+          "oklch(37.9% 0.047 259.4)",
+          "oklch(49.3% 0.054 259.4)",
+          "oklch(60.7% 0.054 259.4)",
+          "oklch(72.1% 0.047 259.4)",
+          "oklch(83.6% 0.033 259.4)",
+          "oklch(95.0% 0.011 259.4)"
+        ],
+        "mode": "dark"
+      },
+      "fill-muted-dark": {
+        "role": "neutral",
+        "displayName": "Night Wash",
+        "canonical": "#18243A",
+        "tonalRamp": [
+          "oklch(15.0% 0.009 261.9)",
+          "oklch(26.4% 0.027 261.9)",
+          "oklch(37.9% 0.038 261.9)",
+          "oklch(49.3% 0.044 261.9)",
+          "oklch(60.7% 0.044 261.9)",
+          "oklch(72.1% 0.038 261.9)",
+          "oklch(83.6% 0.027 261.9)",
+          "oklch(95.0% 0.009 261.9)"
+        ],
+        "mode": "dark"
+      },
+      "proof-red": {
+        "role": "tertiary",
+        "displayName": "Proof Red",
+        "canonical": "#B42318",
+        "tonalRamp": [
+          "oklch(15.0% 0.038 29.5)",
+          "oklch(26.4% 0.109 29.5)",
+          "oklch(37.9% 0.156 29.5)",
+          "oklch(49.3% 0.179 29.5)",
+          "oklch(60.7% 0.179 29.5)",
+          "oklch(72.1% 0.156 29.5)",
+          "oklch(83.6% 0.109 29.5)",
+          "oklch(95.0% 0.038 29.5)"
+        ]
+      },
+      "proof-red-dark": {
+        "role": "tertiary",
+        "displayName": "Proof Red, Night",
+        "canonical": "#F97066",
+        "tonalRamp": [
+          "oklch(15.0% 0.036 26.5)",
+          "oklch(26.4% 0.101 26.5)",
+          "oklch(37.9% 0.145 26.5)",
+          "oklch(49.3% 0.167 26.5)",
+          "oklch(60.7% 0.167 26.5)",
+          "oklch(72.1% 0.145 26.5)",
+          "oklch(83.6% 0.101 26.5)",
+          "oklch(95.0% 0.036 26.5)"
+        ],
+        "mode": "dark"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The person's name on the hero cover and Present slide titles."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles, always under the 3px series rule."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project titles."
+      },
+      "title-sm": {
+        "displayName": "Title, small",
+        "purpose": "Job, degree and certification titles."
+      },
+      "group-title": {
+        "displayName": "Group title",
+        "purpose": "Skill group headings above their navy underline."
+      },
+      "slide-title": {
+        "displayName": "Slide title",
+        "purpose": "Present-mode slide titles."
+      },
+      "role": {
+        "displayName": "Role",
+        "purpose": "The role line under the name."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "First paragraphs, project one-liners and section intros, from 64rem."
+      },
+      "lede-compact": {
+        "displayName": "Lede, compact",
+        "purpose": "The lede below 64rem."
+      },
+      "slide-lede": {
+        "displayName": "Slide lede",
+        "purpose": "Present-mode project one-liners."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Bullets, prose and fact values, max 66ch."
+      },
+      "body-compact": {
+        "displayName": "Body, compact",
+        "purpose": "Body text below 64rem."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Fact labels, dates (tabular lining figures), meta lines and hints."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "All button and link-icon labels."
+      },
+      "mark": {
+        "displayName": "Mark",
+        "purpose": "Initials inside the cartouche, letter-spaced capitals."
+      },
+      "proof-label": {
+        "displayName": "Proof label",
+        "purpose": "Proof-mode chips and the column ruler, tabular lining figures."
+      }
+    },
+    "shadows": [],
+    "overlays": [
+      {
+        "name": "menu-scrim",
+        "value": "rgb(11 18 32 / 0.5)",
+        "purpose": "Flat tint under the open mobile navigation panel; separates layers without a shadow."
+      },
+      {
+        "name": "dialog-backdrop",
+        "value": "rgb(11 18 32 / 0.72)",
+        "purpose": "Present mode backdrop."
+      },
+      {
+        "name": "proof-guides",
+        "value": "rgb(180 35 24 / 0.5); dark rgb(249 112 102 / 0.55)",
+        "purpose": "Proof-mode column guide lines."
+      },
+      {
+        "name": "proof-hatch",
+        "value": "rgb(180 35 24 / 0.16); dark rgb(249 112 102 / 0.18), 1px every 9px at -45deg",
+        "purpose": "Proof-mode hatch over measured section padding."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Easing for every transition and reveal."
+      },
+      {
+        "name": "state",
+        "value": "200ms",
+        "purpose": "Hover and state colour transitions on all controls."
+      },
+      {
+        "name": "reveal",
+        "value": "opacity and translateY(12px), 400ms",
+        "purpose": "Scroll reveal; armed only after the first scroll, never hides content at rest."
+      },
+      {
+        "name": "rule-draw",
+        "value": "scaleX 0 to 1, 600ms, 150ms delay",
+        "purpose": "Each section rule draws once as its section enters."
+      },
+      {
+        "name": "slide-in",
+        "value": "translateX(24px) and opacity, 320ms",
+        "purpose": "Present mode slide change, direction-aware."
+      },
+      {
+        "name": "proof-draw",
+        "value": "scaleY 0 to 1, 700ms, 70ms stagger; marks fade in 300ms after 250ms",
+        "purpose": "Proof guides draw downward once when proof mode turns on."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "prefers-reduced-motion collapses every animation and transition; smooth scrolling off."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "menu-compact",
+        "value": "22.5rem"
+      },
+      {
+        "name": "covers",
+        "value": "37.5rem"
+      },
+      {
+        "name": "two-up",
+        "value": "40rem"
+      },
+      {
+        "name": "entries",
+        "value": "48rem"
+      },
+      {
+        "name": "desktop",
+        "value": "64rem"
+      },
+      {
+        "name": "wide",
+        "value": "75rem"
+      }
+    ],
+    "containers": [
+      {
+        "name": "wrap",
+        "value": "76rem"
+      }
+    ],
+    "focus": {
+      "width": "3px",
+      "style": "solid",
+      "onPaper": "#1E3A5F (dark mode #A9C6EE)",
+      "onBand": "#FFFFFF"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action per view: Email me, Present projects.",
+      "html": "<button class=\"ds-btn ds-btn-primary\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/></svg>Email me</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 11px 22px; border: 2px solid transparent; border-radius: 0; font: 600 16px/1.15 \"Cabin\", \"Gill Sans\", \"Gill Sans MT\", Seravek, Calibri, sans-serif; letter-spacing: 0.01em; cursor: pointer; transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 3px solid var(--ring, #1E3A5F); outline-offset: 3px; } .ds-btn-primary { background: var(--btn-bg, #1E3A5F); border-color: var(--btn-bg, #1E3A5F); color: var(--btn-fg, #FFFFFF); } .ds-btn-primary:hover { background: var(--btn-bg-hover, #172F4E); border-color: var(--btn-bg-hover, #172F4E); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Supporting action on paper: Download résumé.",
+      "html": "<button class=\"ds-btn-secondary\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/></svg>Download résumé</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 11px 22px; border: 2px solid currentColor; border-radius: 0; background: transparent; color: var(--accent-text, #1E3A5F); font: 600 16px/1.15 \"Cabin\", \"Gill Sans\", \"Gill Sans MT\", Seravek, Calibri, sans-serif; letter-spacing: 0.01em; cursor: pointer; transition: background-color 200ms ease; } .ds-btn-secondary:hover { background: var(--fill-muted, #E9EEF5); } .ds-btn-secondary:focus-visible { outline: 3px solid var(--ring, #1E3A5F); outline-offset: 3px; }"
+    },
+    {
+      "name": "On-band Button",
+      "kind": "button",
+      "refersTo": "button-on-band",
+      "description": "Actions placed on navy bands: Résumé in the masthead, Copy and Download résumé in the contact band.",
+      "html": "<div class=\"ds-band-demo\"><button class=\"ds-btn-on-band\">Résumé</button></div>",
+      "css": ".ds-band-demo { padding: 16px; background: var(--series, #1E3A5F); } .ds-btn-on-band { min-height: 44px; padding: 8px 16px; border: 2px solid rgb(255 255 255 / 0.7); border-radius: 0; background: transparent; color: #FFFFFF; font: 600 15px/1.15 \"Cabin\", \"Gill Sans\", \"Gill Sans MT\", Seravek, Calibri, sans-serif; cursor: pointer; transition: background-color 200ms ease, color 200ms ease; } .ds-btn-on-band:hover { background: #FFFFFF; color: var(--series, #1E3A5F); } .ds-btn-on-band:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }"
+    },
+    {
+      "name": "Masthead Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Sticky navy band with the cartouche, section links and the current-section underline.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Demo\"><span class=\"ds-cartouche\">YN</span><a href=\"#a\">About</a><a href=\"#b\" aria-current=\"true\">Projects</a><a href=\"#c\">Contact</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 4px; min-height: 64px; padding: 0 24px; background: var(--series, #1E3A5F); } .ds-nav .ds-cartouche { display: inline-grid; place-items: center; width: 48px; height: 34px; margin-right: 16px; border: 2px solid #FFFFFF; border-radius: 50%; color: #FFFFFF; font: 700 13px/1 \"Cabin\", \"Gill Sans\", \"Gill Sans MT\", Seravek, Calibri, sans-serif; letter-spacing: 0.08em; } .ds-nav a { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 12px; color: #C7D3E3; text-decoration: none; font: 500 15px/1.1 \"Cabin\", \"Gill Sans\", \"Gill Sans MT\", Seravek, Calibri, sans-serif; } .ds-nav a::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav a:hover, .ds-nav a[aria-current='true'] { color: #FFFFFF; } .ds-nav a:hover::after, .ds-nav a[aria-current='true']::after { transform: scaleX(1); } .ds-nav a:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }"
+    },
+    {
+      "name": "Series Cover",
+      "kind": "custom",
+      "refersTo": "series-cover",
+      "description": "Signature: the 2:3 tri-band project cover, numbered strongest first.",
+      "html": "<div class=\"ds-cover\" aria-hidden=\"true\"><div class=\"ds-cover-band\">No. 1</div><div class=\"ds-cover-title\"><span>Project name</span></div><div class=\"ds-cover-band\"><span class=\"ds-cover-mark\">YN</span></div></div>",
+      "css": ".ds-cover { display: grid; grid-template-rows: 22% 1fr 22%; width: 200px; aspect-ratio: 2 / 3; background: var(--paper-raised, #FFFFFF); border-inline: 1px solid var(--rule, #CBD5E1); } .ds-cover-band { display: grid; place-items: center; background: var(--series, #1E3A5F); color: #FFFFFF; font: 600 15px/1 \"Cabin\", \"Gill Sans\", \"Gill Sans MT\", Seravek, Calibri, sans-serif; letter-spacing: 0.06em; } .ds-cover-title { display: grid; place-items: center; padding: 12px; } .ds-cover-title span { padding-block: 10px; border-block: 1px solid var(--rule-accent, #1E3A5F); color: var(--ink, #0F172A); font: 700 20px/1.1 \"Cabin\", \"Gill Sans\", \"Gill Sans MT\", Seravek, Calibri, sans-serif; font-stretch: 85%; text-align: center; } .ds-cover-mark { display: inline-grid; place-items: center; width: 44px; height: 30px; border: 2px solid currentColor; border-radius: 50%; font: 700 12px/1 \"Cabin\", \"Gill Sans\", \"Gill Sans MT\", Seravek, Calibri, sans-serif; letter-spacing: 0.08em; }"
+    },
+    {
+      "name": "Section Title",
+      "kind": "custom",
+      "refersTo": "headline",
+      "description": "Every section opens with the 3px series rule above a narrowed Cabin headline, and nothing else.",
+      "html": "<h2 class=\"ds-section-title\">Experience</h2>",
+      "css": ".ds-section-title { margin: 0; color: var(--ink, #0F172A); font: 700 40px/1.05 \"Cabin\", \"Gill Sans\", \"Gill Sans MT\", Seravek, Calibri, sans-serif; font-stretch: 85%; letter-spacing: -0.01em; } .ds-section-title::before { content: ''; display: block; width: 40px; height: 3px; margin-bottom: 20px; background: var(--rule-accent, #1E3A5F); }"
+    },
+    {
+      "name": "Contents Leader",
+      "kind": "custom",
+      "refersTo": "label",
+      "description": "Signature: skills set like a contents page, with dotted leaders running to the level.",
+      "html": "<ul class=\"ds-leaders\"><li><span>TypeScript</span><span class=\"ds-leader\" aria-hidden=\"true\"></span><span class=\"ds-level\">Expert</span></li><li><span>Rust</span><span class=\"ds-leader\" aria-hidden=\"true\"></span><span class=\"ds-level\">Familiar</span></li></ul>",
+      "css": ".ds-leaders { width: 320px; margin: 0; padding: 0; list-style: none; color: var(--ink, #0F172A); font: 400 18px/1.6 \"Source Serif 4\", \"Iowan Old Style\", \"Palatino Linotype\", Palatino, Georgia, serif; } .ds-leaders li { display: flex; align-items: baseline; gap: 8px; padding-block: 6px; } .ds-leader { flex: 1 1 auto; min-width: 24px; border-bottom: 2px dotted var(--rule-strong, #94A3B8); transform: translateY(-0.3em); } .ds-level { color: var(--ink-muted, #475569); font: 500 15px/1.3 \"Cabin\", \"Gill Sans\", \"Gill Sans MT\", Seravek, Calibri, sans-serif; white-space: nowrap; }"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "44px square tool on navy bands, used for the theme toggle.",
+      "html": "<div class=\"ds-band-demo-2\"><button class=\"ds-icon-btn\" aria-label=\"Dark theme\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\"/></svg></button></div>",
+      "css": ".ds-band-demo-2 { padding: 16px; background: var(--series, #1E3A5F); } .ds-icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 2px solid rgb(255 255 255 / 0.24); border-radius: 0; background: transparent; color: #FFFFFF; cursor: pointer; transition: background-color 200ms ease, border-color 200ms ease; } .ds-icon-btn:hover { background: rgb(255 255 255 / 0.12); border-color: rgb(255 255 255 / 0.7); } .ds-icon-btn:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }"
+    },
+    {
+      "name": "Proof Chip",
+      "kind": "badge",
+      "refersTo": "proof-chip",
+      "description": "A proof-mode measurement tag attached to a dashed box: face, weight and size/leading, then the rendered contrast rounded down with its grade.",
+      "html": "<div class=\"ds-proof-demo\"><span class=\"ds-proof-chip\"><span>Cabin 700 · 46/48 px</span><span>17.0:1 AAA</span></span><h2 class=\"ds-proof-target\">About</h2></div>",
+      "css": ".ds-proof-demo { position: relative; padding: 40px 16px 16px; background: var(--paper, #F8FAFC); } .ds-proof-chip { position: absolute; top: 13px; left: 13px; display: inline-flex; white-space: nowrap; background: var(--proof, #B42318); color: var(--proof-ink, #FFFFFF); font: 600 13px/1 \"Cabin\", \"Gill Sans\", \"Gill Sans MT\", Seravek, Calibri, sans-serif; font-variant-numeric: tabular-nums lining-nums; letter-spacing: 0.01em; } .ds-proof-chip > span { padding: 5px 8px; } .ds-proof-chip > span + span { border-left: 1px solid rgb(255 255 255 / 0.45); } .ds-proof-target { margin: 0; padding: 0 3px; outline: 1px dashed var(--proof, #B42318); outline-offset: 3px; color: var(--ink, #0F172A); font: 700 40px/1.05 \"Cabin\", \"Gill Sans\", \"Gill Sans MT\", Seravek, Calibri, sans-serif; font-stretch: 85%; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Non-Fiction Series",
+    "overview": "The site is set like a mid-century paperback series. One series colour is laid as full-bleed horizontal bands. Covers are centred and text pages are flush left. The page reads as the series' catalogue: a cover for the person, dated entries like a contents list, and one numbered cover per project. The formality comes from the series discipline: one colour, square corners, generous margins, two typefaces with fixed roles. The innovation lies in how the pieces open. Present mode turns every project into a full-screen cover for screen-sharing. Proof mode turns the whole page into a printer's proof, its grid, type, contrast and speed measured live in the visitor's browser and marked up in red pencil.\n\nDensity is low on screen and high in print. Screen sections breathe for a 30-second skim. The same markup prints as a tight two-page résumé with a label column. Light is the default because the visitor reads at a desk during working hours. Dark mode follows the OS or a toggle, and it lightens the same navy rather than adding a colour.",
+    "keyCharacteristics": [
+      "Tri-band composition: navy band, white cover, navy band, at the top of the page and on every project cover and slide.",
+      "One hue. Navy carries bands, the primary action, links, rules and focus, and slate neutrals do everything else.",
+      "Cabin, narrowed to 82–88% width, for titles and interface text; Source Serif 4 for reading.",
+      "Square corners everywhere. The oval initials cartouche is the only curve and acts as the series mark.",
+      "Flat surfaces. Bands, space and a 3px rule separate content, never shadows or cards.",
+      "Motion only ever reveals; content is visible at rest and with reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The One Series Colour Rule",
+        "body": "Navy is the only hue on the published page. A second accent, a status green or a gradient breaks the series; dark mode shifts the same hue lighter instead.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Pencil Rule",
+        "body": "Proof Red is the printer's correction ink. It appears only while proof mode is on, only on marks that measure the page, and never on the published page or in print. Its one appearance outside the overlay is the icon inside the pressed Proof button, which belongs to the same state.",
+        "section": "colors"
+      },
+      {
+        "name": "The Band Rule",
+        "body": "Navy appears as full-bleed horizontal bands or as text, rules and buttons, never as tinted boxes floating in the page.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fixed Roles Rule",
+        "body": "Cabin titles, labels and controls; Source Serif 4 is for anything read as a sentence. Never set a paragraph in Cabin or a heading in the serif.",
+        "section": "typography"
+      },
+      {
+        "name": "The Narrow Title Rule",
+        "body": "Titles are narrowed through the width axis (82–88%), never by faux condensing or letter-spacing squeeze.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Series Rule",
+        "body": "No box-shadow, no glass, no blur. When two layers need separating, use a band edge, a 1px hairline, a 3px rule or a flat scrim.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Corner Rule",
+        "body": "Radius is 0 for every control and surface. The cartouche is the only exception, and it is never reused as a generic pill or badge.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do open sections with the 3px × 2.5rem series rule above a Cabin headline, and nothing else above it.",
+      "Do use full-bleed navy bands to open and close the page and to frame covers and slides.",
+      "Do keep every control at least 44px tall with a visible 3px focus outline (white on navy, navy on paper).",
+      "Do keep motion to reveals and state changes: 200ms for hover, 400ms rise of 12px for scroll reveal, and none at all under prefers-reduced-motion.",
+      "Do number projects (\"No. N\") only because the series order carries meaning: strongest first.",
+      "Do measure instead of asserting: every number in proof mode and in the colophon imprint is computed in the visitor's browser and rounded down, never typed in."
+    ],
+    "donts": [
+      "Don't add a second hue, a gradient or gradient text to the published page; the series has one colour, and proof red lives only in proof mode.",
+      "Don't use shadows, glass, blur or rounded corners; separate with bands, hairlines, rules and space.",
+      "Don't put a label or kicker above a heading; the series rule is the only element that sits there.",
+      "Don't lay projects out as a grid of equal cards with tech pills; they are numbered covers with facts.",
+      "Don't hide content until it animates in; the page must read completely with no script and no scrolling."
+    ]
+  }
+}

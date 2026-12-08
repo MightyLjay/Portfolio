@@ -1,0 +1,7 @@
+# Impeccable: state that belongs to one machine, never committed
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+
+# Operating system files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,42 @@
+{
+  "hook": {
+    "enabled": true,
+    "limits": {
+      "maxFindings": 5,
+      "maxChars": 8000
+    }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-07T19:47:19.547Z",
+        "reason": "Agent: measured in Chromium at 375/768/1024/1440px, text in .hero__cover, .hero__band and #contact sits 21px or more from every band edge; the inset comes from the .wrap gutter and section padding (clamp/var values) on full-bleed bands"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "12px",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-07T19:55:48.126Z",
+        "reason": "Agent: 12px is the print stylesheet's root (rem base) for a two-page résumé, not a text size on the type ramp"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-08T04:45:08.926Z",
+        "reason": "Agent: the only repeating gradient is .proof-pad, a 1px hatch that marks measured section padding while proof mode is on (like a DevTools padding overlay); it is never on the published page"
+      }
+    ]
+  }
+}
