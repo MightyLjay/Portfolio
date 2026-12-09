@@ -4,7 +4,7 @@ A one-page hiring site that is also the résumé. Everything lives in one file, 
 
 The page is styled like a mid-century paperback series called "The Non-Fiction Series". Navy bands open and close the page, the hero is a white cover, each project is a numbered book cover, skills read like a contents page, and a colophon closes the page.
 
-**Status (8 December 2026):** design, features and checks are done, and project No. 1 is [Docket](https://github.com/MightyLjay/Docket), an offline-first kanban board built for this portfolio. Personal content is still placeholder text in `[square brackets]`, and the site is not hosted yet.
+**Status (10 December 2026):** design, features and checks are done. Project No. 1 is [Docket](https://github.com/MightyLjay/Docket), an offline-first kanban board built for this portfolio, and project No. 2 is [Project Barangay](https://github.com/MightyLjay/Project-Barangay), a disaster-response app for Philippine barangays. Personal content is still placeholder text in `[square brackets]`, and the site is not hosted yet.
 
 ![Proof mode on the About section](proof-mode-preview.png)
 
@@ -17,6 +17,7 @@ The page is styled like a mid-century paperback series called "The Non-Fiction S
 | `index.html` | The whole site | Yes |
 | `README.md` | This file: what was built and what is left | Yes |
 | `fonts/` | The self-hosted Cabin and Source Serif 4 files (variable woff2, Latin and Latin Extended) and their SIL Open Font License texts | Yes |
+| `images/` | Project screenshots (WebP), named after their project | Yes |
 | `.gitignore` | Keeps this machine's Impeccable state out of the repo | Yes |
 | `DESIGN.md` | The design system: colours, type, layout, components and the rules behind them | Yes |
 | `PRODUCT.md` | The product brief: who the site is for and what it must do. Lines marked "(inferred)" are assumptions to confirm | Yes |
@@ -141,6 +142,18 @@ The page used to load Cabin and Source Serif 4 from Google Fonts. The fonts now 
 - **No preload.** A `crossorigin` font preload fails when `index.html` is opened straight from disk. The stylesheet is inline, so the browser finds the fonts at once without one.
 - **Checks passed:** the fonts load with no console errors and no outside requests, both from disk and over HTTP. The proof sheet reads "Cabin and Source Serif 4, 2 of 4 font files loaded … 0 other requests". axe-core reports 0 violations at all six widths in both themes with Proof off and on, the résumé still prints on 2 pages on A4 and Letter, and nothing scrolls sideways.
 
+### 7. Project Barangay, project No. 2 (10 December 2026)
+
+[Project Barangay](https://github.com/MightyLjay/Project-Barangay) replaces the second placeholder: an offline-first disaster-response app for Philippine barangays, with an SMS fallback for phones without data. It has a live demo at `https://project-barangay.pages.dev`.
+
+- **Entry.** The one-liner, Outcome (118 API and 14 end-to-end tests, and a load test of 5,000 phones reconnecting in 60 s), My role (solo), Built with and Hardest part, the same fields as Docket. It has three links: Live demo, Try the staff side (one-click sign-in to the staff screens) and Source code.
+- **More than the other entries, on screen only.** A short description, four highlights as square navy bullets (offline-first, SMS fallback, built for 2G, privacy by design) and a muted note that the free-plan demo can take about a minute to wake up. Print and Present mode leave these out, so the résumé and the slide keep the same shape as the other projects. The staff-side link is left out of print too.
+- **Plates.** Three screenshots from the project's `docs/screenshots/` on its `main` branch: the staff dashboard, then the resident home screen and a help request saved offline on a phone. They are set side by side at one height (each image's flex-grow is its width-to-height ratio), with a hairline border and one caption. When the column is narrower than 30rem (a container query), the dashboard goes full width with the two phones in a row under it. They are WebP, sized for their largest display at 2x (dashboard 960 px wide, phones 541 px), 156 KB together, lazy-loaded and with `width` and `height` set so nothing shifts as they load. Each has alt text.
+- **Cover art.** A text message sent with no data: one signal bar of four, "NO DATA", an outgoing navy message "TULONG" (Tagalog for "help", one of the app's SMS commands) and an outlined reply, "RECEIVED". It uses the series colours only, and the lit bar and outlines switch to pale blue in dark mode.
+- **Print.** The printed entry has the one-liner, the four facts and two links, the same as the other projects. Its "Built with" list is longer than Docket's, so the entry takes about 9 lines against Docket's 6. The résumé still prints on 2 pages on A4 and Letter with today's placeholders. Check again once your real experience is in.
+- **Checks passed:** no horizontal scrolling at 320, 360, 375, 768, 1024 and 1440 px in light and dark, all three images load at every width, there are no console errors, Present mode shows the project as slide 3 of 5 with its three links, and the hero shelf lists it as No. 2.
+- **Not checked this time:** axe-core and the Impeccable detector were not run, because neither is installed in this repo.
+
 ---
 
 ## To develop
@@ -155,7 +168,7 @@ The page used to load Cabin and Source Serif 4 from Google Fonts. The fonts now 
    - **Links:** GitHub and LinkedIn handles, email address, your domain, and the live demo and source links for each project.
    - **About:** two paragraphs and four quick facts. A portrait slot is commented out with alt text ready.
    - **Experience:** for each role, the title, company, dates, location, a one-line company description and result bullets.
-   - **Projects:** an intro line, then for each project the name, a one-liner, Outcome, My role, Built with, Hardest part, and live and source links. Each project name appears 4 times: heading, cover and two hidden link labels. The hero shelf copies names and covers from the projects, so it needs no edits. Project 1 (Docket) is filled in except for My role.
+   - **Projects:** an intro line, then for each project the name, a one-liner, Outcome, My role, Built with, Hardest part, and live and source links. Each project name appears in the heading, on the cover and once in each link's hidden label (4 times with two links). The hero shelf copies names and covers from the projects, so it needs no edits. Project 1 (Docket) is filled in except for My role, and project 2 (Project Barangay) is filled in completely.
    - **Skills:** names and levels. **Education:** degree, university, certifications and years.
    - **Contact:** an availability line. A phone line is commented out.
    - **Structured data:** skills, university and certifications are repeated in the JSON-LD at the top of the file, so change both. Set `dateModified` and the footer's "Last updated [Month YYYY]" when you publish.
@@ -169,9 +182,9 @@ The page used to load Cabin and Source Serif 4 from Google Fonts. The fonts now 
 5. **Re-check with real content.** Long names and titles behave differently from placeholders. Re-run the checks: print still fits 2 pages, nothing overflows at 320–1440 px, and the masthead name and cover titles fit.
 6. **Confirm the assumptions.** The target role is assumed to be front-end developer. The design name and colour names in `DESIGN.md` and the "(inferred)" lines in `PRODUCT.md` were written without your review.
 
-### Next: projects 2 and 3
+### Next: project 3
 
-The offline-first kanban idea became Docket, project No. 1. Ideas for the other two slots (projects are ordered strongest first):
+The offline-first kanban idea became Docket, project No. 1, and Project Barangay is project No. 2. Ideas for the last slot (projects are ordered strongest first, so reorder if a new one is stronger):
 - **Accessible colour-palette builder** that only produces colours passing WCAG contrast. It is small and pairs naturally with Proof mode.
 - **Dashboard on a public data source** (transit, weather or open government data) with fast tables and charts.
 
@@ -179,7 +192,7 @@ To add a project, fill in a `<li class="project">` block in the Projects section
 
 ### Improvements (later)
 
-- **Show the projects.** Docket's cover has art, but covers 2 and 3 are type only. Give each new project cover art in the series colours (see Series Cover in `DESIGN.md`). Also add one screenshot or a 30-second recording per project (WebP, about 1600 px wide, with alt text).
+- **Show the projects.** Docket's and Project Barangay's covers have art, but cover 3 is type only. Give each new project cover art in the series colours (see Series Cover in `DESIGN.md`). Project Barangay has screenshots (see Plates in `DESIGN.md`). Add some to Docket and project 3 the same way, or a 30-second recording (WebP, sized for display, with alt text).
 - **Back up the skills.** Self-rated "Expert" invites doubt. Replace levels with evidence ("4 years, production") or list skills strongest first.
 - **Sharpen the role line** in the hero, for example "Front-end engineer, design systems and accessibility".
 - **Automate the checks.** Docket's browser checks are in its repository (`tests/browser`); the portfolio page's checks are not in a repository yet. Bring those in too, then run both, plus the Impeccable detector, on every push with GitHub Actions.

@@ -236,7 +236,7 @@ A cool slate paper with a single deep navy series colour. Nothing warm, nothing 
 - **Proof Red** (#B42318): correction ink for proof mode only. It colours chips (white text, 6.6:1), dashed measurement boxes, column guides (50% alpha), the padding hatch (16% alpha), the ruler and the proof sheet's border and header. In dark mode it becomes **Proof Red, Night** (#F97066) with Night Paper text on chips (6.7:1).
 
 ### Named Rules
-**The One Series Colour Rule.** Navy is the only hue on the published page. A second accent, a status green or a gradient breaks the series; dark mode shifts the same hue lighter instead.
+**The One Series Colour Rule.** Navy is the only hue on the published page. A second accent, a status green or a gradient breaks the series; dark mode shifts the same hue lighter instead. Screenshots of a project (Plates) are the one exception: they show the work in its own colours, framed by a hairline, and the page around them stays in the series colours.
 
 **The Red Pencil Rule.** Proof Red is the printer's correction ink. It appears only while proof mode is on, only on marks that measure the page, and never on the published page or in print. Its one appearance outside the overlay is the icon inside the pressed Proof button, which belongs to the same state.
 
@@ -317,8 +317,12 @@ A sticky navy masthead with the cartouche and name on the left. On desktop the l
 
 ### Series Cover (signature)
 Each project carries a 2:3 portrait cover in the narrow column. The top navy band reads "No. N", the white middle panel holds the title between two navy hairlines, and the bottom band holds the cartouche. Covers are decorative (`aria-hidden`), number the series strongest first, and are hidden in print.
-- **Cover art:** a project may draw a picture of itself above its title, in the series colours only: navy shapes, white figures, Slate Ink labels and, for a split-flap board, the Flap Hinge. Docket's cover is its flip-board: To do 03, Doing 01, Done 02. The art shrinks before the cover does, so every cover stays 2:3 at every width.
+- **Cover art:** a project may draw a picture of itself above its title, in the series colours only: navy shapes, white figures, Slate Ink labels, outlines in the accent rule colour (navy, or pale blue in dark mode) and, for a split-flap board, the Flap Hinge. Docket's cover is its flip-board: To do 03, Doing 01, Done 02. Project Barangay's is a text message sent with no data: one signal bar lit out of four, "NO DATA", a navy outgoing message "TULONG" and an outlined reply "RECEIVED". The art shrinks before the cover does, so every cover stays 2:3 at every width.
 - **Phones:** below 37.5rem the cover becomes a 5rem miniature (the same cover zoomed down) beside the project title, with the one-liner, facts and links running full width underneath.
+- **Optional extras, screen only:** a project may add a short description (body text), highlights as square navy bullets like the entries, plates (see below) and a muted note under its links (label type, Muted Slate), for example that a free-plan demo takes time to wake. Print and Present mode leave them out, so every project prints and presents with the same fields.
+
+### Plates
+Screenshots of a project, set like the plates in a book, after the one-liner. The wide shot comes first, then phone shots, side by side at one height (each image's flex-grow is its width-to-height ratio), up to 48rem wide. When the column is narrower than 30rem (a container query), the wide shot spans the row and the phones sit two across beneath it. Each image has a 1px Hairline border, square corners and no shadow, and one caption in muted Cabin 500 (0.9375rem) sits under the row. Images are WebP sized for their largest display at 2x, lazy-loaded, with `width` and `height` set so nothing shifts, and every one has alt text. Plates never print.
 
 ### Hero Shelf
 The first three projects sit on a shelf under the hero buttons, so the work is on the first screen. Each entry is a link to its project: the project's own cover zoomed down to 3.5rem wide (4.5rem on screens at least 64rem × 56rem), then "No. N" in muted Cabin and the title in navy Cabin 700, underlined like any link. The script builds the shelf from the projects, so it never goes out of step with them, and the list is labelled Projects for assistive technology. It shows from 48rem wide and 40rem tall, with covers from 46.5rem tall. On shorter screens it keeps the titles and drops the covers, and when it shows, the hero's padding tightens so the bottom band stays on the first screen. It is never printed and is absent without script.
@@ -363,4 +367,5 @@ Experience and education read like a CV. Dates sit in tabular lining figures in 
 - **Don't** use shadows, glass, blur or rounded corners; separate with bands, hairlines, rules and space.
 - **Don't** put a label or kicker above a heading; the series rule is the only element that sits there.
 - **Don't** lay projects out as a grid of equal cards with tech pills; they are numbered covers with facts.
+- **Don't** put a screenshot on a cover; covers are drawn in the series colours, and screenshots go in the plates.
 - **Don't** hide content until it animates in; the page must read completely with no script and no scrolling.

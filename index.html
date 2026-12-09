@@ -800,9 +800,9 @@
       font-variant-numeric: tabular-nums lining-nums;
     }
     .entry__meta { font-size: 1rem; }
-    .entry__points { max-width: 66ch; margin: 0.875rem 0 0; padding-left: 1.125rem; list-style: square; }
-    .entry__points li { margin-top: 0.5rem; padding-left: 0.25rem; }
-    .entry__points li::marker { color: var(--rule-accent); }
+    .entry__points, .project__points { max-width: 66ch; margin: 0.875rem 0 0; padding-left: 1.125rem; list-style: square; }
+    .entry__points li, .project__points li { margin-top: 0.5rem; padding-left: 0.25rem; }
+    .entry__points li::marker, .project__points li::marker { color: var(--rule-accent); }
     .entry__note { max-width: 66ch; margin-top: 0.5rem; }
 
     /* ==========================================================================
@@ -899,6 +899,10 @@
     .cover__art .tile { fill: var(--series); }
     .cover__art .digit { fill: var(--on-series); font-size: 15px; text-anchor: middle; }
     .cover__art .hinge { stroke: rgb(0 0 0 / 0.35); stroke-width: 1; }
+    .cover__art .word { fill: var(--on-series); font-size: 14px; letter-spacing: 0.08em; text-anchor: middle; }
+    .cover__art .outline { fill: var(--paper-raised); stroke: var(--rule-accent); stroke-width: 1.5; }
+    .cover__art .bar { fill: var(--rule-accent); } /* a lit signal bar: navy, or pale blue in dark mode, like the outlines */
+    .cover__art .label--mid { text-anchor: middle; }
     .cover__title span {
       padding-block: 0.625rem;
       border-block: 1px solid var(--rule-accent);
@@ -946,6 +950,37 @@
       gap: 0.5rem;
       min-height: 2.75rem;
       font: 600 1rem/1.2 var(--font-display);
+    }
+    .project__about { max-width: 66ch; margin-top: 1.25rem; }
+    .project__note {
+      max-width: 60ch;
+      margin-top: 0.25rem;
+      font: 500 0.9375rem/1.5 var(--font-display);
+      color: var(--ink-muted);
+    }
+
+    /* Plates: a project's screenshots, set like the plates in a book. Wide shot first, then phones.
+       Side by side they share one height: each image grows in proportion to its width-to-height ratio. */
+    .plates { max-width: 48rem; margin: 1.75rem 0 0; container-type: inline-size; }
+    .plates__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; align-items: start; }
+    .plates__row img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--rule);
+      background: var(--paper-raised);
+    }
+    .plates__row .plates__wide { grid-column: 1 / -1; }
+    @container (min-width: 30rem) {
+      .plates__row { display: flex; }
+      .plates__row .plates__wide { flex: 1.1636 1 0; min-width: 0; }
+      .plates__row .plates__phone { flex: 0.4914 1 0; min-width: 0; }
+    }
+    .plates figcaption {
+      max-width: 60ch;
+      margin-top: 0.625rem;
+      font: 500 0.9375rem/1.5 var(--font-display);
+      color: var(--ink-muted);
     }
 
     /* ==========================================================================
@@ -1420,6 +1455,8 @@
       .project__links a { min-height: 0; font-weight: 500; font-size: 9pt; }
       .project__links a::after { content: " (" attr(href) ")"; }
       .project__links a[data-print-url]::after { content: " (" attr(data-print-url) ")"; }
+      /* The résumé keeps each project to its one-liner, facts and links, like the others. */
+      .plates, .project__about, .project__points, .project__note, .project__links .screen-only { display: none !important; }
 
       .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm 10mm; }
       .skill-group { break-inside: avoid; }
@@ -1673,44 +1710,77 @@
           <li class="project" data-reveal>
             <div class="cover" aria-hidden="true">
               <div class="cover__band">No. 2</div>
-              <div class="cover__title"><span>[Project name 2]</span></div>
+              <div class="cover__title cover__title--art">
+                <svg class="cover__art" viewBox="0 0 128 78" focusable="false">
+                  <rect class="bar" x="0" y="10" width="5" height="5" /><rect class="outline" x="7.75" y="7.75" width="3.5" height="6.5" /><rect class="outline" x="14.75" y="4.75" width="3.5" height="9.5" /><rect class="outline" x="21.75" y="1.75" width="3.5" height="12.5" />
+                  <text class="label" x="34" y="14.4">NO DATA</text>
+                  <path class="tile" d="M36 22H128V50L118 44H36Z" /><text class="word" x="82" y="38">TULONG</text>
+                  <path class="outline" d="M0.75 54.75H90.25V72.25H12L0.75 77.25Z" /><text class="label label--mid" x="45.5" y="67.6">RECEIVED</text>
+                </svg>
+                <span>Project Barangay</span>
+              </div>
               <div class="cover__band"><span class="cartouche">YN</span></div>
             </div>
             <div class="project__body">
-              <h3 class="project__title">[Project name 2]</h3>
-              <p class="project__lede lede">[Project 2: the problem it solves and who it is for, in one line.]</p>
+              <h3 class="project__title">Project Barangay</h3>
+              <p class="project__lede lede">A disaster-response app for Philippine barangays that keeps working when the signal doesn’t.</p>
+              <figure class="plates">
+                <div class="plates__row">
+                  <img class="plates__wide" src="images/project-barangay-dashboard.webp" width="960" height="825" loading="lazy" decoding="async"
+                    alt="Project Barangay’s staff dashboard during a demo typhoon: 5 requests waiting for a responder, 7 open requests, 21 people checked in and 305 people in evacuation centers, with open requests broken down by status and by need.">
+                  <img class="plates__phone" src="images/project-barangay-home-phone.webp" width="541" height="1101" loading="lazy" decoding="async"
+                    alt="The resident home screen on a phone: a current-emergency banner, a typhoon alert from the municipality, and a large red Request Help button.">
+                  <img class="plates__phone" src="images/project-barangay-offline-phone.webp" width="541" height="1101" loading="lazy" decoding="async"
+                    alt="A help request on a phone with no connection. A banner says the app still works offline, and the request is marked as saved on this phone and not sent yet: it will be sent automatically when there is signal.">
+                </div>
+                <figcaption>The responders’ dashboard during a demo typhoon, then a resident’s phone: the home screen, and a help request saved with no signal.</figcaption>
+              </figure>
+              <p class="project__about">During a typhoon, residents mark themselves safe, ask for help and find open evacuation centers from a web app that works offline, or by plain text message (SMS) from any phone. Barangay responders and the municipal disaster office see every request on one dashboard, update its status, and send alerts back by app and SMS. In English and Tagalog.</p>
+              <ul class="project__points">
+                <li>Offline-first PWA: help requests are saved on the phone and sent automatically when the signal returns.</li>
+                <li>SMS fallback for phones without data: TULONG, LIGTAS, EVAC and STATUS commands in English, Tagalog and Bisaya.</li>
+                <li>Built for 2G: the resident app is about 200&nbsp;KB gzipped.</li>
+                <li>Privacy by design under the Philippine Data Privacy Act, with an audit log the database itself won’t let anyone change.</li>
+              </ul>
               <dl class="project__facts">
                 <div>
                   <dt>Outcome</dt>
-                  <dd>[A number that shows it worked]</dd>
+                  <dd>118 API and 14 end-to-end tests. Load-tested with 5,000 phones reconnecting in 60&nbsp;s.</dd>
                 </div>
                 <div>
                   <dt>My role</dt>
-                  <dd>[e.g. Front-end lead in a team of 3]</dd>
+                  <dd>Solo project: design, build, tests and deployment.</dd>
                 </div>
                 <div>
                   <dt>Built with</dt>
-                  <dd>[e.g. Python, FastAPI, PostgreSQL, Docker]</dd>
+                  <dd>React 19, TypeScript, Vite, Tailwind CSS, Workbox (PWA), Dexie (IndexedDB), Node.js, Express 5, Zod, Drizzle ORM, PostgreSQL (Neon), Leaflet.</dd>
                 </div>
                 <div class="span-all">
                   <dt>Hardest part</dt>
-                  <dd>[The hardest problem in project 2 and how you solved it, in one line.]</dd>
+                  <dd>Retries on a bad signal: IDs made on the phone, so a resend never doubles a request.</dd>
                 </div>
               </dl>
               <ul class="project__links">
                 <li>
-                  <a class="link-icon" href="https://project-two.example/">
+                  <a class="link-icon" href="https://project-barangay.pages.dev/">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
-                    Live site<span class="visually-hidden">: [Project name 2]</span>
+                    Live demo<span class="visually-hidden">: Project Barangay</span>
+                  </a>
+                </li>
+                <li class="screen-only">
+                  <a class="link-icon" href="https://project-barangay.pages.dev/staff/login">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 17 5-5-5-5" /><path d="M15 12H3" /><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /></svg>
+                    Try the staff side<span class="visually-hidden">: Project Barangay</span>
                   </a>
                 </li>
                 <li>
-                  <a class="link-icon" href="https://github.com/YOUR-HANDLE/project-two">
+                  <a class="link-icon" href="https://github.com/MightyLjay/Project-Barangay">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg>
-                    Source code<span class="visually-hidden">: [Project name 2]</span>
+                    Source code<span class="visually-hidden">: Project Barangay</span>
                   </a>
                 </li>
               </ul>
+              <p class="project__note">The demo runs on free plans, so the first visit after a quiet spell can take about a minute while the server wakes up.</p>
             </div>
           </li>
 
