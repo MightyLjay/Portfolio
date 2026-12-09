@@ -4,7 +4,7 @@ A one-page hiring site that is also the résumé. Everything lives in one file, 
 
 The page is styled like a mid-century paperback series called "The Non-Fiction Series". Navy bands open and close the page, the hero is a white cover, each project is a numbered book cover, skills read like a contents page, and a colophon closes the page.
 
-**Status (10 December 2026):** design, features and checks are done. Project No. 1 is [Docket](https://github.com/MightyLjay/Docket), an offline-first kanban board built for this portfolio, and project No. 2 is [Project Barangay](https://github.com/MightyLjay/Project-Barangay), a disaster-response app for Philippine barangays. Personal content is still placeholder text in `[square brackets]`, and the site is ready for GitHub Pages but not hosted yet (see "Host it" below).
+**Status (10 December 2026):** design, features and checks are done. Project No. 1 is [Docket](https://github.com/MightyLjay/Docket), an offline-first kanban board built for this portfolio, and project No. 2 is [Project Barangay](https://github.com/MightyLjay/Project-Barangay), a disaster-response app for Philippine barangays, and project No. 3 is [FrictionLens](https://github.com/MightyLjay/FrictionLens), where AI personas test a website in a real browser. Personal content is still placeholder text in `[square brackets]`, and the site is ready for GitHub Pages but not hosted yet (see "Host it" below).
 
 ![Proof mode on the About section](proof-mode-preview.png)
 
@@ -161,6 +161,17 @@ The page used to load Cabin and Source Serif 4 from Google Fonts. The fonts now 
 - **Ready to host.** The canonical link, `og:url`, `og:image` and JSON-LD ids now use `https://mightyljay.github.io/Portfolio/`, the GitHub links use `MightyLjay`, and an empty `.nojekyll` makes Pages serve the files as they are. The LinkedIn handle and email stay placeholders.
 - **Checks passed:** no outside requests on load, the live board renders in the frame and only talks to `mightyljay.github.io`, closing removes it, no console errors, Present mode has no demo, axe-core reports 0 violations at 320, 375, 768, 1024 and 1440 px in light and dark with the board closed and open, nothing scrolls sideways, and the résumé still prints on 2 pages on A4 and Letter.
 
+### 9. FrictionLens, project No. 3 (10 December 2026)
+
+[FrictionLens](https://github.com/MightyLjay/FrictionLens) replaces the third placeholder: AI personas (a 72-year-old with low vision, a keyboard-only user, someone on a budget phone over slow 3G and others) test a website in a real browser and show where customers get stuck.
+
+- **Entry.** The same fields as the other projects. Outcome counts what has been checked: its automatic checks catch 7 of the 8 flaws planted in its demo shop (the eighth, a hidden mobile search, needs the AI model), and 124 automated tests pass. It has no user numbers because it is not hosted yet.
+- **On screen only,** like Project Barangay: a short description, four highlights and a muted note that it is not hosted yet. Its only link is Source code.
+- **Cover art.** Its confusion-by-step chart: "CONFUSION" over seven outlined bars, with one tall navy bar where the persona got stuck. Series colours only; the outlines switch to pale blue in dark mode.
+- **Print.** The first draft pushed the résumé to 3 pages on Letter, so the printed facts are short: Built with names five tools, and My role matches Docket's. It prints on 2 pages on A4 and Letter again.
+- **Checks passed:** axe-core reports 0 violations in light and dark, nothing scrolls sideways at 320, 375 and 800 px, there are no console errors, the hero shelf lists it as No. 3, and Present mode shows it as slide 4 of 5.
+- **Later:** plates and a "Live site" link once FrictionLens is hosted.
+
 ---
 
 ## To develop
@@ -175,7 +186,7 @@ The page used to load Cabin and Source Serif 4 from Google Fonts. The fonts now 
    - **Links:** GitHub and LinkedIn handles, email address, your domain, and the live demo and source links for each project.
    - **About:** two paragraphs and four quick facts. A portrait slot is commented out with alt text ready.
    - **Experience:** for each role, the title, company, dates, location, a one-line company description and result bullets.
-   - **Projects:** an intro line, then for each project the name, a one-liner, Outcome, My role, Built with, Hardest part, and live and source links. Each project name appears in the heading, on the cover and once in each link's hidden label (4 times with two links). The hero shelf copies names and covers from the projects, so it needs no edits. Projects 1 (Docket) and 2 (Project Barangay) are filled in completely.
+   - **Projects:** an intro line, then for each project the name, a one-liner, Outcome, My role, Built with, Hardest part, and live and source links. Each project name appears in the heading, on the cover and once in each link's hidden label (4 times with two links). The hero shelf copies names and covers from the projects, so it needs no edits. All three projects are filled in: Docket, Project Barangay and FrictionLens. FrictionLens has no live link until it is hosted.
    - **Skills:** names and levels. **Education:** degree, university, certifications and years.
    - **Contact:** an availability line. A phone line is commented out.
    - **Structured data:** skills, university and certifications are repeated in the JSON-LD at the top of the file, so change both. Set `dateModified` and the footer's "Last updated [Month YYYY]" when you publish.
@@ -189,9 +200,9 @@ The page used to load Cabin and Source Serif 4 from Google Fonts. The fonts now 
 5. **Re-check with real content.** Long names and titles behave differently from placeholders. Re-run the checks: print still fits 2 pages, nothing overflows at 320–1440 px, and the masthead name and cover titles fit.
 6. **Confirm the assumptions.** The target role is assumed to be front-end developer. The design name and colour names in `DESIGN.md` and the "(inferred)" lines in `PRODUCT.md` were written without your review.
 
-### Next: project 3
+### Next: a fourth project, or a stronger third
 
-The offline-first kanban idea became Docket, project No. 1, and Project Barangay is project No. 2. Ideas for the last slot (projects are ordered strongest first, so reorder if a new one is stronger):
+Docket is project No. 1, Project Barangay No. 2 and FrictionLens No. 3. When FrictionLens is hosted, add its "Live site" link and plates, and update its Outcome. Other ideas (projects are ordered strongest first, so reorder if a new one is stronger):
 - **Accessible colour-palette builder** that only produces colours passing WCAG contrast. It is small and pairs naturally with Proof mode.
 - **Dashboard on a public data source** (transit, weather or open government data) with fast tables and charts.
 
@@ -199,7 +210,7 @@ To add a project, fill in a `<li class="project">` block in the Projects section
 
 ### Improvements (later)
 
-- **Show the projects.** Docket's and Project Barangay's covers have art, but cover 3 is type only. Give each new project cover art in the series colours (see Series Cover in `DESIGN.md`). Project Barangay has screenshots (see Plates in `DESIGN.md`) and Docket can be tried on the page (see Demo). Add plates to Docket and project 3 the same way, or a 30-second recording (WebP, sized for display, with alt text).
+- **Show the projects.** All three covers have art. Give each new project cover art in the series colours (see Series Cover in `DESIGN.md`). Project Barangay has screenshots (see Plates in `DESIGN.md`) and Docket can be tried on the page (see Demo). Add plates to Docket and FrictionLens the same way, or a 30-second recording (WebP, sized for display, with alt text).
 - **Back up the skills.** Self-rated "Expert" invites doubt. Replace levels with evidence ("4 years, production") or list skills strongest first.
 - **Sharpen the role line** in the hero, for example "Front-end engineer, design systems and accessibility".
 - **Automate the checks.** Docket's browser checks are in its repository (`tests/browser`); the portfolio page's checks are not in a repository yet. Bring those in too, then run both, plus the Impeccable detector, on every push with GitHub Actions.

@@ -1807,44 +1807,58 @@
           <li class="project" data-reveal>
             <div class="cover" aria-hidden="true">
               <div class="cover__band">No. 3</div>
-              <div class="cover__title"><span>[Project name 3]</span></div>
+              <div class="cover__title cover__title--art">
+                <svg class="cover__art" viewBox="0 0 128 78" focusable="false">
+                  <text class="label" x="0" y="14.4">CONFUSION</text>
+                  <rect class="outline" x="0.75" y="66.75" width="12.5" height="10.5" />
+                  <rect class="outline" x="19.75" y="60.75" width="12.5" height="16.5" />
+                  <rect class="outline" x="38.75" y="64.75" width="12.5" height="12.5" />
+                  <rect class="outline" x="57.75" y="52.75" width="12.5" height="24.5" />
+                  <rect class="outline" x="76.75" y="40.75" width="12.5" height="36.5" />
+                  <rect class="tile" x="95" y="24" width="14" height="54" />
+                  <rect class="outline" x="114.75" y="58.75" width="12.5" height="18.5" />
+                </svg>
+                <span>FrictionLens</span>
+              </div>
               <div class="cover__band"><span class="cartouche">YN</span></div>
             </div>
             <div class="project__body">
-              <h3 class="project__title">[Project name 3]</h3>
-              <p class="project__lede lede">[Project 3: the problem it solves and who it is for, in one line.]</p>
+              <h3 class="project__title">FrictionLens</h3>
+              <p class="project__lede lede">AI personas test a website in a real browser and show where customers get stuck.</p>
+              <p class="project__about">Pick personas, such as a 72-year-old with low vision, a keyboard-only user or someone on a budget phone over slow 3G, and journeys such as “reach checkout”. Each persona drives a real Chromium browser through the site, thinking aloud. Site owners get a replay of every step, the moments of confusion, and a ranked list of what to fix.</p>
+              <ul class="project__points">
+                <li>Replay of every step: the screenshot, what the persona thought, and a confusion score.</li>
+                <li>Automatic checks on every page: accessibility (axe), Web Vitals, heavy images, surprise fees and vague form errors.</li>
+                <li>The same problem found by several personas becomes one finding, and comes back flagged if a fix regresses.</li>
+                <li>Safe by design: it only tests sites whose owners proved they own them, and it stops before payment.</li>
+              </ul>
               <dl class="project__facts">
                 <div>
                   <dt>Outcome</dt>
-                  <dd>[What changed because it exists, with a number]</dd>
+                  <dd>Automatic checks catch 7 of 8 planted flaws. 124 automated tests.</dd>
                 </div>
                 <div>
                   <dt>My role</dt>
-                  <dd>[e.g. Contributor: 14 merged pull requests]</dd>
+                  <dd>Solo: design, build and tests.</dd>
                 </div>
                 <div>
                   <dt>Built with</dt>
-                  <dd>[e.g. Swift, SwiftUI, Core Data]</dd>
+                  <dd>TypeScript, Next.js, Playwright, Claude API, PostgreSQL.</dd>
                 </div>
                 <div class="span-all">
                   <dt>Hardest part</dt>
-                  <dd>[The hardest problem in project 3 and how you solved it, in one line.]</dd>
+                  <dd>Letting an AI drive a real browser safely: verified sites only, no private addresses.</dd>
                 </div>
               </dl>
               <ul class="project__links">
                 <li>
-                  <a class="link-icon" href="https://project-three.example/">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
-                    Live site<span class="visually-hidden">: [Project name 3]</span>
-                  </a>
-                </li>
-                <li>
-                  <a class="link-icon" href="https://github.com/YOUR-HANDLE/project-three">
+                  <a class="link-icon" href="https://github.com/MightyLjay/FrictionLens">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg>
-                    Source code<span class="visually-hidden">: [Project name 3]</span>
+                    Source code<span class="visually-hidden">: FrictionLens</span>
                   </a>
                 </li>
               </ul>
+              <p class="project__note">Not hosted yet. Its README runs it locally in seven commands, with a flawed demo shop to test.</p>
             </div>
           </li>
         </ol>
