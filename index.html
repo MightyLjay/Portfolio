@@ -570,6 +570,65 @@
       gap: 0.75rem 1rem;
       margin-top: 2.25rem;
     }
+    @media (max-width: 29.9375rem) {
+      .hero__actions { flex-direction: column; align-items: stretch; width: min(100%, 20rem); }
+    }
+
+    /* The shelf: the first three projects under the hero actions, so the work is on the
+       first screen. The script builds it from the projects. It shows only where the first
+       screen has room for it, and adds miniature covers where there is room for those too. */
+    .shelf { display: none; }
+    @media screen and (min-width: 48rem) and (min-height: 40rem) {
+      .js .hero__cover { padding-block: clamp(1.75rem, 8vh - 1.25rem, 6.5rem); }
+      .shelf {
+        display: flex;
+        justify-content: center;
+        gap: 0.75rem clamp(1.5rem, 3.5vw, 3rem);
+        min-height: 2.75rem;
+        margin: clamp(2rem, 6vh - 0.25rem, 3.5rem) 0 0;
+        padding: 0;
+        list-style: none;
+      }
+    }
+    .shelf > li { display: flex; min-width: 0; }
+    .shelf__item {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      min-height: 2.75rem;
+      color: var(--ink);
+      text-align: left;
+      text-decoration: none;
+    }
+    .shelf__label { max-width: 13rem; text-wrap: balance; }
+    .shelf__no {
+      margin-right: 0.25rem;
+      color: var(--ink-muted);
+      font: 600 0.9375rem/1.2 var(--font-display);
+      letter-spacing: 0.06em;
+      font-variant-numeric: lining-nums;
+    }
+    .shelf__title {
+      color: var(--accent-text);
+      font: 700 1.1875rem/1.2 var(--font-display);
+      font-stretch: 85%;
+      text-decoration: underline 1px color-mix(in srgb, currentColor 45%, transparent);
+      text-underline-offset: 0.22em;
+      transition: text-decoration-color var(--dur) ease, text-decoration-thickness var(--dur) ease;
+    }
+    .shelf__item:hover .shelf__title { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+    .shelf__thumb { display: none; }
+    @media screen and (min-width: 48rem) and (min-height: 46.5rem) {
+      .shelf { min-height: 5.25rem; }
+      /* The project's own cover, zoomed down: 3.5rem wide, still 2:3 with its bands. */
+      .shelf__thumb { display: block; flex: none; width: 3.5rem; border-inline: 1px solid var(--rule); }
+      .shelf__thumb .cover { width: 100%; border: 0; zoom: 0.28; }
+    }
+    @media screen and (min-width: 64rem) and (min-height: 56rem) {
+      .shelf { min-height: 6.75rem; }
+      .shelf__thumb { width: 4.5rem; }
+      .shelf__thumb .cover { zoom: 0.36; }
+    }
 
     .hero__band-inner {
       display: grid;
@@ -722,6 +781,11 @@
       font: 500 0.9375rem/1.5 var(--font-display);
       color: var(--ink-muted);
     }
+    .hint-touch { display: none; }
+    @media (hover: none) and (pointer: coarse) {
+      .hint-keys { display: none; }
+      .hint-touch { display: inline; }
+    }
     kbd {
       display: inline-block;
       min-width: 1.75em;
@@ -742,20 +806,28 @@
       list-style: none;
     }
     .project { display: grid; gap: 1.5rem; }
-    .cover { display: none; }
+    .cover {
+      display: grid;
+      grid-template-rows: 22% 1fr 22%;
+      aspect-ratio: 2 / 3;
+      background: var(--paper-raised);
+      border-inline: 1px solid var(--rule);
+    }
 
+    @media screen and (max-width: 37.4375rem) {
+      /* Phones: the cover shrinks to a miniature beside the title; the rest runs full width below. */
+      .project { grid-template-columns: 5rem minmax(0, 1fr); gap: 0 1.125rem; align-items: center; }
+      .project__body { display: contents; }
+      .project .cover { grid-row: 1; width: 100%; zoom: 0.55; }
+      .project__title { grid-column: 2; grid-row: 1; }
+      .project__body > :not(.project__title) { grid-column: 1 / -1; }
+      .project__lede { margin-top: 1.25rem; }
+    }
     @media (min-width: 37.5rem) {
       .project {
         grid-template-columns: clamp(9rem, 5rem + 12vw, 15.5rem) minmax(0, 1fr);
         gap: 0 clamp(1.75rem, 1rem + 3vw, 4rem);
         align-items: start;
-      }
-      .cover {
-        display: grid;
-        grid-template-rows: 22% 1fr 22%;
-        aspect-ratio: 2 / 3;
-        background: var(--paper-raised);
-        border-inline: 1px solid var(--rule);
       }
     }
     .cover__band {
@@ -773,6 +845,19 @@
       place-items: center;
       padding: 0.75rem;
     }
+    .cover__title--art {
+      grid-template-rows: minmax(0, 1fr) auto;
+      gap: 0.625rem;
+      min-height: 0; /* the art gives way, so the cover stays 2:3 */
+      padding-top: 1rem;
+    }
+    /* Cover art is drawn in the series colours only: navy tiles, white figures, ink labels. */
+    .cover__art { width: 80%; height: 100%; max-height: 7.5rem; min-height: 0; overflow: visible; }
+    .cover__art text { font-family: var(--font-display); font-weight: 700; font-stretch: 85%; }
+    .cover__art .label { fill: var(--ink); font-size: 12px; letter-spacing: 0.04em; }
+    .cover__art .tile { fill: var(--series); }
+    .cover__art .digit { fill: var(--on-series); font-size: 15px; text-anchor: middle; }
+    .cover__art .hinge { stroke: rgb(0 0 0 / 0.35); stroke-width: 1; }
     .cover__title span {
       padding-block: 0.625rem;
       border-block: 1px solid var(--rule-accent);
@@ -1232,7 +1317,7 @@
       html { font-size: 12px; }
       body { background: #FFFFFF; color: #0F172A; font-size: 10.5pt; line-height: 1.4; }
 
-      .skip-link, .masthead, .hero__actions, .hero__rule, .btn, .present, .present-cta,
+      .skip-link, .masthead, .hero__actions, .hero__rule, .shelf, .btn, .present, .present-cta,
       .cover, .copy-status, .contact, .colophon, .icon,
       .proof-layer, .proof-guides, .proof-sheet { display: none !important; }
       .is-proof body { position: static; }
@@ -1305,9 +1390,9 @@
 
   <header class="masthead band">
     <div class="wrap masthead__bar">
-      <a class="brand" href="#top" aria-label="[Your Name], back to top">
+      <a class="brand" href="#top">
         <span class="cartouche" aria-hidden="true">YN</span>
-        <span class="brand__name" aria-hidden="true">[Your Name]</span>
+        <span class="brand__name">[Your Name]<span class="visually-hidden">, back to top</span></span>
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Sections">
@@ -1363,6 +1448,7 @@
               Download résumé
             </button>
           </div>
+          <ol class="shelf" aria-label="Projects" data-requires-js></ol>
         </div>
       </div>
 
@@ -1474,7 +1560,7 @@
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20" /><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /><path d="m7 21 5-5 5 5" /></svg>
                 Present projects
               </button>
-              <p class="present-cta__hint">Full screen walkthrough. <kbd>←</kbd> <kbd>→</kbd> to move, <kbd>Esc</kbd> to close.</p>
+              <p class="present-cta__hint"><span class="hint-keys">Full screen walkthrough. <kbd>←</kbd> <kbd>→</kbd> to move, <kbd>Esc</kbd> to close.</span><span class="hint-touch">Full screen walkthrough, one project per slide.</span></p>
             </div>
           </div>
         </div>
@@ -1484,7 +1570,14 @@
           <li class="project" data-reveal>
             <div class="cover" aria-hidden="true">
               <div class="cover__band">No. 1</div>
-              <div class="cover__title"><span>Docket</span></div>
+              <div class="cover__title cover__title--art">
+                <svg class="cover__art" viewBox="0 0 128 78" focusable="false">
+                  <g transform="translate(0 0)"><text class="label" x="0" y="15.4">TO DO</text><rect class="tile" x="91" width="17" height="22" /><rect class="tile" x="111" width="17" height="22" /><text class="digit" x="99.5" y="16.4">0</text><text class="digit" x="119.5" y="16.4">3</text><path class="hinge" d="M91 11h17M111 11h17" /></g>
+                  <g transform="translate(0 28)"><text class="label" x="0" y="15.4">DOING</text><rect class="tile" x="91" width="17" height="22" /><rect class="tile" x="111" width="17" height="22" /><text class="digit" x="99.5" y="16.4">0</text><text class="digit" x="119.5" y="16.4">1</text><path class="hinge" d="M91 11h17M111 11h17" /></g>
+                  <g transform="translate(0 56)"><text class="label" x="0" y="15.4">DONE</text><rect class="tile" x="91" width="17" height="22" /><rect class="tile" x="111" width="17" height="22" /><text class="digit" x="99.5" y="16.4">0</text><text class="digit" x="119.5" y="16.4">2</text><path class="hinge" d="M91 11h17M111 11h17" /></g>
+                </svg>
+                <span>Docket</span>
+              </div>
               <div class="cover__band"><span class="cartouche">YN</span></div>
             </div>
             <div class="project__body">
@@ -1850,6 +1943,42 @@
     if (systemDark.addEventListener) systemDark.addEventListener('change', syncTheme);
     syncTheme();
 
+    /* ---------- The shelf: the first three projects, linked from the hero ---------- */
+    var shelf = document.querySelector('.shelf');
+    if (shelf) {
+      forEach(document.querySelectorAll('.series > .project'), function (project, i) {
+        if (i > 2) return;
+        var n = i + 1;
+        var heading = project.querySelector('.project__title');
+        var cover = project.querySelector('.cover');
+        if (!project.id) project.id = 'project-' + n;
+        var item = document.createElement('li');
+        var link = document.createElement('a');
+        link.className = 'shelf__item';
+        link.href = '#' + project.id;
+        if (cover) {
+          var thumb = document.createElement('div');
+          thumb.className = 'shelf__thumb';
+          thumb.appendChild(cover.cloneNode(true)); // stays aria-hidden, like the original
+          link.appendChild(thumb);
+        }
+        var label = document.createElement('span');
+        label.className = 'shelf__label';
+        var no = document.createElement('span');
+        no.className = 'shelf__no';
+        no.textContent = 'No.\u00a0' + n;
+        var title = document.createElement('span');
+        title.className = 'shelf__title';
+        title.textContent = heading ? heading.textContent.replace(/\s+/g, ' ').trim() : 'Project ' + n;
+        label.appendChild(no);
+        label.appendChild(document.createTextNode(' '));
+        label.appendChild(title);
+        link.appendChild(label);
+        item.appendChild(link);
+        shelf.appendChild(item);
+      });
+    }
+
     /* ---------- Mobile menu ---------- */
     var menuBtn = document.querySelector('[data-menu-toggle]');
     var nav = document.getElementById('site-nav');
@@ -2213,7 +2342,7 @@
       spec(document.querySelector('#experience .section__title'));
       spec(document.querySelector('#experience .entry__title'));
       spec(document.querySelector('#projects .section__title'));
-      var cover = document.querySelector('.cover');
+      var cover = document.querySelector('.series .cover');
       if (cover && cover.getClientRects().length) {
         var cr = cover.getBoundingClientRect();
         var rows = getComputedStyle(cover).gridTemplateRows.split(/\s+/).map(parseFloat).filter(function (v) { return v > 0; });

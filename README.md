@@ -114,6 +114,16 @@ The portfolio's first project, built to show front-end engineering an interviewe
 - **Print.** Project links now print their address without `https://`, like the hero links, so each pair fits on one line. A link can set its own shorter `data-print-url`. With Docket's entry the résumé is still 2 pages on A4 and on Letter, checked with both the local and the hosted address.
 - **Fixed on 9 December.** Two start-up crashes found while testing in a sandboxed preview. In a sandboxed frame without `allow-same-origin`, reading `navigator.serviceWorker` throws, which stopped Docket loading. And when the browser blocked storage, the warning message ran before its timer was declared, which stopped start-up partway. Both are fixed, and the functional suite now checks both cases.
 
+### 4. Polish: covers and the first screen (9 December 2026)
+
+A review of the page found three weak spots: the project covers were type only, the work did not appear until the fourth screen, and phones showed no covers at all. All three are fixed, in the same paperback look.
+
+- **Cover art.** Docket's cover now shows its own flip-board (To do 03, Doing 01, Done 02), drawn in the series colours. The art shrinks before the cover does, so every cover stays 2:3 at every width.
+- **The work on the first screen.** A shelf under the hero buttons lists the first three projects: a miniature of each cover, its number and its title, each linked to the project. It is built from the projects themselves, so there is nothing extra to edit. It fits the screen it is on. With room, it shows covers. On shorter laptop screens, it shows the titles only. Below 48rem wide or 40rem tall, it does not show at all. The hero's bottom band stays on the first screen wherever it did before.
+- **Phones.** Each project now opens with a small version of its cover beside the title. The two hero buttons stack at one width. The hint beside "Present projects" no longer mentions arrow keys on touch screens.
+- **Accessibility.** The masthead name link now takes its name from its text, which clears the one rule axe-core flagged ("label-content-name-mismatch").
+- **Checks passed:** an axe-core audit of 14 states with 0 violations (light and dark, four screen sizes, menu, Proof and Present). The résumé still prints on 2 pages on A4 and Letter, identical to before. There are no console errors, layout shift is 0.003, and the Impeccable detector reports 0 findings.
+
 ---
 
 ## To develop
@@ -128,7 +138,7 @@ The portfolio's first project, built to show front-end engineering an interviewe
    - **Links:** GitHub and LinkedIn handles, email address, your domain, and the live demo and source links for each project.
    - **About:** two paragraphs and four quick facts. A portrait slot is commented out with alt text ready.
    - **Experience:** for each role, the title, company, dates, location, a one-line company description and result bullets.
-   - **Projects:** an intro line, then for each project the name, a one-liner, Outcome, My role, Built with, Hardest part, and live and source links. Each project name appears 4 times: heading, cover and two hidden link labels. Project 1 (Docket) is filled in except for My role.
+   - **Projects:** an intro line, then for each project the name, a one-liner, Outcome, My role, Built with, Hardest part, and live and source links. Each project name appears 4 times: heading, cover and two hidden link labels. The hero shelf copies names and covers from the projects, so it needs no edits. Project 1 (Docket) is filled in except for My role.
    - **Skills:** names and levels. **Education:** degree, university, certifications and years.
    - **Contact:** an availability line. A phone line is commented out.
    - **Structured data:** skills, university and certifications are repeated in the JSON-LD at the top of the file, so change both. Set `dateModified` and the footer's "Last updated [Month YYYY]" when you publish.
@@ -148,11 +158,11 @@ The offline-first kanban idea became Docket, project No. 1. Ideas for the other 
 - **Accessible colour-palette builder** that only produces colours passing WCAG contrast. It is small and pairs naturally with Proof mode.
 - **Dashboard on a public data source** (transit, weather or open government data) with fast tables and charts.
 
-To add a project, fill in a `<li class="project">` block in the Projects section. Present mode and the print layout pick it up automatically. Renumber the covers by hand ("No. 1", "No. 2" and so on), because each cover's number is written in the markup.
+To add a project, fill in a `<li class="project">` block in the Projects section. Present mode, the print layout and the hero shelf (first three projects only) pick it up automatically. Renumber the covers by hand ("No. 1", "No. 2" and so on), because each cover's number is written in the markup.
 
 ### Improvements (later)
 
-- **Show the projects.** The covers are type only. Add one screenshot or a 30-second recording per project (WebP, about 1600 px wide, with alt text).
+- **Show the projects.** Docket's cover has art, but covers 2 and 3 are type only. Give each new project cover art in the series colours (see Series Cover in `DESIGN.md`). Also add one screenshot or a 30-second recording per project (WebP, about 1600 px wide, with alt text).
 - **Back up the skills.** Self-rated "Expert" invites doubt. Replace levels with evidence ("4 years, production") or list skills strongest first.
 - **Sharpen the role line** in the hero, for example "Front-end engineer, design systems and accessibility".
 - **Self-host the fonts.** This removes the only third-party request, which helps privacy and speed and lets the page work offline.

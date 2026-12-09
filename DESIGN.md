@@ -25,6 +25,7 @@ colors:
   fill-muted-dark: "#18243A"
   proof-red: "#B42318"
   proof-red-dark: "#F97066"
+  flap-hinge: "rgb(0 0 0 / 0.35)"
 typography:
   display:
     fontFamily: "Cabin, Gill Sans, Gill Sans MT, Seravek, Calibri, sans-serif"
@@ -229,6 +230,7 @@ A cool slate paper with a single deep navy series colour. Nothing warm, nothing 
 - **Leader Grey** (#94A3B8): dotted contents-page leaders, `kbd` borders and the scrollbar thumb.
 - **Wash** (#E9EEF5): the secondary button's hover fill.
 - **On-Band White** (#FFFFFF) and **On-Band Mist** (#C7D3E3): text on navy, with Mist for nav links at rest and muted band text.
+- **Flap Hinge** (black at 35%): the hairline across each digit tile in cover art drawn as a split-flap board. It darkens the tile's own navy in both themes rather than adding a colour, and appears nowhere else.
 
 ### Proof
 - **Proof Red** (#B42318): correction ink for proof mode only. It colours chips (white text, 6.6:1), dashed measurement boxes, column guides (50% alpha), the padding hatch (16% alpha), the ruler and the proof sheet's border and header. In dark mode it becomes **Proof Red, Night** (#F97066) with Night Paper text on chips (6.7:1).
@@ -272,9 +274,10 @@ From 64rem every text section is a two-column grid, `minmax(12rem, 1fr)` and `3f
 
 Responsive steps:
 - **22.5rem:** the menu button drops its label.
-- **37.5rem:** project covers appear.
+- **30rem:** below this the hero buttons stack at one width (up to 20rem).
+- **37.5rem:** project covers move into their own column; below it each cover is a 5rem miniature beside the project title.
 - **40rem:** fact grids and skills go to two columns.
-- **48rem:** entry date columns appear and the hero facts band becomes left, centre, right.
+- **48rem:** entry date columns appear, the hero facts band becomes left, centre, right, and the hero shelf appears on screens at least 40rem tall.
 - **64rem:** full navigation and the two-column sections.
 - **75rem:** the masthead shows the name beside the cartouche again.
 
@@ -311,19 +314,24 @@ Formal and quiet: square, 2px bordered, Cabin 600.
 A sticky navy masthead with the cartouche and name on the left. On desktop the links follow: Cabin 500, 15px, Mist at rest, white on hover and when current. The current section gets a 2px underline that draws from the left. A small on-band Résumé button and a 44px square theme toggle complete the bar. Below 64rem the links move into a navy drop-down panel under the bar, which dims the page with a flat scrim and closes on Escape, an outside tap or a link tap.
 
 ### Series Cover (signature)
-Each project carries a 2:3 portrait cover in the narrow column. The top navy band reads "No. N", the white middle panel holds the title between two navy hairlines, and the bottom band holds the cartouche. Covers are decorative (`aria-hidden`), number the series strongest first, and are hidden below 37.5rem and in print.
+Each project carries a 2:3 portrait cover in the narrow column. The top navy band reads "No. N", the white middle panel holds the title between two navy hairlines, and the bottom band holds the cartouche. Covers are decorative (`aria-hidden`), number the series strongest first, and are hidden in print.
+- **Cover art:** a project may draw a picture of itself above its title, in the series colours only: navy shapes, white figures, Slate Ink labels and, for a split-flap board, the Flap Hinge. Docket's cover is its flip-board: To do 03, Doing 01, Done 02. The art shrinks before the cover does, so every cover stays 2:3 at every width.
+- **Phones:** below 37.5rem the cover becomes a 5rem miniature (the same cover zoomed down) beside the project title, with the one-liner, facts and links running full width underneath.
+
+### Hero Shelf
+The first three projects sit on a shelf under the hero buttons, so the work is on the first screen. Each entry is a link to its project: the project's own cover zoomed down to 3.5rem wide (4.5rem on screens at least 64rem × 56rem), then "No. N" in muted Cabin and the title in navy Cabin 700, underlined like any link. The script builds the shelf from the projects, so it never goes out of step with them, and the list is labelled Projects for assistive technology. It shows from 48rem wide and 40rem tall, with covers from 46.5rem tall. On shorter screens it keeps the titles and drops the covers, and when it shows, the hero's padding tightens so the bottom band stays on the first screen. It is never printed and is absent without script.
 
 ### Present Mode (signature)
 A native modal dialog that rebuilds the projects as full-screen tri-band slides:
 - **Bars:** a navy top bar shows the cartouche, name, slide label, count and Close. A navy bottom bar shows Previous, a segmented progress rule, Full screen and Next.
 - **Slides:** a title slide, one slide per project (title, one-liner, three facts across and the hardest part, links) and a contact slide.
-- **Controls:** arrow, Page, Space, Home and End keys, Escape to close, and a `#present` deep link.
+- **Controls:** arrow, Page, Space, Home and End keys, Escape to close, and a `#present` deep link. The hint beside the Present button names the keys; on a touch screen it reads "Full screen walkthrough, one project per slide." instead.
 - **Motion:** slides slide 24px over 320ms.
 
 ### Proof Mode (signature)
 A Proof toggle in the masthead (and "See the proof" in the colophon) lays a printer's proof over the live page:
 - **Guides and ruler:** fixed column guides at the wrap edges and the grid's column edges, with a ruler under the masthead naming each span in pixels (Margin, Column, Gap).
-- **Marks:** dashed boxes with chips on the name, pitch, a hero button, every section title, the first lede, a fact label, the first entry and project titles, the first cover, the skills legend and the contact email. Each chip gives the face, weight and size/leading ("Cabin 700 · 46/48 px"), the measure in `ch` where it matters, a touch-target height for the button, and the rendered WCAG contrast rounded down with its grade.
+- **Marks:** dashed boxes with chips on the name, pitch, a hero button, every section title, the first lede, a fact label, the first entry and project titles, the first project cover, the skills legend and the contact email. Each chip gives the face, weight and size/leading ("Cabin 700 · 46/48 px"), the measure in `ch` where it matters, a touch-target height for the button, and the rendered WCAG contrast rounded down with its grade.
 - **Rhythm:** section padding is hatched and dimensioned in pixels at the right edge of the wrap.
 - **Proof sheet:** a fixed panel (a bottom sheet below 40rem) with the screen, grid, fonts loaded, contrast pass count and lowest ratio, HTML weight (with its compressed size when served compressed), font files and other requests, load time, largest paint and layout shift, element and script counts, and the visitor's theme and motion settings. It opens expanded only on screens of at least 1200 × 800.
 - **Behaviour:** turning proof on reveals all content and unsticks section titles so marks hold still. Marks rebuild on resize, font load and theme change. Esc or Close turns proof off (an open menu or presentation takes Esc first), and `#proof` deep-links into it. Print never shows it.
