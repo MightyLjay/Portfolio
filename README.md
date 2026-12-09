@@ -1,6 +1,6 @@
 # Portfolio and résumé
 
-A one-page hiring site that is also the résumé. Everything lives in one file, `index.html` (about 112 KB), with HTML, CSS and JavaScript inline. There is no build step and no framework, and the only outside request is Google Fonts.
+A one-page hiring site that is also the résumé. Everything lives in one file, `index.html` (about 125 KB), with HTML, CSS and JavaScript inline, plus the two typefaces in `fonts/`. There is no build step and no framework, and the page makes no requests to other sites.
 
 The page is styled like a mid-century paperback series called "The Non-Fiction Series". Navy bands open and close the page, the hero is a white cover, each project is a numbered book cover, skills read like a contents page, and a colophon closes the page.
 
@@ -16,6 +16,7 @@ The page is styled like a mid-century paperback series called "The Non-Fiction S
 |---|---|---|
 | `index.html` | The whole site | Yes |
 | `README.md` | This file: what was built and what is left | Yes |
+| `fonts/` | The self-hosted Cabin and Source Serif 4 files (variable woff2, Latin and Latin Extended) and their SIL Open Font License texts | Yes |
 | `.gitignore` | Keeps this machine's Impeccable state out of the repo | Yes |
 | `DESIGN.md` | The design system: colours, type, layout, components and the rules behind them | Yes |
 | `PRODUCT.md` | The product brief: who the site is for and what it must do. Lines marked "(inferred)" are assumptions to confirm | Yes |
@@ -131,6 +132,15 @@ Below 64rem, Proof used to sit inside the menu. It is now a 44 px square icon bu
 - **Checks passed:** no horizontal scrolling at 320, 360, 375, 768, 1024 and 1440 px in light and dark. The button is 44 × 44 px and turns Proof on, and Esc turns it off. axe-core reports 0 violations with Proof off and on at every width. The résumé still prints on 2 pages on A4 and Letter, and there are no console errors.
 - **Trade-off:** the extra button leaves the masthead name about 55 px on a 375 px phone, so it is cut short with an ellipsis. The full name is on the hero cover directly below.
 
+### 6. Self-hosted fonts (10 December 2026)
+
+The page used to load Cabin and Source Serif 4 from Google Fonts. The fonts now come from `fonts/` in this repo, so the page makes no requests to other sites. Visitors' addresses are no longer sent to Google, there is one fewer connection to open, and the page keeps its typefaces offline.
+
+- **What is included.** Four variable woff2 files, the same ones Google served: Cabin (width 75–100%, weight 400–700) and Source Serif 4 (optical size 8–60, weight 400–700), each in Latin and Latin Extended. The browser downloads Latin Extended only when the page uses one of its characters, so a visit normally downloads 2 files, about 160 KB. Italics are left out because the page sets none. If you add italic text, add the italic files too, or the browser will slant the upright ones.
+- **Licence.** Both typefaces are under the SIL Open Font License, which allows this. Its text is in `fonts/OFL-Cabin.txt` and `fonts/OFL-SourceSerif4.txt`, and must stay beside the fonts.
+- **No preload.** A `crossorigin` font preload fails when `index.html` is opened straight from disk. The stylesheet is inline, so the browser finds the fonts at once without one.
+- **Checks passed:** the fonts load with no console errors and no outside requests, both from disk and over HTTP. The proof sheet reads "Cabin and Source Serif 4, 2 of 4 font files loaded … 0 other requests". axe-core reports 0 violations at all six widths in both themes with Proof off and on, the résumé still prints on 2 pages on A4 and Letter, and nothing scrolls sideways.
+
 ---
 
 ## To develop
@@ -172,7 +182,6 @@ To add a project, fill in a `<li class="project">` block in the Projects section
 - **Show the projects.** Docket's cover has art, but covers 2 and 3 are type only. Give each new project cover art in the series colours (see Series Cover in `DESIGN.md`). Also add one screenshot or a 30-second recording per project (WebP, about 1600 px wide, with alt text).
 - **Back up the skills.** Self-rated "Expert" invites doubt. Replace levels with evidence ("4 years, production") or list skills strongest first.
 - **Sharpen the role line** in the hero, for example "Front-end engineer, design systems and accessibility".
-- **Self-host the fonts.** This removes the only third-party request, which helps privacy and speed and lets the page work offline.
 - **Automate the checks.** Docket's browser checks are in its repository (`tests/browser`); the portfolio page's checks are not in a repository yet. Bring those in too, then run both, plus the Impeccable detector, on every push with GitHub Actions.
 - **Optional extras:**
   - privacy-friendly analytics, to see whether visitors open Present or Proof

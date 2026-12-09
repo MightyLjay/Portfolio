@@ -247,6 +247,8 @@ A cool slate paper with a single deep navy series colour. Nothing warm, nothing 
 **Display Font:** Cabin (variable width 75–100, weight 400–700), falling back to Gill Sans, Seravek and Calibri
 **Body Font:** Source Serif 4 (variable optical size), falling back to Iowan Old Style, Palatino and Georgia
 
+Both are self-hosted as variable woff2 files in `fonts/` (upright only, Latin and Latin Extended), so the page makes no third-party requests.
+
 **Character:** A humanist sans in the Gill tradition, narrowed for titles, set over a sturdy text serif. Together they read like a 1950s paperback cover above its typeset pages.
 
 ### Hierarchy

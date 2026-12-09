@@ -14,7 +14,7 @@ web
 ## Stack
 
 Static HTML/CSS/JS: one self-contained `index.html`, CSS and JS inline, no build step, no framework,
-no dependencies except Google Fonts (brief).
+no dependencies. The brief allowed Google Fonts. The typefaces are now self-hosted in `fonts/`, so the page makes no third-party requests.
 
 ## Users
 
