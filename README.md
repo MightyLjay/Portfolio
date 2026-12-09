@@ -1,10 +1,10 @@
 # Portfolio and résumé
 
-A one-page hiring site that is also the résumé. Everything lives in one file, `index.html` (about 125 KB), with HTML, CSS and JavaScript inline, plus the two typefaces in `fonts/`. There is no build step and no framework, and the page makes no requests to other sites.
+A one-page hiring site that is also the résumé. Everything lives in one file, `index.html` (about 125 KB), with HTML, CSS and JavaScript inline, plus the two typefaces in `fonts/`. There is no build step and no framework, and the page makes no requests to other sites unless a visitor opens a project demo.
 
 The page is styled like a mid-century paperback series called "The Non-Fiction Series". Navy bands open and close the page, the hero is a white cover, each project is a numbered book cover, skills read like a contents page, and a colophon closes the page.
 
-**Status (10 December 2026):** design, features and checks are done. Project No. 1 is [Docket](https://github.com/MightyLjay/Docket), an offline-first kanban board built for this portfolio, and project No. 2 is [Project Barangay](https://github.com/MightyLjay/Project-Barangay), a disaster-response app for Philippine barangays. Personal content is still placeholder text in `[square brackets]`, and the site is not hosted yet.
+**Status (10 December 2026):** design, features and checks are done. Project No. 1 is [Docket](https://github.com/MightyLjay/Docket), an offline-first kanban board built for this portfolio, and project No. 2 is [Project Barangay](https://github.com/MightyLjay/Project-Barangay), a disaster-response app for Philippine barangays. Personal content is still placeholder text in `[square brackets]`, and the site is ready for GitHub Pages but not hosted yet (see "Host it" below).
 
 ![Proof mode on the About section](proof-mode-preview.png)
 
@@ -154,6 +154,13 @@ The page used to load Cabin and Source Serif 4 from Google Fonts. The fonts now 
 - **Checks passed:** no horizontal scrolling at 320, 360, 375, 768, 1024 and 1440 px in light and dark, all three images load at every width, there are no console errors, Present mode shows the project as slide 3 of 5 with its three links, and the hero shelf lists it as No. 2.
 - **Not checked this time:** axe-core and the Impeccable detector were not run, because neither is installed in this repo.
 
+### 8. Docket live on the page, and ready to host (10 December 2026)
+
+- **Docket's entry is up to date.** Outcome now counts 245 automated checks (35 unit, 210 in the browser), Built with names WebRTC, Hardest part is syncing devices with no server, and My role reads "Solo: design, build and tests." Each line stays about the length of the one it replaced.
+- **Try it on this page.** Under Docket's links, a "Try it on this page" button opens the live board in a frame below it, full column width, with a 1px hairline and square corners like the plates. Nothing loads until the button is pressed, so the page still makes no outside requests on load. Close the board removes the frame, so nothing keeps running. The frame is a `.demo` block: `data-demo` holds the address and `data-demo-title` the frame's accessible name, so any project can have one. Print, Present mode and the page without script leave it out. Docket shows its columns side by side when the frame is wider than 720 px (about 1440 px windows), and its phone layout below that.
+- **Ready to host.** The canonical link, `og:url`, `og:image` and JSON-LD ids now use `https://mightyljay.github.io/Portfolio/`, the GitHub links use `MightyLjay`, and an empty `.nojekyll` makes Pages serve the files as they are. The LinkedIn handle and email stay placeholders.
+- **Checks passed:** no outside requests on load, the live board renders in the frame and only talks to `mightyljay.github.io`, closing removes it, no console errors, Present mode has no demo, axe-core reports 0 violations at 320, 375, 768, 1024 and 1440 px in light and dark with the board closed and open, nothing scrolls sideways, and the résumé still prints on 2 pages on A4 and Letter.
+
 ---
 
 ## To develop
@@ -168,7 +175,7 @@ The page used to load Cabin and Source Serif 4 from Google Fonts. The fonts now 
    - **Links:** GitHub and LinkedIn handles, email address, your domain, and the live demo and source links for each project.
    - **About:** two paragraphs and four quick facts. A portrait slot is commented out with alt text ready.
    - **Experience:** for each role, the title, company, dates, location, a one-line company description and result bullets.
-   - **Projects:** an intro line, then for each project the name, a one-liner, Outcome, My role, Built with, Hardest part, and live and source links. Each project name appears in the heading, on the cover and once in each link's hidden label (4 times with two links). The hero shelf copies names and covers from the projects, so it needs no edits. Project 1 (Docket) is filled in except for My role, and project 2 (Project Barangay) is filled in completely.
+   - **Projects:** an intro line, then for each project the name, a one-liner, Outcome, My role, Built with, Hardest part, and live and source links. Each project name appears in the heading, on the cover and once in each link's hidden label (4 times with two links). The hero shelf copies names and covers from the projects, so it needs no edits. Projects 1 (Docket) and 2 (Project Barangay) are filled in completely.
    - **Skills:** names and levels. **Education:** degree, university, certifications and years.
    - **Contact:** an availability line. A phone line is commented out.
    - **Structured data:** skills, university and certifications are repeated in the JSON-LD at the top of the file, so change both. Set `dateModified` and the footer's "Last updated [Month YYYY]" when you publish.
@@ -176,9 +183,9 @@ The page used to load Cabin and Source Serif 4 from Google Fonts. The fonts now 
    - "Improved performance" becomes "Cut checkout page load from 4.1 s to 1.2 s by code-splitting the product gallery."
    - "Responsible for the design system" becomes "Built a component library now used by 6 teams, cutting new-screen build time by about 30%."
 3. **Make `og-image.png`** (1200 × 630). The tags already point to it, but the file does not exist yet, so shared links have no picture.
-4. **Host it.** This repo can serve the site with GitHub Pages, which is free for public repos. In the repo's Settings, open Pages, choose "Deploy from a branch", then pick branch `main` and folder `/ (root)`. The site goes live at `https://mightyljay.github.io/Portfolio/` within a few minutes. For a shorter address, rename the repo to `mightyljay.github.io` (the site is then `https://mightyljay.github.io/`) or add a custom domain. Then replace `your-domain.example` everywhere: canonical link, `og:url`, `og:image` and the JSON-LD ids.
-   - Docket has its own repository, so switch on Pages there as well, with the same steps. It then goes live at `https://mightyljay.github.io/Docket/`, which is where project 1's "Live site" link points.
-   - This repository is private, and GitHub Pages only serves private repositories on paid plans, so make it public to host the portfolio for free. Docket's repository is already public, so project 1's "Source code" link works now.
+4. **Host it.** This repo can serve the site with GitHub Pages, which is free for public repos. In the repo's Settings, open Pages, choose "Deploy from a branch", then pick branch `main` and folder `/ (root)`. The site goes live at `https://mightyljay.github.io/Portfolio/` within a few minutes, which is the address the canonical link, `og:url`, `og:image` and the JSON-LD ids already use. If you rename the repo to `mightyljay.github.io` for a shorter address (the site is then `https://mightyljay.github.io/`) or add a custom domain, change those to match.
+   - This repository is private, and GitHub Pages only serves private repositories on paid plans, so make it public first (Settings, General, Danger Zone, Change visibility). Everything in it becomes readable, including the placeholders, so fill in your details before or soon after.
+   - Docket is already live at `https://mightyljay.github.io/Docket/`, where project 1's "Live site" link and the "Try it on this page" frame point, and its repository is public.
 5. **Re-check with real content.** Long names and titles behave differently from placeholders. Re-run the checks: print still fits 2 pages, nothing overflows at 320–1440 px, and the masthead name and cover titles fit.
 6. **Confirm the assumptions.** The target role is assumed to be front-end developer. The design name and colour names in `DESIGN.md` and the "(inferred)" lines in `PRODUCT.md` were written without your review.
 
@@ -192,7 +199,7 @@ To add a project, fill in a `<li class="project">` block in the Projects section
 
 ### Improvements (later)
 
-- **Show the projects.** Docket's and Project Barangay's covers have art, but cover 3 is type only. Give each new project cover art in the series colours (see Series Cover in `DESIGN.md`). Project Barangay has screenshots (see Plates in `DESIGN.md`). Add some to Docket and project 3 the same way, or a 30-second recording (WebP, sized for display, with alt text).
+- **Show the projects.** Docket's and Project Barangay's covers have art, but cover 3 is type only. Give each new project cover art in the series colours (see Series Cover in `DESIGN.md`). Project Barangay has screenshots (see Plates in `DESIGN.md`) and Docket can be tried on the page (see Demo). Add plates to Docket and project 3 the same way, or a 30-second recording (WebP, sized for display, with alt text).
 - **Back up the skills.** Self-rated "Expert" invites doubt. Replace levels with evidence ("4 years, production") or list skills strongest first.
 - **Sharpen the role line** in the hero, for example "Front-end engineer, design systems and accessibility".
 - **Automate the checks.** Docket's browser checks are in its repository (`tests/browser`); the portfolio page's checks are not in a repository yet. Bring those in too, then run both, plus the Impeccable detector, on every push with GitHub Actions.
