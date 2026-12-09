@@ -4,7 +4,7 @@ A one-page hiring site that is also the résumé. Everything lives in one file, 
 
 The page is styled like a mid-century paperback series called "The Non-Fiction Series". Navy bands open and close the page, the hero is a white cover, each project is a numbered book cover, skills read like a contents page, and a colophon closes the page.
 
-**Status (10 December 2026):** design, features and checks are done. Project No. 1 is [Docket](https://github.com/MightyLjay/Docket), an offline-first kanban board built for this portfolio, and project No. 2 is [Project Barangay](https://github.com/MightyLjay/Project-Barangay), a disaster-response app for Philippine barangays, and project No. 3 is [FrictionLens](https://github.com/MightyLjay/FrictionLens), where AI personas test a website in a real browser. Personal content is still placeholder text in `[square brackets]`, and the site is ready for GitHub Pages but not hosted yet (see "Host it" below).
+**Status (10 December 2026):** design, features and checks are done. Project No. 1 is [Docket](https://github.com/MightyLjay/Docket), an offline-first kanban board built for this portfolio, and project No. 2 is [Project Barangay](https://github.com/MightyLjay/Project-Barangay), a disaster-response app for Philippine barangays, and project No. 3 is [FrictionLens](https://github.com/MightyLjay/FrictionLens), where AI personas test a website in a real browser. Your details from your résumé are in. Four placeholders are left in `[square brackets]` (see "Before publishing"), and the site is ready for GitHub Pages but not hosted yet (see "Host it" below).
 
 ![Proof mode on the About section](proof-mode-preview.png)
 
@@ -172,24 +172,37 @@ The page used to load Cabin and Source Serif 4 from Google Fonts. The fonts now 
 - **Checks passed:** axe-core reports 0 violations in light and dark, nothing scrolls sideways at 320, 375 and 800 px, there are no console errors, the hero shelf lists it as No. 3, and Present mode shows it as slide 4 of 5.
 - **Later:** plates and a "Live site" link once FrictionLens is hosted.
 
+### 10. Your details from your résumé (10 December 2026)
+
+Every placeholder the résumé could answer is now filled in.
+
+- **Identity:** Lowell Jaystyn Ang, web and mobile application developer, Manila, Philippines, graduating in 2027. The initials mark is now "LJA" on the page and in the browser-tab icon. The page title, link-preview tags and JSON-LD match.
+- **Hero and About:** the pitch and About text come from the résumé's summary. The About facts are Studying, Recent work, Focus and Certified.
+- **Experience:** one entry, HITTRACK: Boxing Gym Management System for Wild Bout Boxing Gym, with the résumé's six bullets lightly tightened. The dates are still a placeholder.
+- **Skills:** each skill now shows where it was used (a project or course) instead of a self-rated level. The groups are Languages, Frameworks, Data and APIs, and Practice. The résumé's professional skills, plus Microsoft Office and Google Workspace, are in the note under the groups.
+- **Education:** the BSIT degree at FEU Institute of Technology (2022 – 2027), the three Certiport IT Specialist certifications as one entry, PMI Project Management, and the four completed courses.
+- **Kept off the page:** your street address and phone number. Anything on the page, or in its source, is public once it is hosted. The phone line is still commented out in the Contact section.
+- **Print.** Two things changed so the résumé stays on 2 pages:
+  - Entries in print never had their own column layout, so titles were squeezed into the 24 mm date column. The placeholders were short enough to hide this. Print now places dates in the margin and everything else beside them.
+  - The printed résumé leaves out what it already prints elsewhere: the About facts, the second About paragraph and the professional-skills note. It also leaves out the completed courses, which did not fit on US Letter. All of these still show on screen.
+- **Checks passed:** 2 pages on A4 and Letter, axe-core 0 violations at 320–1440 px in light and dark with Proof off and on, nothing scrolls sideways, no console errors, and the JSON-LD parses.
+
 ---
 
 ## To develop
 
 ### Before publishing (required)
 
-1. **Fill in your details.** Every placeholder is in `[square brackets]` or uses `YOUR-HANDLE`, `you@example.com`, `your-domain.example` or the `YN` initials. This command lists them all:
+1. **Fill in the last details.** Your résumé filled in everything else. This command lists what is left:
    ```bash
-   grep -nE '\[([A-Z]|e\.g\.|front-end|open to)|YOUR-HANDLE|you@example\.com|your-domain\.example|project-(one|two|three)\.example|og-image\.png|>YN<' index.html
+   grep -nE '\[([A-Z]|e\.g\.|front-end|open to)|YOUR-HANDLE' index.html
    ```
-   - **Identity:** name, role, pitch, city and country, remote status, first and last name in the link-preview tags, and the `YN` initials (seven marks on the page plus the browser-tab icon).
-   - **Links:** GitHub and LinkedIn handles, email address, your domain, and the live demo and source links for each project.
-   - **About:** two paragraphs and four quick facts. A portrait slot is commented out with alt text ready.
-   - **Experience:** for each role, the title, company, dates, location, a one-line company description and result bullets.
-   - **Projects:** an intro line, then for each project the name, a one-liner, Outcome, My role, Built with, Hardest part, and live and source links. Each project name appears in the heading, on the cover and once in each link's hidden label (4 times with two links). The hero shelf copies names and covers from the projects, so it needs no edits. All three projects are filled in: Docket, Project Barangay and FrictionLens. FrictionLens has no live link until it is hosted.
-   - **Skills:** names and levels. **Education:** degree, university, certifications and years.
-   - **Contact:** an availability line. A phone line is commented out.
-   - **Structured data:** skills, university and certifications are repeated in the JSON-LD at the top of the file, so change both. Set `dateModified` and the footer's "Last updated [Month YYYY]" when you publish.
+   - **LinkedIn:** replace `YOUR-HANDLE` in the hero, the Contact section and the JSON-LD `sameAs`. If you have no LinkedIn, remove those three links instead.
+   - **HITTRACK's dates:** `[Mon YYYY] – [Mon YYYY]` in Experience.
+   - **Certification years:** the two `[YYYY]` in Education.
+   - **Contact line:** what you are open to (internship, junior role, remote or on-site) and how fast you reply.
+   - **Optional:** a portrait (commented out in About) and your phone number (commented out in Contact).
+   - When you publish, update `dateModified` in the JSON-LD and "Last updated" in the footer.
 2. **Write result-first bullets.** Use a verb, what changed, and a number with a baseline and timeframe. Cut anything you could not defend in an interview. For example:
    - "Improved performance" becomes "Cut checkout page load from 4.1 s to 1.2 s by code-splitting the product gallery."
    - "Responsible for the design system" becomes "Built a component library now used by 6 teams, cutting new-screen build time by about 30%."
@@ -197,8 +210,8 @@ The page used to load Cabin and Source Serif 4 from Google Fonts. The fonts now 
 4. **Host it.** This repo can serve the site with GitHub Pages, which is free for public repos. In the repo's Settings, open Pages, choose "Deploy from a branch", then pick branch `main` and folder `/ (root)`. The site goes live at `https://mightyljay.github.io/Portfolio/` within a few minutes, which is the address the canonical link, `og:url`, `og:image` and the JSON-LD ids already use. If you rename the repo to `mightyljay.github.io` for a shorter address (the site is then `https://mightyljay.github.io/`) or add a custom domain, change those to match.
    - This repository is private, and GitHub Pages only serves private repositories on paid plans, so make it public first (Settings, General, Danger Zone, Change visibility). Everything in it becomes readable, including the placeholders, so fill in your details before or soon after.
    - Docket is already live at `https://mightyljay.github.io/Docket/`, where project 1's "Live site" link and the "Try it on this page" frame point, and its repository is public.
-5. **Re-check with real content.** Long names and titles behave differently from placeholders. Re-run the checks: print still fits 2 pages, nothing overflows at 320–1440 px, and the masthead name and cover titles fit.
-6. **Confirm the assumptions.** The target role is assumed to be front-end developer. The design name and colour names in `DESIGN.md` and the "(inferred)" lines in `PRODUCT.md` were written without your review.
+5. **Re-check after the last details.** Re-run the checks: print still fits 2 pages, and nothing overflows at 320–1440 px.
+6. **Confirm the assumptions.** The design name and colour names in `DESIGN.md` and the "(inferred)" lines in `PRODUCT.md` were written without your review.
 
 ### Next: a fourth project, or a stronger third
 
@@ -211,8 +224,6 @@ To add a project, fill in a `<li class="project">` block in the Projects section
 ### Improvements (later)
 
 - **Show the projects.** All three covers have art. Give each new project cover art in the series colours (see Series Cover in `DESIGN.md`). Project Barangay has screenshots (see Plates in `DESIGN.md`) and Docket can be tried on the page (see Demo). Add plates to Docket and FrictionLens the same way, or a 30-second recording (WebP, sized for display, with alt text).
-- **Back up the skills.** Self-rated "Expert" invites doubt. Replace levels with evidence ("4 years, production") or list skills strongest first.
-- **Sharpen the role line** in the hero, for example "Front-end engineer, design systems and accessibility".
 - **Automate the checks.** Docket's browser checks are in its repository (`tests/browser`); the portfolio page's checks are not in a repository yet. Bring those in too, then run both, plus the Impeccable detector, on every push with GitHub Actions.
 - **Optional extras:**
   - privacy-friendly analytics, to see whether visitors open Present or Proof

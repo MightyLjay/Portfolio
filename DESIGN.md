@@ -350,7 +350,7 @@ A Proof toggle in the masthead (a labelled button from 64rem, a square icon butt
 After load, the colophon adds one line written in the visitor's browser: the local time and date, the HTML file's size, the load time and the number of text elements that pass WCAG AA. Nothing in it is hard-coded.
 
 ### Contents Leaders
-Skills are set like a book's contents page: a 2px navy-underlined group heading, then each skill with a dotted leader running to its level in muted Cabin. Levels are defined once in a legend beneath the groups.
+Skills are set like a book's contents page: a 2px navy-underlined group heading, then each skill with a dotted leader running to its evidence in muted Cabin: the project or course where it was used, such as "HITTRACK, Barangay". There are no self-rated levels. A legend beneath the groups says what the right-hand column means; on screen it also lists the professional skills.
 
 ### Entries
 Experience and education read like a CV. Dates sit in tabular lining figures in a margin column, then the title and organisation, a muted meta line and square navy bullets.

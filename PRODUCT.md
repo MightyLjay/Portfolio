@@ -35,8 +35,10 @@ projects with live links) within seconds, and then contact the owner or download
 
 ## Positioning
 
-Undecided. It depends entirely on the owner's real record, which has not been supplied. Target role
-is assumed to be **front-end developer**, the first example in the brief's template (inferred).
+**Web and mobile application developer**, from the owner's résumé (10 December 2026): an Information
+Technology student at FEU Institute of Technology (Web and Mobile Application track), graduating in
+2027, based in Manila, Philippines. The kind of role sought (internship, junior, remote or on-site) has
+not been given yet.
 
 ## Operating Context
 
@@ -55,8 +57,8 @@ is assumed to be **front-end developer**, the first example in the brief's templ
   disables all of it (brief).
 - Icons are inline SVG from Heroicons or Lucide. No emoji as icons (brief).
 - Must hold at 375, 768, 1024 and 1440px, with no clipping at 200% zoom (brief).
-- Undecided, pending from the owner: name, target role, location and remote preference, pitch,
-  contact links, experience, projects, skills, education and certifications.
+- Still pending from the owner: LinkedIn handle, HITTRACK's dates, the two certification years, and
+  what work they are open to (the contact line).
 
 ## Brand Commitments
 
@@ -66,8 +68,15 @@ is assumed to be **front-end developer**, the first example in the brief's templ
 
 ## Evidence on Hand
 
-None. No name, employers, dates, metrics, projects, links, photos, logos or certificates have been
-supplied. Future work must not invent any of them. Every such slot ships as a visibly marked
+- **Résumé (10 December 2026):** name, email, city, summary, the HITTRACK project for Wild Bout
+  Boxing Gym (six bullets, no dates or metrics), technical and professional skills, four
+  certifications (Certiport IT Specialist in Python, Networking and Cybersecurity; PMI Project
+  Management; no years), four completed courses, and the BSIT degree at FEU Institute of Technology,
+  2022 to 2027.
+- **Projects:** Docket, Project Barangay and FrictionLens, each with its own public repository.
+- **Kept off the page on purpose:** the street address and phone number on the résumé.
+
+Future work must not invent anything beyond this. Every missing slot ships as a visibly marked
 placeholder until the owner fills it in.
 
 ## Product Principles
