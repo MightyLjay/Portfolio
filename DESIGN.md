@@ -311,7 +311,7 @@ Formal and quiet: square, 2px bordered, Cabin 600.
 - **Disabled:** `aria-disabled`, 45% opacity, still focusable.
 
 ### Navigation
-A sticky navy masthead with the cartouche and name on the left. On desktop the links follow: Cabin 500, 15px, Mist at rest, white on hover and when current. The current section gets a 2px underline that draws from the left. A small on-band Résumé button and a 44px square theme toggle complete the bar. Below 64rem the links move into a navy drop-down panel under the bar, which dims the page with a flat scrim and closes on Escape, an outside tap or a link tap.
+A sticky navy masthead with the cartouche and name on the left. On desktop the links follow: Cabin 500, 15px, Mist at rest, white on hover and when current. The current section gets a 2px underline that draws from the left. A small on-band Résumé button and a 44px square theme toggle complete the bar. Below 64rem the links and the Résumé button move into a navy drop-down panel, and Proof becomes a 44px square icon button in the bar beside the theme toggle under the bar, which dims the page with a flat scrim and closes on Escape, an outside tap or a link tap.
 
 ### Series Cover (signature)
 Each project carries a 2:3 portrait cover in the narrow column. The top navy band reads "No. N", the white middle panel holds the title between two navy hairlines, and the bottom band holds the cartouche. Covers are decorative (`aria-hidden`), number the series strongest first, and are hidden in print.
@@ -329,7 +329,7 @@ A native modal dialog that rebuilds the projects as full-screen tri-band slides:
 - **Motion:** slides slide 24px over 320ms.
 
 ### Proof Mode (signature)
-A Proof toggle in the masthead (and "See the proof" in the colophon) lays a printer's proof over the live page:
+A Proof toggle in the masthead (a labelled button from 64rem, a square icon button in the bar below it) and "See the proof" in the colophon lays a printer's proof over the live page:
 - **Guides and ruler:** fixed column guides at the wrap edges and the grid's column edges, with a ruler under the masthead naming each span in pixels (Margin, Column, Gap).
 - **Marks:** dashed boxes with chips on the name, pitch, a hero button, every section title, the first lede, a fact label, the first entry and project titles, the first project cover, the skills legend and the contact email. Each chip gives the face, weight and size/leading ("Cabin 700 · 46/48 px"), the measure in `ch` where it matters, a touch-target height for the button, and the rendered WCAG contrast rounded down with its grade.
 - **Rhythm:** section padding is hatched and dimensioned in pixels at the right edge of the wrap.

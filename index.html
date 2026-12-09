@@ -1100,6 +1100,14 @@
       color: var(--series);
     }
     .proof-toggle[aria-pressed="true"] .icon { color: var(--proof-mark); }
+    /* Phones and tablets: Proof sits in the bar beside the theme toggle, so it is one tap away
+       instead of inside the menu. From 64rem the labelled button in the nav takes over. */
+    @media (max-width: 63.99rem) {
+      .site-nav__actions .proof-toggle { display: none; }
+    }
+    @media (min-width: 64rem) {
+      .proof-toggle--bar { display: none; }
+    }
 
     .proof-layer, .proof-guides { display: none; }
     .is-proof body { position: relative; }
@@ -1417,6 +1425,9 @@
       </nav>
 
       <div class="masthead__tools">
+        <button type="button" class="icon-btn proof-toggle proof-toggle--bar" aria-pressed="false" aria-label="Proof" title="Show this page as a printer's proof, measured in your browser" data-proof-toggle data-requires-js>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v4" /><path d="M2 7h4" /><path d="M17 2v4" /><path d="M22 7h-4" /><path d="M7 22v-4" /><path d="M2 17h4" /><path d="M17 22v-4" /><path d="M22 17h-4" /><circle cx="12" cy="12" r="2.5" /></svg>
+        </button>
         <button type="button" class="icon-btn theme-toggle" aria-pressed="false" aria-label="Dark theme" title="Dark theme" data-theme-toggle data-requires-js>
           <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
           <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>

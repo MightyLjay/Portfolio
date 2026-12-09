@@ -74,7 +74,7 @@ The page is styled like a mid-century paperback series called "The Non-Fiction S
 
 The goal was to make an interviewer curious. The page now proves its own craft in the visitor's browser instead of claiming it.
 
-**Proof mode.** The "Proof" button sits in the top bar, inside the menu on phones. A second "See the proof" button sits in the footer, and a link ending in `#proof` opens it directly. It lays a printer's proof over the live page, marked in red pencil:
+**Proof mode.** The "Proof" button sits in the top bar. On phones and tablets it is a square icon button beside the theme toggle. A second "See the proof" button sits in the footer, and a link ending in `#proof` opens it directly. It lays a printer's proof over the live page, marked in red pencil:
 - Column guides, with a ruler under the top bar naming each margin, column and gap in pixels.
 - Dashed boxes with labels on headings, paragraphs and a button. Each label gives the typeface, weight, size and line height (for example "Cabin 700 · 46/48 px"), the line length in `ch` where it matters, the button's touch-target height, and the measured colour contrast with its WCAG grade. Contrast is rounded down, so it never flatters the page.
 - Section spacing is hatched and labelled in pixels.
@@ -124,6 +124,13 @@ A review of the page found three weak spots: the project covers were type only, 
 - **Accessibility.** The masthead name link now takes its name from its text, which clears the one rule axe-core flagged ("label-content-name-mismatch").
 - **Checks passed:** an axe-core audit of 14 states with 0 violations (light and dark, four screen sizes, menu, Proof and Present). The résumé still prints on 2 pages on A4 and Letter, identical to before. There are no console errors, layout shift is 0.003, and the Impeccable detector reports 0 findings.
 
+### 5. Proof on phones (9 December 2026)
+
+Below 64rem, Proof used to sit inside the menu. It is now a 44 px square icon button in the top bar, beside the theme toggle, so it is one tap away. From 64rem the labelled Proof button in the navigation takes over, and the menu no longer repeats it. Pressed, it turns white with the red-pencil icon, like the desktop button.
+
+- **Checks passed:** no horizontal scrolling at 320, 360, 375, 768, 1024 and 1440 px in light and dark. The button is 44 × 44 px and turns Proof on, and Esc turns it off. axe-core reports 0 violations with Proof off and on at every width. The résumé still prints on 2 pages on A4 and Letter, and there are no console errors.
+- **Trade-off:** the extra button leaves the masthead name about 55 px on a 375 px phone, so it is cut short with an ellipsis. The full name is on the hero cover directly below.
+
 ---
 
 ## To develop
@@ -167,7 +174,6 @@ To add a project, fill in a `<li class="project">` block in the Projects section
 - **Sharpen the role line** in the hero, for example "Front-end engineer, design systems and accessibility".
 - **Self-host the fonts.** This removes the only third-party request, which helps privacy and speed and lets the page work offline.
 - **Automate the checks.** Docket's browser checks are in its repository (`tests/browser`); the portfolio page's checks are not in a repository yet. Bring those in too, then run both, plus the Impeccable detector, on every push with GitHub Actions.
-- **Proof mode on phones.** It is only reachable through the menu or the footer there. Consider a visible entry point.
 - **Optional extras:**
   - privacy-friendly analytics, to see whether visitors open Present or Proof
   - a case-study page per project
