@@ -4,7 +4,7 @@ A one-page hiring site that is also the résumé. Everything lives in one file, 
 
 The page is styled like a mid-century paperback series called "The Non-Fiction Series". Navy bands open and close the page, the hero is a white cover, each project is a numbered book cover, skills read like a contents page, and a colophon closes the page.
 
-**Status (10 December 2026):** design, features and checks are done. Project No. 1 is [Docket](https://github.com/MightyLjay/Docket), an offline-first kanban board built for this portfolio, and project No. 2 is [Project Barangay](https://github.com/MightyLjay/Project-Barangay), a disaster-response app for Philippine barangays, and project No. 3 is [FrictionLens](https://github.com/MightyLjay/FrictionLens), where AI personas test a website in a real browser. Your details from your résumé are in. Four placeholders are left in `[square brackets]` (see "Before publishing"), and the site is ready for GitHub Pages but not hosted yet (see "Host it" below).
+**Status (10 December 2026):** design, features and checks are done. Project No. 1 is [Docket](https://github.com/MightyLjay/Docket), an offline-first kanban board built for this portfolio, and project No. 2 is [Project Barangay](https://github.com/MightyLjay/Project-Barangay), a disaster-response app for Philippine barangays, and project No. 3 is [FrictionLens](https://github.com/MightyLjay/FrictionLens), where AI personas test a website in a real browser. Your details from your résumé are in. Three placeholders are left in `[square brackets]` (see "Before publishing"), and the site is ready for GitHub Pages but not hosted yet (see "Host it" below).
 
 ![Proof mode on the About section](proof-mode-preview.png)
 
@@ -180,7 +180,7 @@ Every placeholder the résumé could answer is now filled in.
 - **Hero and About:** the pitch and About text come from the résumé's summary. The About facts are Studying, Recent work, Focus and Certified.
 - **Experience:** one entry, HITTRACK: Boxing Gym Management System for Wild Bout Boxing Gym, with the résumé's six bullets lightly tightened. The dates are still a placeholder.
 - **Skills:** each skill now shows where it was used (a project or course) instead of a self-rated level. The groups are Languages, Frameworks, Data and APIs, and Practice. The résumé's professional skills, plus Microsoft Office and Google Workspace, are in the note under the groups.
-- **Education:** the BSIT degree at FEU Institute of Technology (2022 – 2027), the three Certiport IT Specialist certifications as one entry, PMI Project Management, and the four completed courses.
+- **Education:** the BSIT degree at FEU Institute of Technology (2022 – 2027), the three Certiport IT Specialist certifications as one entry, PMI Project Management, and the four completed courses. The résumé gives no years for the certifications or courses, so those entries have no date. To add a year later, put `<p class="entry__dates">2025</p>` under the entry's title.
 - **Kept off the page:** your street address and phone number. Anything on the page, or in its source, is public once it is hosted. The phone line is still commented out in the Contact section.
 - **Print.** Two things changed so the résumé stays on 2 pages:
   - Entries in print never had their own column layout, so titles were squeezed into the 24 mm date column. The placeholders were short enough to hide this. Print now places dates in the margin and everything else beside them.
@@ -199,7 +199,6 @@ Every placeholder the résumé could answer is now filled in.
    ```
    - **LinkedIn:** replace `YOUR-HANDLE` in the hero, the Contact section and the JSON-LD `sameAs`. If you have no LinkedIn, remove those three links instead.
    - **HITTRACK's dates:** `[Mon YYYY] – [Mon YYYY]` in Experience.
-   - **Certification years:** the two `[YYYY]` in Education.
    - **Contact line:** what you are open to (internship, junior role, remote or on-site) and how fast you reply.
    - **Optional:** a portrait (commented out in About) and your phone number (commented out in Contact).
    - When you publish, update `dateModified` in the JSON-LD and "Last updated" in the footer.

@@ -57,8 +57,8 @@ not been given yet.
   disables all of it (brief).
 - Icons are inline SVG from Heroicons or Lucide. No emoji as icons (brief).
 - Must hold at 375, 768, 1024 and 1440px, with no clipping at 200% zoom (brief).
-- Still pending from the owner: LinkedIn handle, HITTRACK's dates, the two certification years, and
-  what work they are open to (the contact line).
+- Still pending from the owner: LinkedIn handle, HITTRACK's dates, and what work they are open to
+  (the contact line). The certifications show without years, at the owner's request.
 
 ## Brand Commitments
 
