@@ -197,6 +197,15 @@ Shared links now show a picture. `og-image.png` is a 1200 × 630 card in the ser
 - **Keep it current.** If your name, role or the first three projects change, the picture needs rendering again. Link previews are cached, so LinkedIn may show the old picture until you refresh it in its Post Inspector.
 - **Checks passed:** exactly 1200 × 630 px. Nothing important sits within 15 px of the top or bottom edge, so X's slightly narrower crop loses nothing.
 
+### 12. FrictionLens plates and a recorded demo (10 December 2026)
+
+FrictionLens now shows the work the way Project Barangay does: plates under its one-liner and a demo link.
+
+- **Plates.** Three screenshots of FrictionLens testing its demo shop: a replay in the dashboard at the moment Jordan, a first-time visitor, meets a surprise $7.99 fee at the review step; then, on a phone, the report's scores and results matrix, and the finding that fee became. They use the same sizes as Barangay's (960 × 825 and 541 × 1101 WebP, 153 KB together), so they line up at one height. Each has alt text.
+- **Recorded demo.** FrictionLens needs a server with a browser and about 2 GB of memory, which no free host gives without a card, so the "Recorded demo" link opens a saved copy of one real test on GitHub Pages: <https://mightyljay.github.io/FrictionLens/>. It shows all 18 runs (6 personas × 3 journeys) with their replays and the full report. The note under the links says it is a saved copy. FrictionLens's DEPLOY.md ("Recorded demo") says how to record and publish a new one.
+- **Outcome** now says 132 automated tests.
+- **Checks passed:** axe-core reports 0 violations in light and dark; nothing scrolls sideways at 320, 375 and 1280 px; the three plates share one height at 1280 px, and at 375 px the replay spans the row with the phones two across; no console errors; the résumé still prints on 2 pages on A4 and Letter.
+
 ---
 
 ## To develop
@@ -221,7 +230,7 @@ Shared links now show a picture. `og-image.png` is a 1200 × 630 card in the ser
 
 ### Next: a fourth project, or a stronger third
 
-Docket is project No. 1, Project Barangay No. 2 and FrictionLens No. 3. When FrictionLens is hosted, add its "Live site" link and plates, and update its Outcome. Other ideas (projects are ordered strongest first, so reorder if a new one is stronger):
+Docket is project No. 1, Project Barangay No. 2 and FrictionLens No. 3. FrictionLens links to a recorded demo; if it is ever hosted live, swap that link for "Live demo". Other ideas (projects are ordered strongest first, so reorder if a new one is stronger):
 - **Accessible colour-palette builder** that only produces colours passing WCAG contrast. It is small and pairs naturally with Proof mode.
 - **Dashboard on a public data source** (transit, weather or open government data) with fast tables and charts.
 

@@ -1839,6 +1839,17 @@
             <div class="project__body">
               <h3 class="project__title">FrictionLens</h3>
               <p class="project__lede lede">AI personas test a website in a real browser and show where customers get stuck.</p>
+              <figure class="plates">
+                <div class="plates__row">
+                  <img class="plates__wide" src="images/frictionlens-replay.webp" width="960" height="825" loading="lazy" decoding="async"
+                    alt="A FrictionLens replay in the dashboard. Jordan, a first-time visitor, has reached the review step of the demo shop’s checkout, and the think-aloud timeline shows the moment: “Wait, there’s a $7.99 handling fee that wasn’t in my cart,” with the findings that step raised.">
+                  <img class="plates__phone" src="images/frictionlens-report-phone.webp" width="541" height="1101" loading="lazy" decoding="async"
+                    alt="The report on a phone: a health score of 42 out of 100, 83% of journeys completed (15 of 18) and a friction score of 23, above the results matrix, where Alex, the keyboard-only persona, abandoned sign-up and checkout.">
+                  <img class="plates__phone" src="images/frictionlens-finding-phone.webp" width="541" height="1101" loading="lazy" decoding="async"
+                    alt="A finding on a phone: “A $7.99 handling fee appears for the first time on the review step,” marked high severity and unexpected cost, seen by 5 personas, with Jordan’s and Sam’s words quoted.">
+                </div>
+                <figcaption>A replay in the dashboard: Jordan meets a surprise $7.99 fee at the review step. Then, on a phone, the report and the finding that fee became.</figcaption>
+              </figure>
               <p class="project__about">Pick personas, such as a 72-year-old with low vision, a keyboard-only user or someone on a budget phone over slow 3G, and journeys such as “reach checkout”. Each persona drives a real Chromium browser through the site, thinking aloud. Site owners get a replay of every step, the moments of confusion, and a ranked list of what to fix.</p>
               <ul class="project__points">
                 <li>Replay of every step: the screenshot, what the persona thought, and a confusion score.</li>
@@ -1849,7 +1860,7 @@
               <dl class="project__facts">
                 <div>
                   <dt>Outcome</dt>
-                  <dd>Automatic checks catch 7 of 8 planted flaws. 124 automated tests.</dd>
+                  <dd>Automatic checks catch 7 of 8 planted flaws. 132 automated tests.</dd>
                 </div>
                 <div>
                   <dt>My role</dt>
@@ -1866,13 +1877,19 @@
               </dl>
               <ul class="project__links">
                 <li>
+                  <a class="link-icon" href="https://mightyljay.github.io/FrictionLens/">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+                    Recorded demo<span class="visually-hidden">: FrictionLens</span>
+                  </a>
+                </li>
+                <li>
                   <a class="link-icon" href="https://github.com/MightyLjay/FrictionLens">
                     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg>
                     Source code<span class="visually-hidden">: FrictionLens</span>
                   </a>
                 </li>
               </ul>
-              <p class="project__note">Not hosted yet. Its README runs it locally in seven commands, with a flawed demo shop to test.</p>
+              <p class="project__note">The demo is a saved copy of one real test: every persona’s replay and the full report. Running new tests needs a server with a browser, so its README sets FrictionLens up locally in seven commands.</p>
             </div>
           </li>
         </ol>
