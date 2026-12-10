@@ -206,6 +206,15 @@ FrictionLens now shows the work the way Project Barangay does: plates under its 
 - **Outcome** now says 132 automated tests.
 - **Checks passed:** axe-core reports 0 violations in light and dark; nothing scrolls sideways at 320, 375 and 1280 px; the three plates share one height at 1280 px, and at 375 px the replay spans the row with the phones two across; no console errors; the résumé still prints on 2 pages on A4 and Letter.
 
+### 13. Docket shown like Project Barangay (10 December 2026)
+
+Docket's entry now has the same parts as Project Barangay's, and its screenshots show the interface after a design critique and fixes in Docket itself (its repository, commit `243dcb6`).
+
+- **Plates.** Three screenshots in `images/`: the board on a laptop with Under the hood open on its journal (`docket-board.webp`), then a phone: the board with its column switcher (`docket-phone.webp`), and the time bar stepped back to step 2 of 5 (`docket-time-travel-phone.webp`). Each was taken in Chromium at 2x from a real session (one card moved, two added, one finished), then scaled and encoded as WebP in the browser to the plate sizes Project Barangay uses: 960 × 825 for the wide shot and 541 × 1101 for phones, so the existing plate layout sets them at one height with no CSS change. 111 KB together, lazy-loaded, with alt text and one caption.
+- **About and highlights.** A short description (every change is an operation in a log, and the board is what the log adds up to), then four highlights as square navy bullets: time travel, device sync with no server, flow insights, and keyboard and touch drag and drop with 0 axe violations. Print and Present mode leave them out, as they do for Project Barangay.
+- **Outcome.** Now 252 automated checks (35 unit, 217 in the browser), after the new checks that came with the fixes. The "Try it on this page" board is unchanged and still loads only when asked.
+- **Retake the plates** if Docket's look changes. The script that made them drives the live board, so a new set takes a minute.
+
 ---
 
 ## To develop
@@ -238,7 +247,7 @@ To add a project, fill in a `<li class="project">` block in the Projects section
 
 ### Improvements (later)
 
-- **Show the projects.** All three covers have art. Give each new project cover art in the series colours (see Series Cover in `DESIGN.md`). Project Barangay has screenshots (see Plates in `DESIGN.md`) and Docket can be tried on the page (see Demo). Add plates to Docket and FrictionLens the same way, or a 30-second recording (WebP, sized for display, with alt text).
+- **Show the projects.** All three covers have art. Give each new project cover art in the series colours (see Series Cover in `DESIGN.md`). All three projects have screenshots (see Plates in `DESIGN.md`), and Docket can also be tried on the page (see Demo). Give a new project plates the same way, or a 30-second recording (WebP, sized for display, with alt text).
 - **Automate the checks.** Docket's browser checks are in its repository (`tests/browser`); the portfolio page's checks are not in a repository yet. Bring those in too, then run both, plus the Impeccable detector, on every push with GitHub Actions.
 - **Optional extras:**
   - privacy-friendly analytics, to see whether visitors open Present or Proof

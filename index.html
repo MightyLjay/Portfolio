@@ -1698,10 +1698,28 @@
             <div class="project__body">
               <h3 class="project__title">Docket</h3>
               <p class="project__lede lede">A private, offline-first kanban board: no account, no backend.</p>
+              <figure class="plates">
+                <div class="plates__row">
+                  <img class="plates__wide" src="images/docket-board.webp" width="960" height="825" loading="lazy" decoding="async"
+                    alt="Docket on a laptop: To do and Doing columns with split-flap counts of 04 and 01, and the Under the hood panel open on its journal, which lists the last four changes with the time and the tab that made each one.">
+                  <img class="plates__phone" src="images/docket-phone.webp" width="541" height="1101" loading="lazy" decoding="async"
+                    alt="Docket on a phone: a switcher with counts for To do, Doing and Done above the To do column and its four cards.">
+                  <img class="plates__phone" src="images/docket-time-travel-phone.webp" width="541" height="1101" loading="lazy" decoding="async"
+                    alt="The time bar on a phone, stepped back to step 2 of 5: the board as it was after the first card moved to Doing, with Restore this version and Back to now.">
+                </div>
+                <figcaption>The board with Under the hood open on its journal, then a phone: the board, and the time bar stepping back through the same changes.</figcaption>
+              </figure>
+              <p class="project__about">Every change is saved in the browser as you make it and kept as an operation in a log, and the board is whatever that log adds up to. That one idea gives Docket what most boards need a server for: open tabs stay in step, the app works offline after one visit, you can rewind through every change, and two devices merge their histories directly. It is styled like a station departures board, so a count flips like a split-flap display whenever the board changes.</p>
+              <ul class="project__points">
+                <li>Time travel: drag a slider back through every change, watch the board rewind, and restore any earlier version.</li>
+                <li>Device sync with no server: two devices link over WebRTC from a QR code, or swap a sync file, and changes made on both are kept.</li>
+                <li>Flow insights worked out in the browser from the log: time to finish, where cards wait, and what finished each day.</li>
+                <li>Drag and drop by mouse, touch and keyboard, with every move announced to screen readers. axe-core finds no violations in 36 states.</li>
+              </ul>
               <dl class="project__facts">
                 <div>
                   <dt>Outcome</dt>
-                  <dd>Works offline after one visit. 245 automated checks, 0&nbsp;axe violations.</dd>
+                  <dd>Works offline after one visit. 252 automated checks, 0&nbsp;axe violations.</dd>
                 </div>
                 <div>
                   <dt>My role</dt>
