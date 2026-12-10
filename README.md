@@ -227,6 +227,14 @@ HITTRACK, the gym management system for Wild Bout Boxing Gym that you built in a
 - **Also changed.** The Projects intro now says four projects: the first three solo, and HITTRACK with a capstone team. The About paragraph now says "the first three projects below are my own". Present mode's stage is now focusable (`tabindex="0"`, with its focus ring drawn inside it). HITTRACK's slide has no links, so on a short screen its text scrolled with nothing a keyboard could reach, and axe-core flagged that at 320 px.
 - **Checks passed:** axe-core reports 0 violations at 320, 360, 375, 768, 1024, 1280 and 1440 px in light and dark, with Proof off, Proof on, and Present open on HITTRACK's slide (42 states). Nothing scrolls sideways, there are no console errors or outside requests, all three plates load, and at 1280 px they share one height. The résumé prints on 2 pages on A4 and Letter, at the same layout height as before.
 
+### 15. Every project on the first screen (11 December 2026)
+
+The hero shelf used to list only the first three projects, so HITTRACK, No. 4, did not appear under the buttons. It now lists every project.
+
+- **Fit.** All four sit on one row from 768 to 1920 px wide, with no overflow. The hero is exactly as tall as it was with three, so the bottom band stays on the first screen wherever it did before. Phones still skip the shelf.
+- **Checks passed:** axe-core 0 violations at 320–1440 px in light and dark with Proof off and on, nothing scrolls sideways, and the résumé still prints on 2 pages on A4 and Letter.
+- **Later:** a fifth project would need another fit check at 768 px, where four already reach the page edges.
+
 ---
 
 ## To develop
@@ -255,7 +263,7 @@ Docket is project No. 1, Project Barangay No. 2, FrictionLens No. 3 and HITTRACK
 - **Accessible colour-palette builder** that only produces colours passing WCAG contrast. It is small and pairs naturally with Proof mode.
 - **Dashboard on a public data source** (transit, weather or open government data) with fast tables and charts.
 
-To add a project, fill in a `<li class="project">` block in the Projects section. Present mode, the print layout and the hero shelf (first three projects only) pick it up automatically. Renumber the covers by hand ("No. 1", "No. 2" and so on), because each cover's number is written in the markup.
+To add a project, fill in a `<li class="project">` block in the Projects section. Present mode, the print layout and the hero shelf pick it up automatically. Renumber the covers by hand ("No. 1", "No. 2" and so on), because each cover's number is written in the markup.
 
 ### Improvements (later)
 

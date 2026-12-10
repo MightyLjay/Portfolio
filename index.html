@@ -623,7 +623,7 @@
       .hero__actions { flex-direction: column; align-items: stretch; width: min(100%, 20rem); }
     }
 
-    /* The shelf: the first three projects under the hero actions, so the work is on the
+    /* The shelf: every project under the hero actions, so the work is on the
        first screen. The script builds it from the projects. It shows only where the first
        screen has room for it, and adds miniature covers where there is room for those too. */
     .shelf { display: none; }
@@ -2240,11 +2240,10 @@
       });
     });
 
-    /* ---------- The shelf: the first three projects, linked from the hero ---------- */
+    /* ---------- The shelf: every project, linked from the hero ---------- */
     var shelf = document.querySelector('.shelf');
     if (shelf) {
       forEach(document.querySelectorAll('.series > .project'), function (project, i) {
-        if (i > 2) return;
         var n = i + 1;
         var heading = project.querySelector('.project__title');
         var cover = project.querySelector('.cover');
