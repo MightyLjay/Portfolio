@@ -24,6 +24,7 @@ The page is styled like a mid-century paperback series called "The Non-Fiction S
 | `.impeccable/config.json` | Design-checker settings, including three recorded exceptions (see "Known limitations") | Yes |
 | `.impeccable/design.json` | Machine-readable copy of `DESIGN.md`, generated from it | Yes |
 | `.impeccable/surfaces/index-html.md` | The design direction the page was built to | Yes |
+| `og-image.png` | The 1200 × 630 link-preview picture for LinkedIn, Messenger, Slack and X | Yes |
 | `proof-mode-preview.png` | Screenshot used above | Optional |
 | `.impeccable/config.local.json`, `.impeccable/hook.cache.json` | Local state for this machine | No. `.gitignore` already excludes them |
 | `.impeccable/mocks/`, `questions/`, `review/` | Local working files | No. Each folder already ignores itself |
@@ -187,6 +188,15 @@ Every placeholder the résumé could answer is now filled in.
   - The printed résumé leaves out what it already prints elsewhere: the About facts, the second About paragraph and the professional-skills note. It also leaves out the completed courses, which did not fit on US Letter. All of these still show on screen.
 - **Checks passed:** 2 pages on A4 and Letter, axe-core 0 violations at 320–1440 px in light and dark with Proof off and on, nothing scrolls sideways, no console errors, and the JSON-LD parses.
 
+### 11. Link-preview picture (10 December 2026)
+
+Shared links now show a picture. `og-image.png` is a 1200 × 630 card in the series style, and the Open Graph and X tags already pointed to it.
+
+- **What it shows.** A navy band with the LJA mark and "Portfolio and résumé". Below it, your name, role, a navy rule and "IT student at FEU Institute of Technology", beside the three project covers, No. 1 to No. 3. A closing band reads "Manila, Philippines · Graduating in 2027" and the site's address.
+- **How it was made.** It was rendered in a browser from the page's own stylesheet, fonts and cover markup, so the colours, type and covers match the site exactly. It is 64 KB.
+- **Keep it current.** If your name, role or the first three projects change, the picture needs rendering again. Link previews are cached, so LinkedIn may show the old picture until you refresh it in its Post Inspector.
+- **Checks passed:** exactly 1200 × 630 px. Nothing important sits within 15 px of the top or bottom edge, so X's slightly narrower crop loses nothing.
+
 ---
 
 ## To develop
@@ -205,12 +215,9 @@ Every placeholder the résumé could answer is now filled in.
 2. **Write result-first bullets.** Use a verb, what changed, and a number with a baseline and timeframe. Cut anything you could not defend in an interview. For example:
    - "Improved performance" becomes "Cut checkout page load from 4.1 s to 1.2 s by code-splitting the product gallery."
    - "Responsible for the design system" becomes "Built a component library now used by 6 teams, cutting new-screen build time by about 30%."
-3. **Make `og-image.png`** (1200 × 630). The tags already point to it, but the file does not exist yet, so shared links have no picture.
-4. **Host it.** This repo can serve the site with GitHub Pages, which is free for public repos. In the repo's Settings, open Pages, choose "Deploy from a branch", then pick branch `main` and folder `/ (root)`. The site goes live at `https://mightyljay.github.io/Portfolio/` within a few minutes, which is the address the canonical link, `og:url`, `og:image` and the JSON-LD ids already use. If you rename the repo to `mightyljay.github.io` for a shorter address (the site is then `https://mightyljay.github.io/`) or add a custom domain, change those to match.
-   - This repository is private, and GitHub Pages only serves private repositories on paid plans, so make it public first (Settings, General, Danger Zone, Change visibility). Everything in it becomes readable, including the placeholders, so fill in your details before or soon after.
-   - Docket is already live at `https://mightyljay.github.io/Docket/`, where project 1's "Live site" link and the "Try it on this page" frame point, and its repository is public.
-5. **Re-check after the last details.** Re-run the checks: print still fits 2 pages, and nothing overflows at 320–1440 px.
-6. **Confirm the assumptions.** The design name and colour names in `DESIGN.md` and the "(inferred)" lines in `PRODUCT.md` were written without your review.
+3. **Hosting is on.** The site is live at `https://mightyljay.github.io/Portfolio/` from branch `main`, folder `/ (root)`, through GitHub Pages. Every push to `main` updates it within a few minutes. The canonical link, `og:url`, `og:image` and the JSON-LD ids use this address. If you rename the repo to `mightyljay.github.io` for a shorter address, or add a custom domain, change them to match. Docket is live too, at `https://mightyljay.github.io/Docket/`.
+4. **Re-check after the last details.** Re-run the checks: print still fits 2 pages, and nothing overflows at 320–1440 px.
+5. **Confirm the assumptions.** The design name and colour names in `DESIGN.md` and the "(inferred)" lines in `PRODUCT.md` were written without your review.
 
 ### Next: a fourth project, or a stronger third
 

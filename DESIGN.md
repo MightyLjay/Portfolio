@@ -349,6 +349,9 @@ A Proof toggle in the masthead (a labelled button from 64rem, a square icon butt
 ### Colophon Imprint
 After load, the colophon adds one line written in the visitor's browser: the local time and date, the HTML file's size, the load time and the number of text elements that pass WCAG AA. Nothing in it is hard-coded.
 
+### Link Preview Card
+`og-image.png`, 1200 × 630, is the series cover laid sideways. A 72px navy band carries the cartouche and "Portfolio and résumé" in On-Band Mist. The white panel sets the name in Display type (88px, 82% width, balanced over two lines), the Role line, the 3px × 64px series rule and one serif line in Muted Slate, beside the first three project covers at 170px wide. An 84px navy band closes it with the location, the graduation year and the site's address. It uses the light theme only, and the gutters stay at 64px so crops lose nothing.
+
 ### Contents Leaders
 Skills are set like a book's contents page: a 2px navy-underlined group heading, then each skill with a dotted leader running to its evidence in muted Cabin: the project or course where it was used, such as "HITTRACK, Barangay". There are no self-rated levels. A legend beneath the groups says what the right-hand column means; on screen it also lists the professional skills.
 
