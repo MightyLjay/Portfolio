@@ -212,7 +212,7 @@ Docket's entry now has the same parts as Project Barangay's, and its screenshots
 
 - **Plates.** Three screenshots in `images/`: the board on a laptop with Under the hood open on its journal (`docket-board.webp`), then a phone: the board with its column switcher (`docket-phone.webp`), and the time bar stepped back to step 2 of 5 (`docket-time-travel-phone.webp`). Each was taken in Chromium at 2x from a real session (one card moved, two added, one finished), then scaled and encoded as WebP in the browser to the plate sizes Project Barangay uses: 960 × 825 for the wide shot and 541 × 1101 for phones, so the existing plate layout sets them at one height with no CSS change. 111 KB together, lazy-loaded, with alt text and one caption.
 - **About and highlights.** A short description (every change is an operation in a log, and the board is what the log adds up to), then four highlights as square navy bullets: time travel, device sync with no server, flow insights, and keyboard and touch drag and drop with 0 axe violations. Print and Present mode leave them out, as they do for Project Barangay.
-- **Outcome.** Now 252 automated checks (35 unit, 217 in the browser), after the new checks that came with the fixes. The "Try it on this page" board is unchanged and still loads only when asked.
+- **Outcome.** Now 254 automated checks (35 unit, 219 in the browser), after the new checks that came with the fixes. The "Try it on this page" board is unchanged and still loads only when asked.
 - **Retake the plates** if Docket's look changes. The script that made them drives the live board, so a new set takes a minute.
 
 ---
