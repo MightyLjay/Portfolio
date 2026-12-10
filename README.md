@@ -4,7 +4,7 @@ A one-page hiring site that is also the résumé. Everything lives in one file, 
 
 The page is styled like a mid-century paperback series called "The Non-Fiction Series". Navy bands open and close the page, the hero is a white cover, each project is a numbered book cover, skills read like a contents page, and a colophon closes the page.
 
-**Status (10 December 2026):** design, features and checks are done. Project No. 1 is [Docket](https://github.com/MightyLjay/Docket), an offline-first kanban board built for this portfolio, and project No. 2 is [Project Barangay](https://github.com/MightyLjay/Project-Barangay), a disaster-response app for Philippine barangays, and project No. 3 is [FrictionLens](https://github.com/MightyLjay/FrictionLens), where AI personas test a website in a real browser. Your details from your résumé are in. Three placeholders are left in `[square brackets]` (see "Before publishing"). The repository is public and the site is live at <https://mightyljay.github.io/Portfolio/> through GitHub Pages, from `main`.
+**Status (10 December 2026):** design, features and checks are done. Project No. 1 is [Docket](https://github.com/MightyLjay/Docket), an offline-first kanban board built for this portfolio, and project No. 2 is [Project Barangay](https://github.com/MightyLjay/Project-Barangay), a disaster-response app for Philippine barangays, and project No. 3 is [FrictionLens](https://github.com/MightyLjay/FrictionLens), where AI personas test a website in a real browser. Project No. 4 is HITTRACK, the gym management system from your Experience section, built in a capstone team (on screen only; it has no links yet). Your details from your résumé are in. Three placeholders are left in `[square brackets]` (see "Before publishing"). The repository is public and the site is live at <https://mightyljay.github.io/Portfolio/> through GitHub Pages, from `main`.
 
 ![Proof mode on the About section](proof-mode-preview.png)
 
@@ -215,6 +215,18 @@ Docket's entry now has the same parts as Project Barangay's, and its screenshots
 - **Outcome.** Now 262 automated checks (37 unit, 225 in the browser), after the new checks that came with two rounds of design fixes in Docket. The plates were retaken after the second round. The "Try it on this page" board is unchanged and still loads only when asked.
 - **Retake the plates** if Docket's look changes. The script that made them drives the live board, so a new set takes a minute.
 
+### 14. HITTRACK, project No. 4 (10 December 2026)
+
+HITTRACK, the gym management system for Wild Bout Boxing Gym that you built in a capstone team, is now a project as well as the Experience entry. It is No. 4, after the three solo projects. Experience already shows it above Projects, so the hero shelf, the other covers and `og-image.png` stay as they were.
+
+- **Entry.** The same fields as the other projects. Outcome: deployed and tested with the gym, with the issues from its QA round fixed. My role: the web app's admin, coach and member portals and their Firestore data, in a capstone team. Built with: React 19, Vite, Firebase Auth and Firestore and Vercel, plus Expo and TensorFlow Lite for the phone app. Hardest part: three parts of the system each saved a member's level, so one function now decides it. Every fact was checked in the code of the two apps (from `HITTRACK-Web.zip` and `HITTRACK-App-main.zip`), and the wording does not repeat the Experience bullets.
+- **On screen only.** A short description, four highlights (the adaptive coach's seven rules, the camera training lab, classes that cannot be overbooked, and the Firestore security rules) and plates. The whole entry is `screen-only`, because Experience already prints HITTRACK, so the résumé is unchanged. Present mode shows it as slide 5 of 6.
+- **No links yet.** The GitHub addresses tried (`MightyLjay/HITTRACK`, `HITTRACK-Web` and `HITTRACK-App`) return 404, and the code lives in a groupmate's repositories. When you have the address, copy a `<ul class="project__links">` block from another project, with Source code (and Live site if there is one).
+- **Plates.** Three screenshots of the web app on invented demo data, not the gym's: the coach portal with one member's punch analytics from the phone's camera lab (`project-hittrack-coach.webp`), then on a phone, the adaptive coach on the member home screen (`project-hittrack-adaptive-phone.webp`) and the Beginner division of the leaderboard (`project-hittrack-leaderboard-phone.webp`). The web app ran locally with Firebase swapped for an in-memory stand-in holding demo members and coaches, so nothing touched the gym's real project. The screenshots were taken in Chromium at 2x and encoded as WebP at the plate sizes (960 × 825 and 541 × 1101), 104 KB together. The caption says the data is a demo. The camera lab itself runs only in a phone build, so it has no plate.
+- **Cover art.** The app's last-14-days grid: "LAST 14 DAYS" over two weeks of day tiles, navy with a white tick on trained days and outlined on rest days, then "11 TRAINED". The ticks use a new `.tick` class, a white stroke. The outlines switch to pale blue in dark mode, like the other covers.
+- **Also changed.** The Projects intro now says four projects: the first three solo, and HITTRACK with a capstone team. The About paragraph now says "the first three projects below are my own". Present mode's stage is now focusable (`tabindex="0"`, with its focus ring drawn inside it). HITTRACK's slide has no links, so on a short screen its text scrolled with nothing a keyboard could reach, and axe-core flagged that at 320 px.
+- **Checks passed:** axe-core reports 0 violations at 320, 360, 375, 768, 1024, 1280 and 1440 px in light and dark, with Proof off, Proof on, and Present open on HITTRACK's slide (42 states). Nothing scrolls sideways, there are no console errors or outside requests, all three plates load, and at 1280 px they share one height. The résumé prints on 2 pages on A4 and Letter, at the same layout height as before.
+
 ---
 
 ## To develop
@@ -237,9 +249,9 @@ Docket's entry now has the same parts as Project Barangay's, and its screenshots
 4. **Re-check after the last details.** Re-run the checks: print still fits 2 pages, and nothing overflows at 320–1440 px.
 5. **Confirm the assumptions.** The design name and colour names in `DESIGN.md` and the "(inferred)" lines in `PRODUCT.md` were written without your review.
 
-### Next: a fourth project, or a stronger third
+### Next: a fifth project, or a stronger third
 
-Docket is project No. 1, Project Barangay No. 2 and FrictionLens No. 3. FrictionLens links to a recorded demo; if it is ever hosted live, swap that link for "Live demo". Other ideas (projects are ordered strongest first, so reorder if a new one is stronger):
+Docket is project No. 1, Project Barangay No. 2, FrictionLens No. 3 and HITTRACK No. 4. FrictionLens links to a recorded demo; if it is ever hosted live, swap that link for "Live demo". Other ideas (projects are ordered strongest first, so reorder if a new one is stronger):
 - **Accessible colour-palette builder** that only produces colours passing WCAG contrast. It is small and pairs naturally with Proof mode.
 - **Dashboard on a public data source** (transit, weather or open government data) with fast tables and charts.
 
@@ -247,7 +259,7 @@ To add a project, fill in a `<li class="project">` block in the Projects section
 
 ### Improvements (later)
 
-- **Show the projects.** All three covers have art. Give each new project cover art in the series colours (see Series Cover in `DESIGN.md`). All three projects have screenshots (see Plates in `DESIGN.md`), and Docket can also be tried on the page (see Demo). Give a new project plates the same way, or a 30-second recording (WebP, sized for display, with alt text).
+- **Show the projects.** All four covers have art. Give each new project cover art in the series colours (see Series Cover in `DESIGN.md`). All four projects have screenshots (see Plates in `DESIGN.md`), and Docket can also be tried on the page (see Demo). Give a new project plates the same way, or a 30-second recording (WebP, sized for display, with alt text).
 - **Automate the checks.** Docket's browser checks are in its repository (`tests/browser`); the portfolio page's checks are not in a repository yet. Bring those in too, then run both, plus the Impeccable detector, on every push with GitHub Actions.
 - **Optional extras:**
   - privacy-friendly analytics, to see whether visitors open Present or Proof

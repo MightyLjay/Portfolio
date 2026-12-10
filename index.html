@@ -923,6 +923,7 @@
     .cover__art .outline { fill: var(--paper-raised); stroke: var(--rule-accent); stroke-width: 1.5; }
     .cover__art .bar { fill: var(--rule-accent); } /* a lit signal bar: navy, or pale blue in dark mode, like the outlines */
     .cover__art .label--mid { text-anchor: middle; }
+    .cover__art .tick { fill: none; stroke: var(--on-series); stroke-width: 2; } /* a white check on a navy day tile */
     .cover__title span {
       padding-block: 0.625rem;
       border-block: 1px solid var(--rule-accent);
@@ -1133,6 +1134,7 @@
     }
 
     .present__stage { display: grid; min-height: 0; overflow: auto; }
+    .present__stage:focus-visible { outline-offset: -3px; } /* inside the stage, so the bars don't hide it */
     .slide {
       grid-area: 1 / 1;
       display: flex;
@@ -1614,7 +1616,7 @@
         <div data-reveal>
           <div class="prose">
             <p class="lede">I’m an Information Technology student at FEU Institute of Technology, specializing in web and mobile application development. I build responsive interfaces, manage application data and integrate APIs, working in HTML, CSS, JavaScript, Kotlin and SQL.</p>
-            <p class="screen-only">My largest build so far is HITTRACK, a gym management system for web and mobile that I deployed and tested with a working boxing gym. The projects below are my own: an offline-first kanban board, a disaster-response app for Philippine barangays, and a tool where AI personas test a website.</p>
+            <p class="screen-only">My largest build so far is HITTRACK, a gym management system for web and mobile that I deployed and tested with a working boxing gym. The first three projects below are my own: an offline-first kanban board, a disaster-response app for Philippine barangays, and a tool where AI personas test a website.</p>
           </div>
           <!-- Optional portrait. If you add one, keep the alt text descriptive:
           <img src="portrait.jpg" width="320" height="400" alt="Lowell Jaystyn Ang at [where], [what they are doing]" loading="lazy">
@@ -1669,7 +1671,7 @@
         <div class="section__head">
           <h2 class="section__title" id="projects-title" data-reveal>Projects</h2>
           <div data-reveal>
-            <p class="section__intro lede">Three projects I designed, built and tested on my own, strongest first.</p>
+            <p class="section__intro lede">Four projects, strongest first. I designed, built and tested the first three on my own, and HITTRACK with a capstone team.</p>
             <div class="present-cta" data-requires-js>
               <button type="button" class="btn btn--primary" aria-haspopup="dialog" data-present-open>
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20" /><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /><path d="m7 21 5-5 5 5" /></svg>
@@ -1910,6 +1912,64 @@
               <p class="project__note">The demo is a saved copy of one real test: every persona’s replay and the full report. Running new tests needs a server with a browser, so its README sets FrictionLens up locally in seven commands.</p>
             </div>
           </li>
+
+          <!-- HITTRACK is also the Experience entry, which the résumé prints, so this project is screen-only. -->
+          <li class="project screen-only" data-reveal>
+            <div class="cover" aria-hidden="true">
+              <div class="cover__band">No. 4</div>
+              <div class="cover__title cover__title--art">
+                <svg class="cover__art" viewBox="0 0 128 78" focusable="false">
+                  <text class="label" x="0" y="14.4">LAST 14 DAYS</text>
+                  <rect class="tile" x="0" y="22" width="16" height="16" /><rect class="tile" x="18.67" y="22" width="16" height="16" /><rect class="outline" x="38.08" y="22.75" width="14.5" height="14.5" /><rect class="tile" x="56" y="22" width="16" height="16" /><rect class="tile" x="74.67" y="22" width="16" height="16" /><rect class="tile" x="93.33" y="22" width="16" height="16" /><rect class="outline" x="112.75" y="22.75" width="14.5" height="14.5" />
+                  <rect class="tile" x="0" y="42" width="16" height="16" /><rect class="tile" x="18.67" y="42" width="16" height="16" /><rect class="tile" x="37.33" y="42" width="16" height="16" /><rect class="outline" x="56.75" y="42.75" width="14.5" height="14.5" /><rect class="tile" x="74.67" y="42" width="16" height="16" /><rect class="tile" x="93.33" y="42" width="16" height="16" /><rect class="tile" x="112" y="42" width="16" height="16" />
+                  <path class="tick" d="M4 30.5l3 3 5-6M22.67 30.5l3 3 5-6M60 30.5l3 3 5-6M78.67 30.5l3 3 5-6M97.33 30.5l3 3 5-6M4 50.5l3 3 5-6M22.67 50.5l3 3 5-6M41.33 50.5l3 3 5-6M78.67 50.5l3 3 5-6M97.33 50.5l3 3 5-6M116 50.5l3 3 5-6" />
+                  <text class="label" x="0" y="74.4">11 TRAINED</text>
+                </svg>
+                <span>HITTRACK</span>
+              </div>
+              <div class="cover__band"><span class="cartouche">LJA</span></div>
+            </div>
+            <div class="project__body">
+              <h3 class="project__title">HITTRACK</h3>
+              <p class="project__lede lede">A gym management system for Wild Bout Boxing Gym, with its own portal for members, coaches and admins.</p>
+              <figure class="plates">
+                <div class="plates__row">
+                  <img class="plates__wide" src="images/project-hittrack-coach.webp" width="960" height="825" loading="lazy" decoding="async"
+                    alt="HITTRACK’s coach portal on demo data. A roster of members, each with a level, workout count and streak, beside the selected member’s panel: Beginner, a 6-day streak, 18 workouts, 80% of this week done, medical clearance with no injury declared, and punch analytics from 6 camera sessions, with punch speed at 20 reps a minute, form quality 80% and rhythm 78%.">
+                  <img class="plates__phone" src="images/project-hittrack-adaptive-phone.webp" width="541" height="1101" loading="lazy" decoding="async"
+                    alt="The member home screen on a phone. The adaptive coach, marked rule-based with a difficulty of 4.1, makes two decisions: Ready to Level Up after two perfect weeks, and Strong Week at 80% done. Below are the week’s days and a grid of the last 14 days with 11 trained.">
+                  <img class="plates__phone" src="images/project-hittrack-leaderboard-phone.webp" width="541" height="1101" loading="lazy" decoding="async"
+                    alt="The leaderboard’s Beginner division on a phone: a podium with the member in second place, marked You, between first and third, then the ranked list with each member’s goal, workouts, streak and points.">
+                </div>
+                <figcaption>Shown on invented demo data. A coach’s portal with one member’s punch analytics from the phone’s camera lab, then a member’s phone: the adaptive coach, and the Beginner division of the leaderboard.</figcaption>
+              </figure>
+              <p class="project__about">Members start with a 7-day trial and a short setup that gives them a 28-day training plan for their level and goal. Then they book classes and train with the team’s phone app, which counts reps by pose detection. Coaches follow each member’s sessions and leave feedback on them, and admins run memberships, payments, classes and announcements. A member’s status (trial, active, paused or expired) is never stored: it is worked out from dates, in one place.</p>
+              <ul class="project__points">
+                <li>An adaptive coach made of seven plain rules: two perfect weeks suggest a level up, two weeks under 40% ease the plan off, and missed days bring a reset day. Each decision says why it fired.</li>
+                <li>A camera training lab in the phone app: MoveNet pose detection finds 17 body points and counts jabs, hooks, squats and slips, and coaches see the results on the web as punch analytics.</li>
+                <li>No overbooked classes: one Firestore transaction checks the free spots and saves the booking, so two members can’t both take the last place.</li>
+                <li>Firestore security rules: members can’t change their own membership, role or status, only admins record payments, and a removed payment is kept in a record nobody can edit.</li>
+              </ul>
+              <dl class="project__facts">
+                <div>
+                  <dt>Outcome</dt>
+                  <dd>Deployed and tested with Wild Bout Boxing Gym. Issues from its QA round fixed.</dd>
+                </div>
+                <div>
+                  <dt>My role</dt>
+                  <dd>Web app: the admin, coach and member portals and their Firestore data, in a capstone team.</dd>
+                </div>
+                <div>
+                  <dt>Built with</dt>
+                  <dd>React 19, Vite, Firebase Auth and Firestore, Vercel. Phone app: Expo, TensorFlow Lite.</dd>
+                </div>
+                <div class="span-all">
+                  <dt>Hardest part</dt>
+                  <dd>One level, three writers: the web, the phone app and admins each saved it, so one function now decides it everywhere.</dd>
+                </div>
+              </dl>
+            </div>
+          </li>
         </ol>
       </div>
     </section>
@@ -2102,7 +2162,8 @@
         Close
       </button>
     </div>
-    <div class="present__stage"></div>
+    <!-- Focusable so a keyboard can scroll a slide that is taller than the screen and has no links. -->
+    <div class="present__stage" tabindex="0"></div>
     <p class="visually-hidden" aria-live="polite" data-present-live></p>
     <div class="present__bar present__bar--bottom band">
       <button type="button" class="btn btn--on-band btn--sm" data-present-prev>
