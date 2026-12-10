@@ -279,7 +279,7 @@ Responsive steps:
 - **30rem:** below this the hero buttons stack at one width (up to 20rem).
 - **37.5rem:** project covers move into their own column; below it each cover is a 5rem miniature beside the project title.
 - **40rem:** fact grids and skills go to two columns.
-- **48rem:** entry date columns appear, the hero facts band becomes left, centre, right, and the hero shelf appears on screens at least 40rem tall.
+- **48rem:** entry date columns appear, the hero facts band becomes left, centre, right.
 - **64rem:** full navigation and the two-column sections.
 - **75rem:** the masthead shows the name beside the cartouche again.
 
@@ -326,9 +326,6 @@ Screenshots of a project, set like the plates in a book, after the one-liner. Th
 
 ### Demo
 A project's live site, opened on the page. After the links sits a secondary small button, "Try it on this page", beside a muted note (Cabin 500, 0.9375rem, Muted Slate) that says where the site loads from. Pressing it puts the site in a frame below, the full width of the text column and clamp(32rem, 75vh, 44rem) tall, with a 1px Hairline border, square corners and no shadow, like a plate. The button then reads "Close the board" (or the project's own words) and removing the frame unloads the site. Nothing loads until the visitor asks, so the page makes no outside requests on load. Demos never print, never appear in Present mode and are absent without script.
-
-### Hero Shelf
-Every project sits on a shelf under the hero buttons, so the work is on the first screen. Four fit on one row from 48rem wide. Each entry is a link to its project: the project's own cover zoomed down to 3.5rem wide (4.5rem on screens at least 64rem × 56rem), then "No. N" in muted Cabin and the title in navy Cabin 700, underlined like any link. The script builds the shelf from the projects, so it never goes out of step with them, and the list is labelled Projects for assistive technology. It shows from 48rem wide and 40rem tall, with covers from 46.5rem tall. On shorter screens it keeps the titles and drops the covers, and when it shows, the hero's padding tightens so the bottom band stays on the first screen. It is never printed and is absent without script.
 
 ### Present Mode (signature)
 A native modal dialog that rebuilds the projects as full-screen tri-band slides:

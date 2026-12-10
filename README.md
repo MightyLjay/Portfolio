@@ -235,6 +235,14 @@ The hero shelf used to list only the first three projects, so HITTRACK, No. 4, d
 - **Checks passed:** axe-core 0 violations at 320–1440 px in light and dark with Proof off and on, nothing scrolls sideways, and the résumé still prints on 2 pages on A4 and Letter.
 - **Later:** a fifth project would need another fit check at 768 px, where four already reach the page edges.
 
+### 16. Project row removed from the first screen (11 December 2026)
+
+With four projects, the row of small covers under the hero buttons (the "shelf") looked crowded, so it is gone. The first screen is now the name, role, pitch and the two buttons, centred, with the navy band below. The Projects link in the menu still goes straight to the work.
+
+- **Fit.** Without the row, the navy bottom band now fits on the first screen at 1024 × 768 and 1366 × 768 laptop sizes, where it used to sit just below the fold.
+- **Checks passed:** axe-core 0 violations at 320–1440 px in light and dark with Proof off and on, nothing scrolls sideways, no console errors, and the résumé still prints on 2 pages on A4 and Letter.
+- **Later:** the redesign will decide how the projects appear on the first screen.
+
 ---
 
 ## To develop
@@ -263,7 +271,7 @@ Docket is project No. 1, Project Barangay No. 2, FrictionLens No. 3 and HITTRACK
 - **Accessible colour-palette builder** that only produces colours passing WCAG contrast. It is small and pairs naturally with Proof mode.
 - **Dashboard on a public data source** (transit, weather or open government data) with fast tables and charts.
 
-To add a project, fill in a `<li class="project">` block in the Projects section. Present mode, the print layout and the hero shelf pick it up automatically. Renumber the covers by hand ("No. 1", "No. 2" and so on), because each cover's number is written in the markup.
+To add a project, fill in a `<li class="project">` block in the Projects section. Present mode and the print layout pick it up automatically. Renumber the covers by hand ("No. 1", "No. 2" and so on), because each cover's number is written in the markup.
 
 ### Improvements (later)
 
