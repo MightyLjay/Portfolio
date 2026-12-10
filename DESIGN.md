@@ -64,6 +64,13 @@ typography:
     lineHeight: 1
     letterSpacing: "-0.02em"
     fontVariation: "'wdth' 82"
+  slide-title-shots:
+    fontFamily: "Cabin, Gill Sans, Gill Sans MT, Seravek, Calibri, sans-serif"
+    fontSize: "clamp(2.5rem, 1rem + 2.5vw, 3.75rem)"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "-0.02em"
+    fontVariation: "'wdth' 82"
   role:
     fontFamily: "Cabin, Gill Sans, Gill Sans MT, Seravek, Calibri, sans-serif"
     fontSize: "clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem)"
@@ -330,7 +337,9 @@ A project's live site, opened on the page. After the links sits a secondary smal
 ### Present Mode (signature)
 A native modal dialog that rebuilds the projects as full-screen tri-band slides:
 - **Bars:** a navy top bar shows the cartouche, name, slide label, count and Close. A navy bottom bar shows Previous, a segmented progress rule, Full screen and Next.
-- **Slides:** a title slide, one slide per project (title, one-liner, three facts across and the hardest part, links) and a contact slide.
+- **Slides:** a title slide (name, role and the project count), one slide per project and a contact slide. A project without screenshots keeps the centred cover: title, one-liner, three facts across and the hardest part, links.
+- **Screenshot slides:** a project with plates leads with them. Below 64rem the slide stacks the title and one-liner, the screenshots, then the facts and links. From 64rem the text takes a left column (24rem, 30rem from 80rem) with the title at up to 3.75rem, the one-liner at 1.1875rem, and the facts stacked in a single column at 1rem with 0.875rem labels. The screenshots fill the right column as one row that shares a height, as tall as the stage allows. The row's width follows from that height and the shots' width-to-height ratios, so it never crops. Each shot is a button with a 2.25rem navy zoom badge in its lower-right corner, and under the row a muted line reads "Select a screenshot to see it full size." From 1366 × 768 up, no project slide scrolls.
+- **Viewer:** a second modal dialog that opens over Present mode with the same navy top and bottom bars. The top bar names the project and "Screenshot N of M", with Zoom (a toggle, filled when on) and Close; below 30rem both are icon-only. The paper stage shows one shot as large as fits. Zoom, or a click on the image, doubles it and keeps the clicked point under the pointer; a mouse drags it around, and touch screens scroll it. The bottom bar carries Previous, the alt text as a centred caption in On-Band Mist, and Next, with the caption on its own row below 48rem. ← and → move between shots, except on a zoomed shot with focus on the stage, where they scroll it. Esc closes the viewer first and returns focus to the shot that opened it.
 - **Controls:** arrow, Page, Space, Home and End keys, Escape to close, and a `#present` deep link. The stage between the bars is focusable, with its focus ring drawn inside it, so a keyboard can scroll a slide that is taller than the screen and has no links. The hint beside the Present button names the keys; on a touch screen it reads "Full screen walkthrough, one project per slide." instead.
 - **Motion:** slides slide 24px over 320ms.
 

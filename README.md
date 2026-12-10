@@ -243,6 +243,17 @@ With four projects, the row of small covers under the hero buttons (the "shelf")
 - **Checks passed:** axe-core 0 violations at 320–1440 px in light and dark with Proof off and on, nothing scrolls sideways, no console errors, and the résumé still prints on 2 pages on A4 and Letter.
 - **Later:** the redesign will decide how the projects appear on the first screen.
 
+### 17. Screenshots in Present mode, with a zoom viewer (11 December 2026)
+
+Present mode now shows each project's screenshots, and any of them opens full size.
+
+- **Title slide.** It now reads "4 projects." without "strongest first".
+- **Project slides.** On laptops and larger screens, the text sits in a left column and the three screenshots fill the right, as large as the screen allows. On tablets and phones they stack: title, screenshots, then the facts and links. From 1366 × 768 up, no slide needs scrolling. On a 1024 × 768 screen only Project Barangay's slide scrolls, by 38 px.
+- **Viewer.** Selecting a screenshot opens it as large as the screen allows, with its description underneath. Zoom, or a click on the image, doubles its size on the point you clicked. You can then drag it with a mouse, or scroll or swipe. Previous, Next and the ← → keys move through that project's screenshots, and Esc goes back to the slide.
+- **Built from the page.** The slides copy the screenshots and their alt text from each project's plates, so a new project with plates gets this automatically.
+- **Checks passed:** axe-core 0 violations on the slides, in the viewer and while zoomed (light and dark, 375, 1366 and 1898 px), plus the usual 320–1440 px page checks with Proof off and on. Nothing scrolls sideways, there are no console errors, and the résumé still prints on 2 pages on A4 and Letter.
+- **Still says it:** the Projects section intro on the page keeps "Four projects, strongest first."
+
 ---
 
 ## To develop
