@@ -4,7 +4,7 @@ A one-page hiring site that is also the résumé. Everything lives in one file, 
 
 The page is styled like a mid-century paperback series called "The Non-Fiction Series". Navy bands open and close the page, the hero is a white cover, each project is a numbered book cover, skills read like a contents page, and a colophon closes the page.
 
-**Status (10 December 2026):** design, features and checks are done. Project No. 1 is [Docket](https://github.com/MightyLjay/Docket), an offline-first kanban board built for this portfolio, and project No. 2 is [Project Barangay](https://github.com/MightyLjay/Project-Barangay), a disaster-response app for Philippine barangays, and project No. 3 is [FrictionLens](https://github.com/MightyLjay/FrictionLens), where AI personas test a website in a real browser. Your details from your résumé are in. Three placeholders are left in `[square brackets]` (see "Before publishing"), and the site is ready for GitHub Pages but not hosted yet (see "Host it" below).
+**Status (10 December 2026):** design, features and checks are done. Project No. 1 is [Docket](https://github.com/MightyLjay/Docket), an offline-first kanban board built for this portfolio, and project No. 2 is [Project Barangay](https://github.com/MightyLjay/Project-Barangay), a disaster-response app for Philippine barangays, and project No. 3 is [FrictionLens](https://github.com/MightyLjay/FrictionLens), where AI personas test a website in a real browser. Your details from your résumé are in. Three placeholders are left in `[square brackets]` (see "Before publishing"). The repository is public and the site is live at <https://mightyljay.github.io/Portfolio/> through GitHub Pages, from `main`.
 
 ![Proof mode on the About section](proof-mode-preview.png)
 
