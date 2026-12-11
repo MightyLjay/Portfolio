@@ -36,6 +36,15 @@
         ],
         "createdAt": "2026-12-08T04:45:08.926Z",
         "reason": "Agent: the only repeating gradient is .proof-pad, a 1px hatch that marks measured section padding while proof mode is on (like a DevTools padding overlay); it is never on the published page"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "404.html"
+        ],
+        "createdAt": "2026-12-11T05:45:28.084Z",
+        "reason": "Agent: measured in Chromium at 320/375/768/1440px, text in the full-bleed .strip and .signboard bands sits 15px or more from every band edge; the inset comes from the .wrap gutter and band padding, as on index.html"
       }
     ]
   }

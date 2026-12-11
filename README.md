@@ -1,10 +1,10 @@
 # Portfolio and résumé
 
-A one-page hiring site that is also the résumé. Everything lives in one file, `index.html` (about 125 KB), with HTML, CSS and JavaScript inline, plus the two typefaces in `fonts/`. There is no build step and no framework, and the page makes no requests to other sites unless a visitor opens a project demo.
+A one-page hiring site that is also the résumé. Everything lives in one file, `index.html` (about 125 KB), with HTML, CSS and JavaScript inline, plus the three typefaces in `fonts/`. There is no build step and no framework, and the page makes no requests to other sites unless a visitor opens a project demo.
 
-The page is styled like a mid-century paperback series called "The Non-Fiction Series". Navy bands open and close the page, the hero is a white cover, each project is a numbered book cover, skills read like a contents page, and a colophon closes the page.
+The page is styled like the front of a Manila jeepney, the "Route board". Your name is painted on a navy signboard, the projects are stops on a route placard in the windshield, and each project opens on a signboard of its own. Until 11 December 2026 it was a mid-century paperback series; section 18 describes the change.
 
-**Status (10 December 2026):** design, features and checks are done. Project No. 1 is [Docket](https://github.com/MightyLjay/Docket), an offline-first kanban board built for this portfolio, and project No. 2 is [Project Barangay](https://github.com/MightyLjay/Project-Barangay), a disaster-response app for Philippine barangays, and project No. 3 is [FrictionLens](https://github.com/MightyLjay/FrictionLens), where AI personas test a website in a real browser. Project No. 4 is HITTRACK, the gym management system from your Experience section, built in a capstone team (on screen only; it has no links yet). Your details from your résumé are in. Three placeholders are left in `[square brackets]` (see "Before publishing"). The repository is public and the site is live at <https://mightyljay.github.io/Portfolio/> through GitHub Pages, from `main`.
+**Status (11 December 2026):** the Route board redesign is built and checked (section 18). Project No. 1 is [Docket](https://github.com/MightyLjay/Docket), an offline-first kanban board built for this portfolio, and project No. 2 is [Project Barangay](https://github.com/MightyLjay/Project-Barangay), a disaster-response app for Philippine barangays, and project No. 3 is [FrictionLens](https://github.com/MightyLjay/FrictionLens), where AI personas test a website in a real browser. Project No. 4 is HITTRACK, the gym management system from your Experience section, built in a capstone team (on screen only; it has no links yet). Your details from your résumé are in. Three placeholders are left in `[square brackets]` (see "Before publishing"). The repository is public and the site is live at <https://mightyljay.github.io/Portfolio/> through GitHub Pages, from `main`.
 
 ![Proof mode on the About section](proof-mode-preview.png)
 
@@ -16,7 +16,7 @@ The page is styled like a mid-century paperback series called "The Non-Fiction S
 |---|---|---|
 | `index.html` | The whole site | Yes |
 | `README.md` | This file: what was built and what is left | Yes |
-| `fonts/` | The self-hosted Cabin and Source Serif 4 files (variable woff2, Latin and Latin Extended) and their SIL Open Font License texts | Yes |
+| `fonts/` | The self-hosted Cabin and Source Serif 4 files (variable woff2) and Alfa Slab One (woff2), each in Latin and Latin Extended, with their SIL Open Font License texts | Yes |
 | `images/` | Project screenshots (WebP), named after their project | Yes |
 | `.gitignore` | Keeps this machine's Impeccable state out of the repo | Yes |
 | `DESIGN.md` | The design system: colours, type, layout, components and the rules behind them | Yes |
@@ -24,6 +24,8 @@ The page is styled like a mid-century paperback series called "The Non-Fiction S
 | `.impeccable/config.json` | Design-checker settings, including three recorded exceptions (see "Known limitations") | Yes |
 | `.impeccable/design.json` | Machine-readable copy of `DESIGN.md`, generated from it | Yes |
 | `.impeccable/surfaces/index-html.md` | The design direction the page was built to | Yes |
+| `404.html` | The page GitHub Pages shows for an address under `/Portfolio/` that does not exist | Yes |
+| `sitemap.xml` | Lists the page for search engines; submit it in Google Search Console | Yes |
 | `og-image.png` | The 1200 × 630 link-preview picture for LinkedIn, Messenger, Slack and X | Yes |
 | `proof-mode-preview.png` | Screenshot used above | Optional |
 | `.impeccable/config.local.json`, `.impeccable/hook.cache.json` | Local state for this machine | No. `.gitignore` already excludes them |
@@ -37,10 +39,10 @@ The page is styled like a mid-century paperback series called "The Non-Fiction S
 
 **Page order:** hero, about, experience, projects, skills, education, contact, then the colophon.
 
-**Design.** The brief asked for "formal yet innovative". The suggested system was a "Resume / CV" palette in a minimal Swiss style. We cut it down to one accent colour and gave it a stronger identity:
-- One colour, series navy `#1E3A5F`, used for bands, buttons, links, rules and focus rings. Dark mode lightens the same navy instead of adding a colour.
-- Cabin (a humanist sans, narrowed to 82–88% width) for titles and controls, with Source Serif 4 for reading text. These replaced the suggested Poppins and Open Sans.
-- Square corners everywhere, no shadows, and an oval initials mark (the "cartouche") as the series logo.
+**Design.** Since 11 December 2026 the site is "The Route board": the portfolio seen as the front of a Manila jeepney (see section 18). The first design, a mid-century paperback series in one navy, is described in sections 1–17 as history only.
+- A navy signboard with your name painted in yellow, and the jeepney's red, yellow and blue pinstripes.
+- A windshield on the first screen: the projects are stops on a route card, and the chosen one is shown on the glass.
+- Three typefaces with fixed jobs: Alfa Slab One for painted lettering, Cabin for labels and controls, Source Serif 4 for reading.
 - The full system is in `DESIGN.md`.
 
 **Features:**
@@ -254,6 +256,29 @@ Present mode now shows each project's screenshots, and any of them opens full si
 - **Checks passed:** axe-core 0 violations on the slides, in the viewer and while zoomed (light and dark, 375, 1366 and 1898 px), plus the usual 320–1440 px page checks with Proof off and on. Nothing scrolls sideways, there are no console errors, and the résumé still prints on 2 pages on A4 and Letter.
 - **Still says it:** the Projects section intro on the page keeps "Four projects, strongest first."
 
+### 18. Redesign: the Route board (11 December 2026)
+
+The page is no longer a paperback series. It is now styled like the front of a Manila jeepney, so the projects lead the page instead of waiting below it.
+
+- **Colours.** Brushed-steel grey ground, a navy signboard, sign-painter yellow, and the red, yellow and blue pinstripes of a jeepney's paint. Yellow fills only two things: the chosen project and the main button, Email me (Present projects is now an outlined button). Night mode is dark steel with the same signboard; the windshield keeps a rubber edge and the number plate stays white.
+- **Type.** Names and section titles are painted like a signboard: a heavy slab face in yellow, outlined in red, with a hard shadow and a slight forward lean. The stops on the placard are printed in condensed Cabin, like a card, so only the signboards are painted. Cabin stays for labels and buttons, Source Serif 4 for reading.
+- **The slab face is self-hosted.** The painted lettering is Alfa Slab One (SIL Open Font License), downloaded from Google Fonts into `fonts/` on 11 December 2026: two files, Latin (11.6 KB) and Latin Extended (12.1 KB), with its licence text in `fonts/OFL-AlfaSlabOne.txt`. It has one heavy weight; the page asks for 800 so Rockwell Extra Bold is the stand-in while it loads, and never makes it bolder. Alfa Slab One is about 4% wider than Rockwell, so the name is a little smaller (up to 68 px) to keep the route beside it at 1440 px. The colophon now reads "Set in Alfa Slab One, Cabin and Source Serif 4". The 404 page uses it too.
+- **First screen.** The signboard carries your name and the route "Web ⇄ mobile, via FEU Tech · Manila". Under the pinstripes, a windshield shows a project's screenshot, with a route placard listing all four projects as stops. Choosing a stop swaps the screenshot with a short wipe; the placard shows one number from that project (262 checks, 5,000 phones, 7 of 8 flaws, 3 portals), and the screenshot's tag links to the project, its live site and its source. Arrow keys move along the route. Below, the bumper has your role, pitch, the two buttons and a "LJA 2027" number plate. The top bar now shows only the LJA ring, as in the chosen mockup; your name stays there for screen readers.
+- **On phones** the placard sits above the screen as a compact list of stops, the screen shows the project's phone screenshot (readable at phone size), and the tag is one row: the stop, the name and three icon links.
+- **Keyboard and screen readers.** The stops are tabs: Tab reaches the chosen stop, then its links; arrow keys move along the route, Home and End jump to its ends.
+- **Projects.** Each project opens on its own signboard (stop number and painted name), then its screenshots behind dark glass at the full page width, then the story on the left and the facts on a white placard on the right. The paperback covers and their art are gone.
+- **Sections.** Titles are painted signs with the pinstripes running out to the edge. About's quick facts are a placard, sections meet at a seam, and Contact is a closing signboard.
+- **Present mode** is on the steel ground with black bars. The title slide is a signboard, each project slide opens on its own signboard (stop number, painted name, pinstripes), and the screenshots sit behind dark glass. From 1366 × 768 up no slide scrolls; on 1024 × 768 only Project Barangay's slide scrolls, by 18 px (38 px before).
+- **Education** reads as ruled rows, and every row has a label in the left column: the years for the degree, "Certificate(s)" for the certifications and "Courses" for the course list.
+- **Proof mode** now names the typeface and weight the browser actually draws (for example Rockwell if Alfa Slab One has not loaded, and weight 400, the only one Alfa Slab One has), not the first one the page asks for. Its sheet reads "Cabin, Source Serif 4 and Alfa Slab One".
+- **The print résumé is unchanged:** plain type, 2 pages.
+- **404 page and sitemap.** `404.html` is a "Wrong route" signboard with a placard of three stops (start, projects, contact). GitHub Pages serves it at the missing address itself, so its links and fonts use paths starting `/Portfolio/`; opened straight from disk they will not resolve. `sitemap.xml` lists the page. There is no `robots.txt`: search engines read it only at the root of a domain (`mightyljay.github.io/robots.txt`), which belongs to a repository named `MightyLjay.github.io`, not this one. The page is open to indexing anyway, so nothing is lost.
+- **Review.** An independent design review compared the build with the chosen mockup. Its fixes are in: Present mode, the phone windshield, the placard lettering, Education, dark mode and the Proof label. The mockups are saved in `.impeccable/mocks/` (local, not committed).
+- **Checks passed:** axe-core 0 violations at 320–1440 px in light and dark with Proof off and on, on the windshield at every stop, and in Present and the viewer (slide, viewer, zoomed). Nothing scrolls sideways at 320–1440 px, there are no console errors, and the résumé prints on 2 pages on A4 and Letter. The 404 page has 0 violations at 320, 375 and 1440 px.
+- **`DESIGN.md` rewritten** for the Route board, from the shipped page rather than from the plan: 48 colours (day, night, Proof and print), 35 type roles, the radii, spacing and shadows, every component, and rules such as "Paint is for signboards" and "The Two Fills Rule". `.impeccable/design.json` was regenerated from it. The design checker now reports 0 findings on `index.html` and `404.html` (31 before, all because the old `DESIGN.md` described the paperback design).
+- **404 page:** its route code ("404 · Page not found") now sits under the heading, like the route under your name, because the design rules put no label above a heading.
+- **Adding a project:** the windshield reads each project's `id`, `data-stop-line` (its line on the placard) and `data-callout` / `data-callout-text` (one number, and what it counts). Stop numbers are counted automatically.
+
 ---
 
 ## To develop
@@ -274,7 +299,7 @@ Present mode now shows each project's screenshots, and any of them opens full si
    - "Responsible for the design system" becomes "Built a component library now used by 6 teams, cutting new-screen build time by about 30%."
 3. **Hosting is on.** The site is live at `https://mightyljay.github.io/Portfolio/` from branch `main`, folder `/ (root)`, through GitHub Pages. Every push to `main` updates it within a few minutes. The canonical link, `og:url`, `og:image` and the JSON-LD ids use this address. If you rename the repo to `mightyljay.github.io` for a shorter address, or add a custom domain, change them to match. Docket is live too, at `https://mightyljay.github.io/Docket/`.
 4. **Re-check after the last details.** Re-run the checks: print still fits 2 pages, and nothing overflows at 320–1440 px.
-5. **Confirm the assumptions.** The design name and colour names in `DESIGN.md` and the "(inferred)" lines in `PRODUCT.md` were written without your review.
+5. **Confirm the assumptions.** You chose the Route board mockup, but the colour and rule names in `DESIGN.md` (such as "Sign Yellow" and "The Two Fills Rule") and the "(inferred)" lines in `PRODUCT.md` were written without your review.
 
 ### Next: a fifth project, or a stronger third
 
@@ -282,23 +307,23 @@ Docket is project No. 1, Project Barangay No. 2, FrictionLens No. 3 and HITTRACK
 - **Accessible colour-palette builder** that only produces colours passing WCAG contrast. It is small and pairs naturally with Proof mode.
 - **Dashboard on a public data source** (transit, weather or open government data) with fast tables and charts.
 
-To add a project, fill in a `<li class="project">` block in the Projects section. Present mode and the print layout pick it up automatically. Renumber the covers by hand ("No. 1", "No. 2" and so on), because each cover's number is written in the markup.
+To add a project, fill in a `<li class="project">` block in the Projects section, with its `id`, `data-stop-line` and `data-callout` attributes (see section 18). The windshield, Present mode and the print layout pick it up automatically, and the stop numbers count themselves.
 
 ### Improvements (later)
 
-- **Show the projects.** All four covers have art. Give each new project cover art in the series colours (see Series Cover in `DESIGN.md`). All four projects have screenshots (see Plates in `DESIGN.md`), and Docket can also be tried on the page (see Demo). Give a new project plates the same way, or a 30-second recording (WebP, sized for display, with alt text).
+- **Show the projects.** All four projects have screenshots (see Screenshot glass in `DESIGN.md`), and Docket can also be tried on the page (see Demo). Give a new project plates the same way (its first, wide screenshot is the one the windshield shows), or a 30-second recording (WebP, sized for display, with alt text).
+- **Link-preview picture.** `og-image.png` still shows the old paperback design. Re-render it in the Route board look.
 - **Automate the checks.** Docket's browser checks are in its repository (`tests/browser`); the portfolio page's checks are not in a repository yet. Bring those in too, then run both, plus the Impeccable detector, on every push with GitHub Actions.
 - **Optional extras:**
   - privacy-friendly analytics, to see whether visitors open Present or Proof
   - a case-study page per project
-  - a 404 page and `robots.txt` once hosted
 - **Retake `proof-mode-preview.png`** once real content is in.
 
 ### Known limitations
 
 - **Inside a sandboxed preview frame,** print and full screen are blocked by the sandbox. Both work once the page is hosted.
 - **Largest paint and layout shift** come from browser APIs that not every browser has, and layout shift is Chromium-only. Where one is missing, the proof sheet leaves it out.
-- **Design-checker exceptions.** Three are recorded in `.impeccable/config.json`, each with its reason: "cramped padding" on the full-width bands (measured at 21 px or more), the 12 px base size of the print stylesheet, and the red hatching in Proof mode, which marks measurements and is not decoration.
+- **Design-checker exceptions.** Four are recorded in `.impeccable/config.json`, each with its reason: "cramped padding" on the full-width bands of the main page and of the 404 page (text measured at 15 px or more from every edge), the 12 px base size of the print stylesheet, and the red hatching in Proof mode, which marks measurements and is not decoration. With those, the checker reports 0 findings on both pages.
 - **Impeccable warnings.** Impeccable reports one stale setting (no build path configured), which does not matter for a single-file site. Its online design catalogue (`impeccable.style`) was blocked by the environment's network policy, so it chose the design direction from its offline list.
 
 ---
@@ -309,7 +334,7 @@ To add a project, fill in a `<li class="project">` block in the Projects section
 - **Preview:** open the file in a browser. Add `#present` to the address to start the presentation, or `#proof` for the proof.
 - **Download the résumé:** click "Download résumé" and choose "Save as PDF" in the print dialog.
 - **Change the design:** follow the rules in `DESIGN.md`:
-  - navy is the only colour on the page
-  - square corners and no shadows
-  - Cabin for titles and controls, Source Serif 4 for reading
+  - yellow fills only the chosen stop and the main button
+  - the painted slab face only for names and titles; Cabin for labels and controls, Source Serif 4 for reading
+  - the placards, tag and plate stay light at night: they are objects, not page chrome
   - proof red only in proof mode

@@ -3,7 +3,7 @@
   HOW TO EDIT THIS PAGE
   - Every placeholder you still need to replace is in [square brackets].
   - Links still to replace: YOUR-HANDLE (LinkedIn).
-  - "LJA" is the initials mark (header mark, cover marks, favicon).
+  - "LJA" is the initials mark (header mark, number plate, favicon).
   - Projects are presented in "Present" mode straight from the Projects section,
     so you only edit each project once.
 -->
@@ -16,8 +16,8 @@
   <meta name="author" content="Lowell Jaystyn Ang">
   <link rel="canonical" href="https://mightyljay.github.io/Portfolio/">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#1E3A5F" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#24476F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#111418" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0A0C0F" media="(prefers-color-scheme: dark)">
 
   <!-- Open Graph (link previews on LinkedIn, Slack, iMessage, etc.) -->
   <meta property="og:type" content="profile">
@@ -40,7 +40,7 @@
   <meta name="twitter:image" content="https://mightyljay.github.io/Portfolio/og-image.png">
   <meta name="twitter:image:alt" content="Lowell Jaystyn Ang, web and mobile developer: portfolio and résumé">
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231E3A5F'/%3E%3Cellipse cx='32' cy='32' rx='25' ry='17.5' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3Ctext x='32' y='38' font-family='Cabin,Gill Sans,sans-serif' font-size='17' font-weight='700' fill='%23fff' text-anchor='middle'%3ELJA%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111418'/%3E%3Cellipse cx='32' cy='32' rx='25' ry='17.5' fill='none' stroke='%23FFC72C' stroke-width='3.5'/%3E%3Ctext x='32' y='38' font-family='Cabin,Gill Sans,sans-serif' font-size='17' font-weight='700' fill='%23FFC72C' text-anchor='middle'%3ELJA%3C/text%3E%3C/svg%3E">
 
   <!-- Fonts are served from this site (fonts/, declared at the top of the stylesheet), so the page makes no
        third-party requests. No preload: the stylesheet is inline, so the browser finds the fonts at once,
@@ -130,10 +130,13 @@
 
   <style>
     /* ==========================================================================
-       Fonts: self-hosted variable woff2 files (SIL Open Font License, see fonts/).
+       Fonts: self-hosted woff2 files (SIL Open Font License, see fonts/).
        Cabin: width 75-100%, weight 400-700. Source Serif 4: optical size 8-60,
-       weight 400-700. Latin loads for English text; Latin Extended loads only
-       when the page uses a character from it. No italics: the page sets none.
+       weight 400-700. Alfa Slab One: the painted signboard face, one heavy
+       weight (the page asks for 800, so Rockwell Extra Bold stands in while it
+       loads, and it is never made bolder: font-synthesis is off).
+       Latin loads for English text; Latin Extended loads only when the page
+       uses a character from it. No italics: the page sets none.
        ========================================================================== */
     @font-face {
       font-family: "Cabin";
@@ -169,32 +172,70 @@
       src: url("fonts/source-serif-4-latin.woff2") format("woff2");
       unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
+    @font-face {
+      font-family: "Alfa Slab One";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/alfa-slab-one-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: "Alfa Slab One";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/alfa-slab-one-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
 
     /* ==========================================================================
        Tokens
-       Palette: UI UX Pro Max "Resume / CV" roles reduced to one accent (navy).
+       Route board: a Manila jeepney seen from the front. Brushed steel ground,
+       a navy signboard with sign-painter yellow, livery pinstripes in red,
+       yellow and blue. As a fill, yellow marks only the active stop and the
+       primary action.
        ========================================================================== */
     :root {
       color-scheme: light;
-      --paper: #F8FAFC;
-      --paper-raised: #FFFFFF;
-      --ink: #0F172A;
-      --ink-muted: #475569;
-      --rule: #CBD5E1;
-      --rule-strong: #94A3B8;
-      --rule-accent: #1E3A5F;
-      --fill-muted: #E9EEF5;
-      --series: #1E3A5F;
+      --paper: #E1E5E8;          /* brushed steel */
+      --paper-raised: #FFFFFF;   /* white card: route placards, fact cards */
+      --ink: #111418;
+      --ink-muted: #48515A;
+      --rule: #B4BCC3;           /* panel seams */
+      --rule-strong: #8C959E;
+      --seam-light: rgb(255 255 255 / 0.7);
+      --rule-accent: #0B2B70;
+      --title: #0B2B70;
+      --fill-muted: #D3D9DE;
+      --chrome: #F3F5F7;         /* the bright trim above and below a signboard */
+      --placard: #FFFFFF;        /* route placard, tag and plate: objects, so they stay light at night */
+      --placard-ink: #111418;
+      --placard-muted: #48515A;
+      --placard-red: #B3261E;
+      --btn-shadow: #111418;
+      --series: #0B2B70;         /* signboard navy */
       --on-series: #FFFFFF;
-      --on-series-muted: #C7D3E3;
-      --on-series-rule: rgb(255 255 255 / 0.24);
-      --accent-text: #1E3A5F;
-      --btn-bg: #1E3A5F;
-      --btn-bg-hover: #172F4E;
-      --btn-fg: #FFFFFF;
-      --ring: #1E3A5F;
-      --ring-on-band: #FFFFFF;
-      --scroll-thumb: #94A3B8;
+      --on-series-muted: #C3CEE8;
+      --on-series-rule: rgb(255 255 255 / 0.26);
+      --strip: #111418;          /* black strips: masthead, footer, presenter bars */
+      --sign: #FFC72C;           /* sign-painter yellow */
+      --on-sign: #111418;
+      --livery-red: #D52B1E;
+      --livery-blue: #1F4FC2;
+      --red-text: #B3261E;
+      --glass: #14171B;          /* windshield rubber and window frames */
+      --glass-pane: #232B33;
+      --glass-edge: transparent;
+      --accent-text: #0B2B70;
+      --btn-bg: #FFC72C;
+      --btn-bg-hover: #111418;
+      --btn-fg: #111418;
+      --btn-fg-hover: #FFC72C;
+      --btn-edge: #111418;
+      --ring: #0B2B70;
+      --ring-on-band: #FFC72C;
+      --scroll-thumb: #8C959E;
       /* Proof red: correction ink, used only while proof mode is on */
       --proof: #B42318;
       --proof-ink: #FFFFFF;
@@ -203,6 +244,7 @@
       --proof-mark: #B42318;
 
       --font-display: "Cabin", "Gill Sans", "Gill Sans MT", Seravek, Calibri, sans-serif;
+      --font-sign: "Alfa Slab One", Rockwell, "Rockwell Extra Bold", "Roboto Slab", Georgia, serif;
       --font-text: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -213,27 +255,47 @@
       --section-pad: clamp(4rem, 2.5rem + 4.5vw, 7rem);
     }
 
+    /* Night trip: dark steel, the same signboard and yellow. */
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --paper: #0B1220;
-      --paper-raised: #121C2F;
-      --ink: #E6EDF7;
-      --ink-muted: #A3B3C9;
-      --rule: #2B3B55;
-      --rule-strong: #475A78;
-      --rule-accent: #A9C6EE;
-      --fill-muted: #18243A;
-      --series: #24476F;
+      --paper: #15191E;
+      --paper-raised: #1E242B;
+      --ink: #E8ECEF;
+      --ink-muted: #A7B1BA;
+      --rule: #343D46;
+      --rule-strong: #56616C;
+      --seam-light: rgb(255 255 255 / 0.05);
+      --rule-accent: #A9C1F5;
+      --title: #E8ECEF;
+      --fill-muted: #262E37;
+      --chrome: #3A434D;
+      --placard: #E3E8EC;
+      --placard-ink: #111418;
+      --placard-muted: #454E57;
+      --placard-red: #A3221B;
+      --btn-shadow: #000000;
+      --series: #0E3282;
       --on-series: #FFFFFF;
-      --on-series-muted: #C7D3E3;
-      --on-series-rule: rgb(255 255 255 / 0.22);
-      --accent-text: #A9C6EE;
-      --btn-bg: #A9C6EE;
-      --btn-bg-hover: #C3D7F3;
-      --btn-fg: #0B1220;
-      --ring: #A9C6EE;
-      --ring-on-band: #FFFFFF;
-      --scroll-thumb: #475A78;
+      --on-series-muted: #C3CEE8;
+      --on-series-rule: rgb(255 255 255 / 0.24);
+      --strip: #0A0C0F;
+      --sign: #FFC72C;
+      --on-sign: #111418;
+      --livery-red: #E0402F;
+      --livery-blue: #3B6BE0;
+      --red-text: #FF8A7A;
+      --glass: #0A0C0F;
+      --glass-pane: #1B2128;
+      --glass-edge: #343D47;
+      --accent-text: #A9C1F5;
+      --btn-bg: #FFC72C;
+      --btn-bg-hover: #FFD866;
+      --btn-fg: #111418;
+      --btn-fg-hover: #111418;
+      --btn-edge: #FFC72C;
+      --ring: #A9C1F5;
+      --ring-on-band: #FFC72C;
+      --scroll-thumb: #56616C;
       --proof: #F97066;
       --proof-ink: #0B1220;
       --proof-line: rgb(249 112 102 / 0.55);
@@ -243,25 +305,44 @@
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
         color-scheme: dark;
-        --paper: #0B1220;
-        --paper-raised: #121C2F;
-        --ink: #E6EDF7;
-        --ink-muted: #A3B3C9;
-        --rule: #2B3B55;
-        --rule-strong: #475A78;
-        --rule-accent: #A9C6EE;
-        --fill-muted: #18243A;
-        --series: #24476F;
+        --paper: #15191E;
+        --paper-raised: #1E242B;
+        --ink: #E8ECEF;
+        --ink-muted: #A7B1BA;
+        --rule: #343D46;
+        --rule-strong: #56616C;
+        --seam-light: rgb(255 255 255 / 0.05);
+        --rule-accent: #A9C1F5;
+        --title: #E8ECEF;
+        --fill-muted: #262E37;
+        --chrome: #3A434D;
+        --placard: #E3E8EC;
+        --placard-ink: #111418;
+        --placard-muted: #454E57;
+        --placard-red: #A3221B;
+        --btn-shadow: #000000;
+        --series: #0E3282;
         --on-series: #FFFFFF;
-        --on-series-muted: #C7D3E3;
-        --on-series-rule: rgb(255 255 255 / 0.22);
-        --accent-text: #A9C6EE;
-        --btn-bg: #A9C6EE;
-        --btn-bg-hover: #C3D7F3;
-        --btn-fg: #0B1220;
-        --ring: #A9C6EE;
-        --ring-on-band: #FFFFFF;
-        --scroll-thumb: #475A78;
+        --on-series-muted: #C3CEE8;
+        --on-series-rule: rgb(255 255 255 / 0.24);
+        --strip: #0A0C0F;
+        --sign: #FFC72C;
+        --on-sign: #111418;
+        --livery-red: #E0402F;
+        --livery-blue: #3B6BE0;
+        --red-text: #FF8A7A;
+        --glass: #0A0C0F;
+        --glass-pane: #1B2128;
+        --glass-edge: #343D47;
+        --accent-text: #A9C1F5;
+        --btn-bg: #FFC72C;
+        --btn-bg-hover: #FFD866;
+        --btn-fg: #111418;
+        --btn-fg-hover: #111418;
+        --btn-edge: #FFC72C;
+        --ring: #A9C1F5;
+        --ring-on-band: #FFC72C;
+        --scroll-thumb: #56616C;
         --proof: #F97066;
         --proof-ink: #0B1220;
         --proof-line: rgb(249 112 102 / 0.55);
@@ -299,7 +380,7 @@
       body { font-size: 1.125rem; }
     }
 
-    ::selection { background: var(--series); color: var(--on-series); }
+    ::selection { background: var(--sign); color: var(--on-sign); }
 
     h1, h2, h3 {
       margin: 0;
@@ -391,8 +472,9 @@
     .btn:hover { text-decoration: none; }
     .btn:active { transform: translateY(1px); }
 
-    .btn--primary { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-fg); }
-    .btn--primary:hover { background: var(--btn-bg-hover); border-color: var(--btn-bg-hover); color: var(--btn-fg); }
+    .btn--primary { background: var(--btn-bg); border-color: var(--btn-edge); color: var(--btn-fg); box-shadow: 3px 3px 0 var(--btn-shadow); font-weight: 700; }
+    .btn--primary:active { transform: translate(3px, 3px); box-shadow: none; }
+    .btn--primary:hover { background: var(--btn-bg-hover); border-color: var(--btn-edge); color: var(--btn-fg-hover); }
 
     .btn--secondary { background: transparent; border-color: currentColor; color: var(--accent-text); }
     .btn--secondary:hover { background: var(--fill-muted); color: var(--accent-text); }
@@ -449,6 +531,8 @@
       top: 0;
       z-index: 40;
     }
+    .masthead.band { background: var(--strip); }
+    .brand .cartouche { color: var(--sign); }
     .masthead__bar {
       position: relative;
       display: flex;
@@ -469,7 +553,7 @@
     .brand:hover { color: inherit; }
     .brand { min-width: 0; }
     .brand .cartouche { flex: none; }
-    .brand__name { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .brand__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* the signboard carries the name */
 
     .site-nav ul { list-style: none; margin: 0; padding: 0; }
     .site-nav a {
@@ -499,6 +583,7 @@
     .site-nav a:hover { color: var(--on-series); }
     .site-nav a:hover::after { transform: scaleX(1); }
     .site-nav a[aria-current="true"] { color: var(--on-series); }
+    .site-nav a[aria-current="true"]::after { background: var(--sign); }
     .site-nav a[aria-current="true"]::after { transform: scaleX(1); }
 
     .masthead__tools { display: flex; align-items: center; gap: 0.5rem; }
@@ -535,7 +620,7 @@
         left: calc(-1 * var(--gutter));
         right: calc(-1 * var(--gutter));
         padding: 0.5rem var(--gutter) 1.5rem;
-        background: var(--series);
+        background: var(--strip);
         border-top: 1px solid var(--on-series-rule);
       }
       /* Flat scrim under the open panel: separates the layers without a shadow. Clicks pass through and close the menu. */
@@ -564,138 +649,310 @@
       .site-nav ul { display: flex; }
       .masthead__tools { order: 3; }
     }
-    /* Narrow desktop: keep the mark, drop the name so all links fit */
-    @media (min-width: 64rem) and (max-width: 74.99rem) {
-      .brand__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    }
 
     /* ==========================================================================
-       Hero: the cover (white band framed by the top and bottom bands)
+       Hero: the front of a jeepney. Signboard, pinstripes, windshield, bumper.
        ========================================================================== */
-    .hero {
-      display: grid;
-      grid-template-rows: 1fr auto;
-      min-height: clamp(34rem, calc(100svh - var(--header-h)), 56rem);
-    }
-    .hero__cover {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding-block: clamp(3rem, 2rem + 6vh, 6.5rem);
-      background: var(--paper-raised);
-      text-align: center;
-    }
-    .hero__cover > .wrap { display: flex; flex-direction: column; align-items: center; }
-    .hero__name {
-      max-width: 14ch;
-      font-size: clamp(3rem, 1.6rem + 6.4vw, 6rem);
-      font-weight: 700;
-      font-stretch: 82%;
-      line-height: 1;
-      letter-spacing: -0.02em;
-    }
-    .hero__role {
-      margin-top: 1.125rem;
-      font: 500 clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem)/1.25 var(--font-display);
-    }
-    .hero__rule {
-      width: 3rem;
-      height: 3px;
-      margin: 1.75rem auto 0;
-      border: 0;
-      background: var(--rule-accent);
-    }
-    .hero__pitch {
-      max-width: 38ch;
-      margin-top: 1.5rem;
-      font-size: clamp(1.125rem, 1.04rem + 0.35vw, 1.3125rem);
-      line-height: 1.5;
-    }
-    .hero__actions {
+    .signboard { border-block: 6px solid var(--chrome); }
+    .signboard__inner {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.75rem 1rem;
-      margin-top: 2.25rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 2.5rem;
+      padding-block: clamp(1rem, 0.25rem + 3svh, 2.125rem);
     }
-    @media (max-width: 29.9375rem) {
-      .hero__actions { flex-direction: column; align-items: stretch; width: min(100%, 20rem); }
+    /* Sign-painter lettering: yellow, outlined in red, a hard shadow, leaning forward. */
+    .hero__name {
+      font: 800 min(clamp(2.125rem, 0.375rem + 4.4vw, 4.25rem), 9svh, 9.5vw)/1.04 var(--font-sign);
+      font-synthesis: none;
+      color: var(--sign);
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      -webkit-text-stroke: 0.05em var(--livery-red);
+      paint-order: stroke fill;
+      text-shadow: 0.06em 0.06em 0 #02102E;
+      transform: skewX(-7deg);
+      transform-origin: left bottom;
+    }
+    .signboard__route {
+      display: grid;
+      font: 700 clamp(1rem, 0.8rem + 0.65vw, 1.5rem)/1.3 var(--font-display);
+      font-stretch: 75%;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transform: skewX(-7deg);
+    }
+    .signboard__route b { color: var(--sign); font-weight: 700; }
+
+    .pinstripes {
+      height: 1.875rem;
+      background: linear-gradient(var(--livery-red) 0 0.625rem, var(--sign) 0 1.125rem, var(--livery-blue) 0);
     }
 
-    .hero__band-inner {
+    /* The windshield: the chosen project's screen on the left, the route placard on the right. */
+    .cab {
       display: grid;
-      gap: 1rem;
-      justify-items: center;
-      padding-block: 1.5rem 1.75rem;
-      text-align: center;
+      gap: 0.875rem;
+      box-shadow: 0 0 0 2px var(--glass-edge);
+      margin-top: clamp(1rem, 0.5rem + 1.5vw, 1.375rem);
+      padding: 0.625rem;
+      background: var(--glass);
+      border-radius: 1.75rem 1.75rem 0.625rem 0.625rem;
     }
-    .hero__band .cartouche { order: -1; }
-    .hero__facts, .hero__links {
+    .cab__pane {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+      border-radius: 1.125rem 1.125rem 0.25rem 0.25rem;
+      background: var(--glass-pane);
+    }
+    .cab__frame { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+    @media (max-width: 29.9375rem) { .cab__frame { aspect-ratio: 4 / 5; } } /* a phone screenshot, cropped to its top */
+    .cab__shot {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top left;
+    }
+    .cab__tag, .placard, .plate {
+      --ring: #0B2B70;
+      background: var(--placard);
+      color: var(--placard-ink);
+    }
+    .cab__tag {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.25rem 1.5rem;
+      align-items: center;
+      gap: 0 1.125rem;
+      padding: 0.25rem 0.875rem;
+      font: 700 1.0625rem/1.2 var(--font-display);
+    }
+    .cab__tag > span:not(.visually-hidden) { padding-block: 0.5rem; }
+    .cab__no { color: var(--placard-red); font-variant-numeric: tabular-nums lining-nums; }
+    .cab__links { display: contents; margin: 0; padding: 0; }
+    .cab__links li { list-style: none; }
+    .cab__links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      min-height: 2.75rem;
+      color: var(--placard-ink);
+      font-weight: 600;
+      text-decoration-color: currentColor;
+    }
+    .cab__links .icon { width: 1em; height: 1em; }
+    .cab__glass {
+      display: flex;
+      align-items: flex-start;
+      min-width: 0;
+      padding: clamp(0.875rem, 0.5rem + 1vw, 1.375rem);
+      border-radius: 0.25rem 0.25rem 1.125rem 1.125rem;
+      background: linear-gradient(#2C3640, #1D252D);
+    }
+    .placard {
+      width: 100%;
+      padding: 1.125rem 1.25rem 1rem;
+      transform: rotate(-1.2deg);
+      box-shadow: 0 2px 0 rgb(0 0 0 / 0.4);
+    }
+    .placard__title {
+      margin-bottom: 0.75rem;
+      font: 700 0.9375rem/1 var(--font-display);
+      font-stretch: 75%;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--placard-red);
+    }
+    .stops { display: grid; }
+    .stop {
+      display: grid;
+      grid-template-columns: 2.75rem minmax(0, 1fr);
+      gap: 0.125rem 0.625rem;
+      align-items: center;
+      width: 100%;
       margin: 0;
+      padding: 0.5rem;
+      border: 0;
+      border-top: 2px solid var(--placard-ink);
+      background: transparent;
+      color: var(--placard-ink);
+      text-align: left;
+      transition: background-color var(--dur) ease;
+    }
+    .stop:focus-visible { outline-offset: -3px; }
+    .stop__no {
+      grid-row: span 2;
+      font: 700 1.875rem/1 var(--font-display);
+      font-stretch: 75%;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+    .stop__name { font: 700 min(1.25rem, 4.6vw)/1.1 var(--font-display); font-stretch: 75%; text-transform: uppercase; letter-spacing: 0.05em; overflow-wrap: anywhere; }
+    @media (max-width: 47.99rem) {
+      /* Phones and small tablets: the route is a compact two-by-two board above the screen. */
+      .cab__glass { padding: 0.625rem; border-radius: 1.125rem 1.125rem 0.25rem 0.25rem; }
+      .cab__pane { border-radius: 0.25rem 0.25rem 1.125rem 1.125rem; }
+      .placard { padding: 0.75rem 0.75rem 0.625rem; transform: rotate(-0.6deg); }
+      .placard { container-type: inline-size; }
+      .placard__title { margin-bottom: 0.5rem; }
+      .stop { grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0 0.5rem; min-height: 2.75rem; padding: 0.25rem 0.375rem; }
+      .stop__name { font-size: 1.125rem; overflow-wrap: normal; }
+      .stop__no { grid-row: auto; font-size: 1.375rem; }
+      .stop__line, .callout { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .cab__tag { flex-wrap: nowrap; gap: 0 0.75rem; padding-right: 0.25rem; }
+      .cab__name { margin-right: auto; }
+      .cab__links { display: flex; }
+      .cab__links a { justify-content: center; width: 2.75rem; }
+      .cab__links .icon { width: 1.25rem; height: 1.25rem; }
+      .cab__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    }
+    /* A wide enough card sets the route as a two-by-two board. */
+    @container (min-width: 24rem) {
+      .stops { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0.5rem; }
+      .stop { min-height: 3.25rem; }
+    }
+    .stop__line { font: 500 0.875rem/1.25 var(--font-display); color: var(--placard-muted); }
+    .stop:hover { background: color-mix(in srgb, var(--sign) 30%, transparent); }
+    .stop[aria-selected="true"] { background: var(--sign); }
+    .stop[aria-selected="true"] .stop__line { color: var(--placard-ink); }
+    .callout {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+      font: 600 0.9375rem/1.3 var(--font-display);
+    }
+    .callout__num {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 3.625rem;
+      height: 3.625rem;
+      border: 3px solid var(--livery-red);
+      border-radius: 50%;
+      color: var(--placard-red);
+      font: 700 1.1875rem/1 var(--font-display);
+      font-stretch: 75%;
+      font-variant-numeric: lining-nums;
+    }
+
+    /* Changing stops: the screen wipes across and the tag rises into place. */
+    .cab__pane.is-wiping .cab__shot { animation: cab-wipe 420ms var(--ease-out); }
+    .cab__pane.is-wiping .cab__tag { animation: cab-rise 320ms var(--ease-out) 90ms backwards; }
+    @keyframes cab-wipe { from { clip-path: inset(0 100% 0 0); } }
+    @keyframes cab-rise { from { opacity: 0; transform: translateY(12px); } }
+
+    @media (min-width: 48rem) {
+      .cab {
+        grid-template-columns: minmax(0, 1fr) minmax(17rem, 21rem);
+        min-height: clamp(22rem, calc(100svh - 27rem), 28.25rem);
+      }
+      /* The placard comes first for keyboards and screen readers (tabs, then their panel); the pane is drawn on the left. */
+      .cab__pane { grid-column: 1; grid-row: 1; border-radius: 1.125rem 0.25rem 0.25rem 0.25rem; }
+      .cab__glass { grid-column: 2; grid-row: 1; }
+      .cab__frame { flex: 1 1 auto; aspect-ratio: auto; }
+      .cab__glass { border-radius: 0.25rem 1.125rem 0.25rem 0.25rem; }
+    }
+    @media (min-width: 64rem) {
+      .cab { grid-template-columns: minmax(0, 1fr) minmax(17rem, 27.5rem); }
+      .cab__tag { position: absolute; left: 1rem; bottom: 1rem; max-width: calc(100% - 2rem); }
+    }
+
+    /* The bumper: role, pitch, the two actions and a number plate. */
+    .bumper {
+      display: grid;
+      gap: 1.25rem 2rem;
+      align-items: center;
+      padding-block: clamp(1.25rem, 0.75rem + 1.5vw, 1.75rem) clamp(2.25rem, 1.75rem + 1.5vw, 3rem);
+    }
+    .hero__role {
+      font: 700 clamp(1.375rem, 1.1rem + 1vw, 1.875rem)/1.15 var(--font-display);
+      font-stretch: 90%;
+    }
+    .hero__pitch { max-width: 62ch; margin-top: 0.375rem; font-size: 1.0625rem; line-height: 1.5; }
+    .hero__facts { margin: 0; padding: 0; list-style: none; }
+    .hero__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1.5rem;
+      margin: 0.25rem 0 0;
       padding: 0;
       list-style: none;
-      font: 500 1rem/1.4 var(--font-display);
+      font: 600 1rem/1.2 var(--font-display);
     }
-    .hero__facts li { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; }
     .hero__links a {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
       min-height: 2.75rem;
-      color: var(--on-series);
-      font-weight: 600;
+      color: var(--ink);
       text-decoration-color: transparent;
     }
     .hero__links a:hover { text-decoration-color: currentColor; }
-
-    @media (min-width: 48rem) {
-      .hero__band-inner {
-        grid-template-columns: 1fr auto 1fr;
-        align-items: center;
-        padding-block: 1.75rem;
-      }
-      .hero__band .cartouche { order: 0; }
-      .hero__facts { justify-self: start; justify-content: flex-start; }
-      .hero__links { justify-self: end; justify-content: flex-end; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; }
+    .btn--outline { background: transparent; border-color: var(--ink); color: var(--ink); font-weight: 700; }
+    .btn--outline:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .bumper .btn { min-height: 3.375rem; padding-inline: 1.5rem; border-width: 3px; font-size: 1.125rem; }
+    .plate {
+      background: #FFFFFF; /* a number plate does not change at night */
+      display: grid;
+      justify-items: center;
+      justify-self: start;
+      padding: 0.375rem 0.875rem;
+      border: 3px solid var(--placard-ink);
+      border-radius: 0.5rem;
+    }
+    .plate__code {
+      font: 700 2.125rem/1 var(--font-display);
+      font-stretch: 75%;
+      letter-spacing: 0.08em;
+      font-variant-numeric: lining-nums;
+    }
+    .plate__line {
+      margin-top: 0.125rem;
+      font: 700 0.75rem/1 var(--font-display);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #1F4FC2;
+    }
+    @media (max-width: 29.9375rem) {
+      .hero__actions { flex-direction: column; align-items: stretch; }
+    }
+    @media (min-width: 64rem) {
+      .bumper { grid-template-columns: minmax(0, 1fr) auto auto; }
     }
 
     /* ==========================================================================
        Sections (text pages: flush left, heading column + content column)
        ========================================================================== */
     .section { padding-block: var(--section-pad); }
+    /* Sections meet like the panels of a body: a seam, lit along its top edge. */
+    .hero + .section, .section + .section:not(.band) { border-top: 1px solid var(--rule); box-shadow: inset 0 1px 0 var(--seam-light); }
 
-    .section__grid { display: grid; gap: 1.75rem; }
-    @media (min-width: 64rem) {
-      .section__grid {
-        grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
-        gap: 0 clamp(2.5rem, 5vw, 5rem);
-      }
-      .section__grid > .section__title {
-        position: sticky;
-        top: calc(var(--header-h) + 2.5rem);
-        align-self: start;
-      }
-    }
+    .section__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.75rem, 1.25rem + 1.5vw, 2.75rem); }
 
+    /* Section titles are painted like the destination on a route sign, with the livery running out to the edge. */
     .section__title {
-      font-size: clamp(2rem, 1.5rem + 1.8vw, 2.875rem);
-      font-weight: 700;
-      font-stretch: 85%;
-      line-height: 1.05;
-      letter-spacing: -0.01em;
+      display: flex;
+      flex-wrap: wrap; /* a long title takes the line, and the livery runs on below it */
+      align-items: center;
+      gap: 0.75rem clamp(1rem, 0.5rem + 1.5vw, 1.75rem);
+      font: 800 min(clamp(1.875rem, 1.3rem + 1.9vw, 3rem), 7vw)/1.05 var(--font-sign);
+      font-synthesis: none;
+      color: var(--title);
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
     }
-    .section__title::before {
+    .section__title::after {
       content: "";
-      display: block;
-      width: 2.5rem;
-      height: 3px;
-      margin-bottom: 1.25rem;
-      background: var(--rule-accent);
+      flex: 1 1 3rem;
+      min-width: 3rem;
+      height: 0.875rem;
+      background: linear-gradient(var(--livery-red) 0 0.3125rem, var(--sign) 0 0.5rem, var(--livery-blue) 0);
       transform-origin: left;
     }
 
@@ -704,16 +961,27 @@
     .lede { font-size: 1.1875rem; line-height: 1.55; }
     @media (min-width: 64rem) { .lede { font-size: 1.3125rem; } }
 
-    /* About: quick facts */
+    /* About: the prose beside a placard of quick facts */
+    .about { display: grid; gap: 2rem clamp(2rem, 4vw, 3.5rem); }
+    @media (min-width: 64rem) {
+      .about { grid-template-columns: minmax(0, 1fr) minmax(20rem, 25rem); align-items: start; }
+    }
     .facts {
       display: grid;
-      gap: 1.25rem 2.5rem;
-      max-width: 66ch;
-      margin: 2.5rem 0 0;
-      padding-top: 1.75rem;
-      border-top: 1px solid var(--rule);
+      margin: 0;
+      padding: 0.5rem clamp(1.125rem, 0.75rem + 1vw, 1.5rem);
+      background: var(--paper-raised);
+      box-shadow: inset 0 0 0 1px var(--rule);
     }
-    @media (min-width: 40rem) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .facts > div { padding-block: 0.75rem; }
+    .facts > div + div { border-top: 2px solid var(--ink); }
+    #about .facts dt {
+      font: 700 0.875rem/1.2 var(--font-display);
+      font-stretch: 75%;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red-text);
+    }
     .facts dt, .project__facts dt {
       font: 600 0.9375rem/1.3 var(--font-display);
       color: var(--ink-muted);
@@ -756,18 +1024,16 @@
     .entry__points li, .project__points li { margin-top: 0.5rem; padding-left: 0.25rem; }
     .entry__points li::marker, .project__points li::marker { color: var(--rule-accent); }
     .entry__note { max-width: 66ch; margin-top: 0.5rem; }
+    /* Education reads as ruled rows, like a placard: one ink rule between entries. */
+    #education .entries { gap: 0; }
+    #education .entry { padding-block: 1.125rem; }
+    #education .entry + .entry { border-top: 2px solid var(--ink); }
+    #education .entry:first-child { padding-top: 0; }
 
     /* ==========================================================================
        Projects: the series
        ========================================================================== */
-    .section__head { display: grid; gap: 1.5rem; margin-bottom: clamp(3rem, 2rem + 3vw, 5rem); }
-    @media (min-width: 64rem) {
-      .section__head {
-        grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
-        gap: 0 clamp(2.5rem, 5vw, 5rem);
-        align-items: start;
-      }
-    }
+    .section__head { display: grid; gap: clamp(1.75rem, 1.25rem + 1.5vw, 2.75rem); margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem); }
     .section__intro { max-width: 56ch; }
     .present-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.5rem; }
     .present-cta__hint {
@@ -805,102 +1071,115 @@
 
     .series {
       display: grid;
-      gap: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+      gap: clamp(4rem, 3rem + 4vw, 7rem);
       margin: 0;
       padding: 0;
       list-style: none;
+      counter-reset: stop;
     }
-    .project { display: grid; gap: 1.5rem; }
-    .cover {
-      display: grid;
-      grid-template-rows: 22% 1fr 22%;
-      aspect-ratio: 2 / 3;
-      background: var(--paper-raised);
-      border-inline: 1px solid var(--rule);
-    }
+    .project { counter-increment: stop; }
 
-    @media screen and (max-width: 37.4375rem) {
-      /* Phones: the cover shrinks to a miniature beside the title; the rest runs full width below. */
-      .project { grid-template-columns: 5rem minmax(0, 1fr); gap: 0 1.125rem; align-items: center; }
-      .project__body { display: contents; }
-      .project .cover { grid-row: 1; width: 100%; zoom: 0.55; }
-      .project__title { grid-column: 2; grid-row: 1; }
-      .project__body > :not(.project__title) { grid-column: 1 / -1; }
-      .project__lede { margin-top: 1.25rem; }
-    }
-    @media (min-width: 37.5rem) {
-      .project {
-        grid-template-columns: clamp(9rem, 5rem + 12vw, 15.5rem) minmax(0, 1fr);
-        gap: 0 clamp(1.75rem, 1rem + 3vw, 4rem);
-        align-items: start;
-      }
-    }
-    .cover__band {
+    /* Each project is a jeepney front of its own: a signboard with the stop number and the painted
+       name, pinstripes, then the screenshots behind a windshield. */
+    .project__head {
       display: grid;
-      place-items: center;
-      background: var(--series);
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.5rem clamp(1rem, 0.5rem + 1.5vw, 1.75rem);
+      align-items: center;
+      padding: clamp(1rem, 0.75rem + 1vw, 1.5rem) clamp(1rem, 0.5rem + 2vw, 2rem) calc(clamp(1rem, 0.75rem + 1vw, 1.5rem) + 0.875rem);
+      border-top: 4px solid var(--chrome);
+      background:
+        linear-gradient(to top, var(--livery-blue) 0 0.3125rem, var(--sign) 0 0.5625rem, var(--livery-red) 0 0.875rem) bottom / 100% 0.875rem no-repeat,
+        var(--series);
       color: var(--on-series);
-      font: 600 0.9375rem/1 var(--font-display);
-      letter-spacing: 0.06em;
-      font-variant-numeric: lining-nums;
     }
-    .cover__band .cartouche { width: 2.75rem; height: 1.875rem; }
-    .cover__title {
+    .project__head::before {
+      content: counter(stop, decimal-leading-zero);
+      content: counter(stop, decimal-leading-zero) / "";
+      grid-row: span 2;
+      align-self: start;
       display: grid;
       place-items: center;
-      padding: 0.75rem;
+      min-width: clamp(3rem, 2.25rem + 2vw, 4.25rem);
+      aspect-ratio: 1;
+      border: 3px solid var(--sign);
+      color: var(--sign);
+      font: 700 clamp(1.5rem, 1.1rem + 1.2vw, 2.375rem)/1 var(--font-display);
+      font-stretch: 75%;
+      font-variant-numeric: tabular-nums lining-nums;
     }
-    .cover__title--art {
-      grid-template-rows: minmax(0, 1fr) auto;
-      gap: 0.625rem;
-      min-height: 0; /* the art gives way, so the cover stays 2:3 */
-      padding-top: 1rem;
+    .project__title {
+      font: 800 min(clamp(1.75rem, 1.15rem + 2.2vw, 3.125rem), 7vw)/1.05 var(--font-sign);
+      font-synthesis: none;
+      color: var(--sign);
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      -webkit-text-stroke: 0.045em var(--livery-red);
+      paint-order: stroke fill;
+      text-shadow: 0.05em 0.05em 0 #02102E;
+      transform: skewX(-7deg);
+      transform-origin: left bottom;
     }
-    /* Cover art is drawn in the series colours only: navy tiles, white figures, ink labels. */
-    .cover__art { width: 80%; height: 100%; max-height: 7.5rem; min-height: 0; overflow: visible; }
-    .cover__art text { font-family: var(--font-display); font-weight: 700; font-stretch: 85%; }
-    .cover__art .label { fill: var(--ink); font-size: 12px; letter-spacing: 0.04em; }
-    .cover__art .tile { fill: var(--series); }
-    .cover__art .digit { fill: var(--on-series); font-size: 15px; text-anchor: middle; }
-    .cover__art .hinge { stroke: rgb(0 0 0 / 0.35); stroke-width: 1; }
-    .cover__art .word { fill: var(--on-series); font-size: 14px; letter-spacing: 0.08em; text-anchor: middle; }
-    .cover__art .outline { fill: var(--paper-raised); stroke: var(--rule-accent); stroke-width: 1.5; }
-    .cover__art .bar { fill: var(--rule-accent); } /* a lit signal bar: navy, or pale blue in dark mode, like the outlines */
-    .cover__art .label--mid { text-anchor: middle; }
-    .cover__art .tick { fill: none; stroke: var(--on-series); stroke-width: 2; } /* a white check on a navy day tile */
-    .cover__title span {
-      padding-block: 0.625rem;
-      border-block: 1px solid var(--rule-accent);
-      font: 700 clamp(1.0625rem, 0.85rem + 0.85vw, 1.5rem)/1.1 var(--font-display);
-      font-stretch: 85%;
-      text-align: center;
-      text-wrap: balance;
-      overflow-wrap: anywhere;
+    .project__head .project__lede { max-width: 62ch; margin: 0; color: var(--on-series); }
+    @media (max-width: 29.9375rem) {
+      /* Phones: the stop number sits above the name, so a long name keeps the full width. */
+      .project__head { grid-template-columns: minmax(0, 1fr); }
+      .project__head::before { grid-row: auto; justify-self: start; }
     }
 
-    .project__title {
-      font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
-      font-weight: 700;
-      font-stretch: 88%;
-      line-height: 1.1;
+    /* Plates: a project's screenshots behind dark glass. Wide shot first, then phones.
+       Side by side they share one height: each image grows in proportion to its width-to-height ratio. */
+    .plates {
+      margin: 0;
+      padding: clamp(0.5rem, 0.3rem + 0.6vw, 0.75rem);
+      border-radius: 0 0 1rem 1rem;
+      background: var(--glass);
+      container-type: inline-size;
     }
-    .project__lede { max-width: 60ch; margin-top: 0.75rem; }
-    .project__facts {
-      display: grid;
-      gap: 1.25rem 2.5rem;
+    .plates__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; align-items: start; }
+    .plates__row img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 0.5rem;
+      background: var(--glass-pane);
+    }
+    .plates__row .plates__wide { grid-column: 1 / -1; }
+    @container (min-width: 30rem) {
+      .plates__row { display: flex; }
+      .plates__row .plates__wide { flex: 1.1636 1 0; min-width: 0; }
+      .plates__row .plates__phone { flex: 0.4914 1 0; min-width: 0; }
+    }
+    .plates figcaption {
       max-width: 72ch;
-      margin: 1.75rem 0 0;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--rule);
+      padding: 0.75rem 0.375rem 0.25rem;
+      font: 500 0.9375rem/1.5 var(--font-display);
+      color: #BAC3CB;
     }
+
+    /* Below the glass: the story on the left, the facts on a placard on the right. */
+    .project__cols { display: grid; gap: 2rem clamp(2rem, 4vw, 3.5rem); margin-top: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem); }
     @media (min-width: 64rem) {
-      /* Same columns as .section__grid: covers in the heading column, text in the content column. */
-      .project {
-        grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr);
-        gap: 0 clamp(2.5rem, 5vw, 5rem);
-      }
-      .project__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .project__cols { grid-template-columns: minmax(0, 1fr) minmax(20rem, 25rem); align-items: start; }
     }
+    .project__about { max-width: 66ch; }
+    .project__card {
+      padding: 0.5rem clamp(1.125rem, 0.75rem + 1vw, 1.5rem) 1rem;
+      background: var(--paper-raised);
+      box-shadow: inset 0 0 0 1px var(--rule);
+    }
+    .project__facts { display: grid; margin: 0; }
+    .project__facts > div { padding-block: 0.75rem; }
+    .project__facts > div + div { border-top: 2px solid var(--ink); }
+    .project .project__facts dt {
+      font: 700 0.875rem/1.2 var(--font-display);
+      font-stretch: 75%;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red-text);
+    }
+    .project__facts dd { margin: 0.3rem 0 0; }
+
     .project__links, .contact__list {
       display: flex;
       flex-wrap: wrap;
@@ -916,34 +1195,11 @@
       min-height: 2.75rem;
       font: 600 1rem/1.2 var(--font-display);
     }
-    .project__about { max-width: 66ch; margin-top: 1.25rem; }
+    .project__card .project__links { gap: 0 1.5rem; margin-top: 0.25rem; padding-top: 0.25rem; border-top: 2px solid var(--ink); }
+    .project__card .project__note { margin-top: 0.5rem; }
     .project__note {
       max-width: 60ch;
       margin-top: 0.25rem;
-      font: 500 0.9375rem/1.5 var(--font-display);
-      color: var(--ink-muted);
-    }
-
-    /* Plates: a project's screenshots, set like the plates in a book. Wide shot first, then phones.
-       Side by side they share one height: each image grows in proportion to its width-to-height ratio. */
-    .plates { max-width: 48rem; margin: 1.75rem 0 0; container-type: inline-size; }
-    .plates__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; align-items: start; }
-    .plates__row img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border: 1px solid var(--rule);
-      background: var(--paper-raised);
-    }
-    .plates__row .plates__wide { grid-column: 1 / -1; }
-    @container (min-width: 30rem) {
-      .plates__row { display: flex; }
-      .plates__row .plates__wide { flex: 1.1636 1 0; min-width: 0; }
-      .plates__row .plates__phone { flex: 0.4914 1 0; min-width: 0; }
-    }
-    .plates figcaption {
-      max-width: 60ch;
-      margin-top: 0.625rem;
       font: 500 0.9375rem/1.5 var(--font-display);
       color: var(--ink-muted);
     }
@@ -955,9 +1211,13 @@
     @media (min-width: 40rem) { .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .skill-group h3 {
       padding-bottom: 0.625rem;
-      border-bottom: 2px solid var(--rule-accent);
-      font-size: 1.1875rem;
+      border-bottom: 2px solid var(--ink);
+      font-size: 1rem;
       font-weight: 700;
+      font-stretch: 75%;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red-text);
     }
     .skill-list { margin: 0.5rem 0 0; padding: 0; list-style: none; }
     .skill-list li { display: flex; align-items: baseline; gap: 0.5rem; padding-block: 0.375rem; }
@@ -982,8 +1242,19 @@
     /* ==========================================================================
        Contact (closing band) and colophon
        ========================================================================== */
-    .contact { padding-block: var(--section-pad) clamp(3.5rem, 2.5rem + 4vw, 6rem); }
-    .contact .section__title::before { background: var(--on-series); }
+    .contact {
+      padding-block: calc(var(--section-pad) + 1.875rem) clamp(3.5rem, 2.5rem + 4vw, 6rem);
+      background:
+        linear-gradient(var(--livery-red) 0 0.625rem, var(--sign) 0 1.125rem, var(--livery-blue) 0) top / 100% 1.875rem no-repeat,
+        var(--series);
+    }
+    .contact .section__title {
+      color: var(--sign);
+      -webkit-text-stroke: 0.05em var(--livery-red);
+      paint-order: stroke fill;
+      text-shadow: 0.06em 0.06em 0 #02102E;
+    }
+    .contact .section__title::after { display: none; }
     .contact a { color: var(--on-series); }
     .contact__lede { max-width: 52ch; }
     .contact__email-row {
@@ -1014,7 +1285,8 @@
     .contact__list a:hover { text-decoration-color: currentColor; }
     .contact__actions { margin-top: 2.25rem; }
 
-    .colophon { border-top: 1px solid var(--on-series-rule); color: var(--on-series-muted); }
+    .colophon { color: var(--on-series-muted); }
+    .colophon.band { background: var(--strip); }
     .colophon__inner {
       display: flex;
       flex-wrap: wrap;
@@ -1023,7 +1295,7 @@
       padding-block: 1.75rem 2.25rem;
       font: 500 0.9375rem/1.5 var(--font-display);
     }
-    .colophon .cartouche { color: var(--on-series); }
+    .colophon .cartouche { color: var(--sign); }
     .colophon__copy { white-space: nowrap; }
 
     /* ==========================================================================
@@ -1039,12 +1311,14 @@
       padding: 0;
       border: 0;
       overflow: hidden;
-      background: var(--paper-raised);
+      background: var(--paper);
       color: var(--ink);
     }
     .present[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
     .present::backdrop { background: rgb(11 18 32 / 0.72); }
 
+    .present__bar.band, .viewer__bar.band { background: var(--strip); }
+    .present__label .cartouche { color: var(--sign); }
     .present__bar {
       display: flex;
       align-items: center;
@@ -1070,7 +1344,7 @@
     .present__bar--bottom { justify-content: space-between; }
     .present__progress { display: none; gap: 0.375rem; }
     .present__progress span { width: 1.75rem; height: 3px; background: var(--on-series-rule); transition: background-color var(--dur) ease; }
-    .present__progress span.is-current { background: var(--on-series); }
+    .present__progress span.is-current { background: var(--sign); }
     .present__right { display: flex; gap: 0.75rem; }
     @media (min-width: 40rem) { .present__progress { display: flex; } }
     @media (max-width: 39.99rem) {
@@ -1091,11 +1365,25 @@
     .slide[hidden] { display: none; }
     .slide__title {
       max-width: 16ch;
-      font-size: clamp(2.5rem, 1.4rem + 4.6vw, 5.5rem);
-      font-weight: 700;
-      font-stretch: 82%;
-      line-height: 1;
-      letter-spacing: -0.02em;
+      font: 800 clamp(2.25rem, 1.2rem + 4vw, 4.75rem)/1.05 var(--font-sign);
+      font-synthesis: none;
+      color: var(--title);
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+    }
+    /* The title slide is a signboard: painted name on navy, the livery along its foot. */
+    .slide--title {
+      background:
+        linear-gradient(to top, var(--livery-blue) 0 0.75rem, var(--sign) 0 1.25rem, var(--livery-red) 0 1.875rem) bottom / 100% 1.875rem no-repeat,
+        var(--series);
+      color: var(--on-series);
+    }
+    .slide--title .slide__title {
+      color: var(--sign);
+      -webkit-text-stroke: 0.05em var(--livery-red);
+      paint-order: stroke fill;
+      text-shadow: 0.06em 0.06em 0 #02102E;
+      transform: skewX(-7deg);
     }
     .slide__role { margin-top: 1rem; font: 500 clamp(1.25rem, 1rem + 1vw, 1.875rem)/1.25 var(--font-display); }
     .slide__lede { max-width: 44ch; margin-top: 1.25rem; font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem); line-height: 1.45; }
@@ -1112,7 +1400,13 @@
       .slide__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .slide__facts .span-all { grid-column: 1 / -1; }
     }
-    .slide__facts dt { font: 600 0.9375rem/1.3 var(--font-display); color: var(--ink-muted); }
+    .slide__facts dt {
+      font: 700 0.875rem/1.2 var(--font-display);
+      font-stretch: 75%;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red-text);
+    }
     .slide__facts dd { margin: 0.25rem 0 0; }
     .slide__links {
       display: flex;
@@ -1134,7 +1428,50 @@
        facts. From 64rem the text takes a left column and the shots fill the right, as tall as the
        stage allows. The script sets --ratio-sum (the shots' width-to-height ratios added up) and
        --gap-sum, so the row's width follows from its height. Each shot opens the viewer. */
-    .slide--shots { --shots-h: 52cqh; }
+    .slide--shots { --shots-h: 52cqh; --frame: 0.5rem; }
+    /* The head is the project's signboard: stop number, painted name, the livery along its foot. */
+    .slide--shots .slide__head {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.375rem 1rem;
+      align-items: center;
+      padding: 0.875rem 1.125rem 1.625rem;
+      border-top: 4px solid var(--chrome);
+      background:
+        linear-gradient(to top, var(--livery-blue) 0 0.3125rem, var(--sign) 0 0.5625rem, var(--livery-red) 0 0.875rem) bottom / 100% 0.875rem no-repeat,
+        var(--series);
+      color: var(--on-series);
+      text-align: left;
+    }
+    .slide__no {
+      grid-row: span 2;
+      align-self: start;
+      display: grid;
+      place-items: center;
+      min-width: 2.625rem;
+      aspect-ratio: 1;
+      border: 3px solid var(--sign);
+      color: var(--sign);
+      font: 700 1.375rem/1 var(--font-display);
+      font-stretch: 75%;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+    .slide--shots .slide__title {
+      max-width: none;
+      font-size: min(clamp(1.75rem, 1rem + 2.5vw, 3rem), 7vw);
+      color: var(--sign);
+      -webkit-text-stroke: 0.05em var(--livery-red);
+      paint-order: stroke fill;
+      text-shadow: 0.06em 0.06em 0 #02102E;
+      transform: skewX(-7deg);
+      transform-origin: left bottom;
+    }
+    .slide--shots .slide__lede { grid-column: 2; max-width: none; margin: 0; color: var(--on-series); }
+    @media (max-width: 29.9375rem) {
+      .slide--shots .slide__head { grid-template-columns: minmax(0, 1fr); }
+      .slide__no { grid-row: auto; justify-self: start; }
+      .slide--shots .slide__lede { grid-column: auto; }
+    }
     .slide__head, .slide__body { display: flex; flex-direction: column; align-items: center; width: 100%; }
     .slide__shots { width: 100%; margin-top: 2rem; container-type: inline-size; }
     .slide__shots-row {
@@ -1143,6 +1480,10 @@
       gap: 0.75rem;
       align-items: start;
       margin-inline: auto;
+      padding: var(--frame, 0.5rem);
+      border-radius: 0.75rem;
+      background: var(--glass);
+      box-shadow: 0 0 0 2px var(--glass-edge);
     }
     .slide__shot {
       position: relative;
@@ -1158,11 +1499,11 @@
       display: block;
       width: 100%;
       height: auto;
-      border: 1px solid var(--rule);
-      background: var(--paper-raised);
-      transition: border-color var(--dur) ease;
+      border-radius: 0.375rem;
+      background: var(--glass-pane);
+      transition: opacity var(--dur) ease;
     }
-    .slide__shot:hover img { border-color: var(--rule-accent); }
+    .slide__shot:hover img { opacity: 0.9; }
     .slide__shot-zoom {
       position: absolute;
       right: 0.5rem;
@@ -1178,15 +1519,15 @@
     .slide__shot:hover .slide__shot-zoom, .slide__shot:focus-visible .slide__shot-zoom { transform: scale(1.12); }
     .slide__shots-note { margin-top: 0.75rem; font: 500 0.9375rem/1.4 var(--font-display); color: var(--ink-muted); }
     @container (min-width: 30rem) {
-      .slide__shots-row { display: flex; width: min(100%, calc(var(--shots-h) * var(--ratio-sum) + var(--gap-sum))); }
+      .slide__shots-row { display: flex; width: min(100%, calc(var(--shots-h) * var(--ratio-sum) + var(--gap-sum) + 2 * var(--frame))); }
       .slide__shot { flex: var(--ratio) 1 0; }
     }
     @media (min-width: 64rem) {
       .slide--shots {
-        --shots-h: calc(100cqh - 7.25rem);
+        --shots-h: calc(100cqh - 8.25rem);
         display: grid;
         --text-w: 24rem;
-        grid-template-columns: minmax(18rem, var(--text-w)) minmax(0, calc(var(--shots-h) * var(--ratio-sum) + var(--gap-sum)));
+        grid-template-columns: minmax(18rem, var(--text-w)) minmax(0, calc(var(--shots-h) * var(--ratio-sum) + var(--gap-sum) + 2 * var(--frame)));
         grid-template-areas: "head shots" "body shots";
         align-content: center;
         justify-content: center;
@@ -1194,16 +1535,23 @@
         padding-block: 2rem;
         text-align: left;
       }
-      .slide--shots .slide__head { grid-area: head; align-items: start; align-self: end; }
+      .slide--shots .slide__head { grid-area: head; align-self: end; }
       .slide--shots .slide__body { grid-area: body; align-items: start; align-self: start; }
       .slide--shots .slide__shots { grid-area: shots; align-self: center; margin: 0; text-align: center; }
-      .slide--shots .slide__title { font-size: clamp(2.5rem, 1rem + 2.5vw, 3.75rem); }
-      .slide--shots .slide__lede { margin-top: 0.875rem; font-size: 1.1875rem; }
+      .slide--shots .slide__title { font-size: clamp(1.875rem, 0.5rem + 2.1vw, 3rem); }
+      .slide--shots .slide__lede { font-size: 1.125rem; }
       .slide--shots .slide__facts { grid-template-columns: none; gap: 0.75rem; width: 100%; margin-top: 1.25rem; padding-top: 1.125rem; }
       .slide--shots .slide__facts dt { font-size: 0.875rem; }
       .slide--shots .slide__facts dd { margin-top: 0.125rem; font-size: 1rem; line-height: 1.5; }
       .slide--shots .slide__links, .slide--shots .slide__links-lead { justify-content: flex-start; }
       .slide--shots .slide__links { gap: 0.25rem 1.25rem; margin-top: 1.25rem; }
+    }
+    @media (min-width: 64rem) and (max-height: 50rem) {
+      /* Laptop screens about 768 px tall: tighter text, so the longest project still fits without scrolling. */
+      .slide--shots .slide__lede { font-size: 1rem; line-height: 1.4; }
+      .slide--shots .slide__facts { gap: 0.5rem; margin-top: 0.875rem; padding-top: 0.75rem; }
+      .slide--shots .slide__facts dd { font-size: 0.9375rem; line-height: 1.4; }
+      .slide--shots .slide__links { margin-top: 0.75rem; }
     }
     @media (min-width: 80rem) {
       .slide--shots { --text-w: 30rem; }
@@ -1322,7 +1670,7 @@
     /* Annotations sit at page coordinates, so nothing may move under them. */
     .is-proof .section__grid > .section__title { position: static; }
     .is-proof [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
-    .is-proof .section__title::before { transform: none !important; }
+    .is-proof .section__title::after { transform: none !important; }
 
     .proof-guides__line { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--proof-line); }
     .proof-ruler {
@@ -1478,8 +1826,8 @@
     [data-reveal] { transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); }
     [data-reveal].is-pending { opacity: 0; transform: translateY(12px); }
     [data-reveal].is-pending.is-in { opacity: 1; transform: none; }
-    .section__title.is-pending::before { transform: scaleX(0); }
-    .section__title.is-pending.is-in::before { transform: scaleX(1); transition: transform 600ms var(--ease-out) 150ms; }
+    .section__title.is-pending::after { transform: scaleX(0); }
+    .section__title.is-pending.is-in::after { transform: scaleX(1); transition: transform 600ms var(--ease-out) 150ms; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1490,12 +1838,13 @@
         scroll-behavior: auto !important;
       }
       [data-reveal], [data-reveal].is-pending { opacity: 1 !important; transform: none !important; }
-      .section__title::before { transform: none !important; }
+      .section__title::after { transform: none !important; }
     }
 
     @media (forced-colors: active) {
       .btn, .icon-btn, .menu-toggle { border-color: ButtonText; }
-      .cover { border: 1px solid CanvasText; }
+      .stop[aria-selected="true"], .stop[aria-selected="true"] .stop__line { background: Highlight; color: HighlightText; }
+      .placard, .cab__tag, .plate, .project__card, .facts { border: 1px solid CanvasText; }
       .js .site-nav.is-open { border-bottom: 1px solid CanvasText; }
       .js .site-nav.is-open::after { display: none; }
       .site-nav a[aria-current="true"] { text-decoration: underline; }
@@ -1518,35 +1867,60 @@
       html { font-size: 12px; }
       body { background: #FFFFFF; color: #0F172A; font-size: 10.5pt; line-height: 1.4; }
 
-      .skip-link, .masthead, .hero__actions, .hero__rule, .btn, .present, .viewer, .present-cta,
-      .cover, .copy-status, .contact, .colophon, .icon, .demo,
+      .skip-link, .masthead, .hero__actions, .btn, .present, .viewer, .present-cta,
+      .signboard__route, .pinstripes, .cab, .plate, .copy-status, .contact, .colophon, .icon, .demo,
       .proof-layer, .proof-guides, .proof-sheet { display: none !important; }
       .is-proof body { position: static; }
       [data-reveal] { opacity: 1 !important; transform: none !important; }
       a { color: #0F172A; text-decoration: none; }
 
-      .hero { display: block; min-height: 0; }
-      .hero__cover { display: block; padding: 0 0 3mm; text-align: left; background: none; }
-      .hero__cover > .wrap { display: block; }
-      .hero__name, .hero__role, .hero__pitch { margin-inline: 0; text-align: left; }
-      .hero__name { max-width: none; font-size: 26pt; }
+      /* The résumé keeps its plain type: no painted lettering, livery or windshield. */
+      .hero { display: block; }
+      .hero .wrap, .section .wrap { width: 100%; }
+      .signboard { background: none; color: #0F172A; border: 0; }
+      .signboard__inner { display: block; padding: 0; }
+      .hero__name {
+        font: 700 26pt/1.1 var(--font-display);
+        font-stretch: 82%;
+        letter-spacing: -0.02em;
+        color: #0F172A;
+        text-transform: none;
+        -webkit-text-stroke: 0;
+        text-shadow: none;
+        transform: none;
+      }
+      .bumper { display: block; padding: 0 0 3mm; }
+      .bumper > div { display: flex; flex-wrap: wrap; }
+      .hero__role, .hero__pitch { flex-basis: 100%; }
       .hero__role { margin-top: 1.5mm; font-size: 13pt; }
-      .hero__pitch { max-width: none; margin-top: 2mm; font-size: 10.5pt; }
-      .hero__band { background: none; color: #0F172A; border-block: 1px solid #94A3B8; }
-      .hero__band .wrap, .section .wrap { width: 100%; }
-      .hero__band-inner { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0 5mm; padding-block: 1.5mm; text-align: left; }
-      .hero__band .cartouche { display: none; }
-      .hero__facts, .hero__links { justify-content: flex-start; gap: 0 5mm; font-size: 9.5pt; }
+      .hero__pitch { max-width: none; margin: 2mm 0 3mm; font-size: 10.5pt; }
+      .hero__facts.visually-hidden {
+        position: static !important;
+        width: auto; height: auto; margin: 0;
+        overflow: visible; clip: auto; white-space: normal;
+      }
+      .hero__facts, .hero__links {
+        display: flex; flex-wrap: wrap; gap: 0 5mm; margin: 0; padding-block: 1.5mm;
+        border-block: 1px solid #94A3B8;
+        font: 500 9.5pt/1.4 var(--font-display);
+      }
+      .hero__facts { padding-right: 5mm; }
       .hero__facts li, .hero__links a { min-height: 0; }
       .hero__links a { color: #0F172A; font-weight: 500; }
       .hero__links .label { display: none; }
       .hero__links a::after { content: attr(data-print-url); }
 
-      .section { padding-block: 5mm 0; }
+      .section { padding-block: 5mm 0; border: 0 !important; box-shadow: none !important; }
       .section__grid, .section__head { display: grid; grid-template-columns: 27mm minmax(0, 1fr); gap: 0 5mm; margin-bottom: 0; }
       .section__grid > .section__title { position: static; }
-      .section__title { font-size: 12pt; font-stretch: 100%; }
-      .section__title::before { display: none; }
+      .section__title {
+        display: block;
+        font: 700 12pt/1.05 var(--font-display);
+        color: #0F172A;
+        text-transform: none;
+        letter-spacing: -0.01em;
+      }
+      .section__title::after { display: none; }
       .section__head + .series { margin-top: 2mm; }
       .section__intro { display: none; }
       .section--projects .series { margin-left: calc(27mm + 5mm); }
@@ -1554,11 +1928,13 @@
       .lede, .prose { font-size: 10.5pt; }
       /* About's facts and second paragraph repeat Experience, Projects and Education, which the résumé already prints. */
       #about .facts { display: none; }
+      .about { display: block; }
       .facts { margin-top: 2mm; padding-top: 2mm; gap: 1mm 6mm; }
       .facts dt, .project__facts dt { font-size: 8.5pt; }
       .facts dd, .project__facts dd { margin-top: 0.3mm; }
 
-      .entries { gap: 3.5mm; }
+      .entries, #education .entries { gap: 3.5mm; }
+      #education .entry { padding: 0; border: 0 !important; }
       /* The page is narrower than the 48rem screen breakpoint, so print names its own areas:
          dates in the margin column, everything else beside them. */
       .entry {
@@ -1577,7 +1953,23 @@
 
       .series { gap: 3.5mm; }
       .project { display: block; break-inside: avoid; }
-      .project__title { font-size: 11.5pt; font-stretch: 100%; }
+      .project__head { display: block; padding: 0; border: 0; background: none; color: #0F172A; }
+      .project__head::before { display: none; }
+      .project__title {
+        font: 700 11.5pt/1.25 var(--font-display);
+        color: #0F172A;
+        text-transform: none;
+        letter-spacing: normal;
+        -webkit-text-stroke: 0;
+        text-shadow: none;
+        transform: none;
+      }
+      .project__head .project__lede { color: #0F172A; }
+      .project__cols { display: block; margin: 0; }
+      .project__card { padding: 0; background: none; box-shadow: none; }
+      .project__facts > div { padding: 0; border: 0 !important; }
+      .project .project__facts dt { font: 600 8.5pt/1.3 var(--font-display); font-stretch: 100%; letter-spacing: normal; text-transform: none; color: #475569; }
+      .project__card .project__links { padding: 0; border: 0; }
       .project__lede { margin-top: 0.8mm; }
       .project__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1mm 6mm; margin-top: 1.5mm; padding-top: 0; border: 0; }
       .project__links { margin-top: 1mm; gap: 0 5mm; }
@@ -1607,7 +1999,7 @@
     <div class="wrap masthead__bar">
       <a class="brand" href="#top">
         <span class="cartouche" aria-hidden="true">LJA</span>
-        <span class="brand__name">Lowell Jaystyn Ang<span class="visually-hidden">, back to top</span></span>
+        <span class="brand__name">Lowell Jaystyn Ang, back to top</span>
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Sections">
@@ -1650,55 +2042,78 @@
   <main id="main">
     <!-- ============================== HERO ============================== -->
     <section class="hero" id="top" aria-labelledby="hero-name">
-      <div class="hero__cover">
-        <div class="wrap">
+      <div class="signboard band">
+        <div class="wrap signboard__inner">
           <h1 class="hero__name" id="hero-name">Lowell Jaystyn Ang</h1>
-          <p class="hero__role">Web and mobile application developer</p>
-          <hr class="hero__rule">
-          <p class="hero__pitch">IT student specializing in web and mobile apps. I build responsive interfaces, manage application data and integrate APIs, from offline-first web apps to a gym system deployed at a real boxing gym.</p>
+          <p class="signboard__route">
+            <span>Web <b aria-hidden="true">⇄</b><span class="visually-hidden">and</span> mobile</span>
+            <span><b>Via</b> FEU Tech · Manila</span>
+          </p>
+        </div>
+      </div>
+      <div class="pinstripes" aria-hidden="true"></div>
+
+      <div class="wrap">
+        <!-- The windshield: the script builds one stop per project from the Projects section. -->
+        <div class="cab" data-cab data-requires-js>
+          <div class="cab__glass">
+            <div class="placard">
+              <p class="placard__title" id="route-title">Route · <span data-cab-count></span></p>
+              <div class="stops" role="tablist" aria-labelledby="route-title" aria-orientation="vertical" data-cab-stops></div>
+              <p class="callout" aria-hidden="true"><span class="callout__num" data-cab-num></span><span data-cab-text></span></p>
+            </div>
+          </div>
+          <div class="cab__pane" id="cab-panel" role="tabpanel">
+            <div class="cab__frame" data-cab-frame></div>
+            <div class="cab__tag">
+              <span class="cab__no" data-cab-no></span>
+              <span class="cab__name" data-cab-name></span>
+              <span class="visually-hidden" data-cab-fact></span>
+              <ul class="cab__links" data-cab-links></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="bumper">
+          <div>
+            <p class="hero__role">Web and mobile application developer</p>
+            <p class="hero__pitch">IT student specializing in web and mobile apps. I build responsive interfaces, manage application data and integrate APIs, from offline-first web apps to a gym system deployed at a real boxing gym.</p>
+            <ul class="hero__facts visually-hidden" aria-label="Location and availability">
+              <li>Manila, Philippines</li>
+              <li>Graduating in 2027</li>
+            </ul>
+            <ul class="hero__links" aria-label="Profiles">
+              <li>
+                <a href="https://github.com/MightyLjay" rel="me" data-print-url="github.com/MightyLjay">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
+                  <span class="label">GitHub</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/YOUR-HANDLE/" rel="me" data-print-url="linkedin.com/in/YOUR-HANDLE">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" /></svg>
+                  <span class="label">LinkedIn</span>
+                </a>
+              </li>
+              <li>
+                <a href="mailto:lagunillajaystyn@gmail.com" data-print-url="lagunillajaystyn@gmail.com">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>
+                  <span class="label">Email</span>
+                </a>
+              </li>
+            </ul>
+          </div>
           <div class="hero__actions">
             <a class="btn btn--primary" href="mailto:lagunillajaystyn@gmail.com">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>
               Email me
             </a>
-            <button type="button" class="btn btn--secondary" data-action="print" data-requires-js>
+            <button type="button" class="btn btn--outline" data-action="print" data-requires-js>
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg>
               Download résumé
             </button>
           </div>
-        </div>
-      </div>
-
-      <div class="hero__band band">
-        <div class="wrap hero__band-inner">
-          <ul class="hero__facts" aria-label="Location and availability">
-            <li>
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>
-              Manila, Philippines
-            </li>
-            <li>Graduating in 2027</li>
-          </ul>
-          <span class="cartouche cartouche--lg" aria-hidden="true">LJA</span>
-          <ul class="hero__links" aria-label="Profiles">
-            <li>
-              <a href="https://github.com/MightyLjay" rel="me" data-print-url="github.com/MightyLjay">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>
-                <span class="label">GitHub</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.linkedin.com/in/YOUR-HANDLE/" rel="me" data-print-url="linkedin.com/in/YOUR-HANDLE">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect width="4" height="12" x="2" y="9" /><circle cx="4" cy="4" r="2" /></svg>
-                <span class="label">LinkedIn</span>
-              </a>
-            </li>
-            <li>
-              <a href="mailto:lagunillajaystyn@gmail.com" data-print-url="lagunillajaystyn@gmail.com">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>
-                <span class="label">Email</span>
-              </a>
-            </li>
-          </ul>
+          <p class="plate" aria-hidden="true"><span class="plate__code">LJA 2027</span><span class="plate__line">Graduating · Manila</span></p>
         </div>
       </div>
     </section>
@@ -1707,7 +2122,7 @@
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="wrap section__grid">
         <h2 class="section__title" id="about-title" data-reveal>About</h2>
-        <div data-reveal>
+        <div class="about" data-reveal>
           <div class="prose">
             <p class="lede">I’m an Information Technology student at FEU Institute of Technology, specializing in web and mobile application development. I build responsive interfaces, manage application data and integrate APIs, working in HTML, CSS, JavaScript, Kotlin and SQL.</p>
             <p class="screen-only">My largest build so far is HITTRACK, a gym management system for web and mobile that I deployed and tested with a working boxing gym. The first three projects below are my own: an offline-first kanban board, a disaster-response app for Philippine barangays, and a tool where AI personas test a website.</p>
@@ -1767,7 +2182,7 @@
           <div data-reveal>
             <p class="section__intro lede">Four projects, strongest first. I designed, built and tested the first three on my own, and HITTRACK with a capstone team.</p>
             <div class="present-cta" data-requires-js>
-              <button type="button" class="btn btn--primary" aria-haspopup="dialog" data-present-open>
+              <button type="button" class="btn btn--outline" aria-haspopup="dialog" data-present-open>
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h20" /><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /><path d="m7 21 5-5 5 5" /></svg>
                 Present projects
               </button>
@@ -1777,23 +2192,14 @@
         </div>
 
         <ol class="series">
-          <!-- Project 1: your strongest. Copy a whole <li class="project"> block to add more. -->
-          <li class="project" data-reveal>
-            <div class="cover" aria-hidden="true">
-              <div class="cover__band">No. 1</div>
-              <div class="cover__title cover__title--art">
-                <svg class="cover__art" viewBox="0 0 128 78" focusable="false">
-                  <g transform="translate(0 0)"><text class="label" x="0" y="15.4">TO DO</text><rect class="tile" x="91" width="17" height="22" /><rect class="tile" x="111" width="17" height="22" /><text class="digit" x="99.5" y="16.4">0</text><text class="digit" x="119.5" y="16.4">3</text><path class="hinge" d="M91 11h17M111 11h17" /></g>
-                  <g transform="translate(0 28)"><text class="label" x="0" y="15.4">DOING</text><rect class="tile" x="91" width="17" height="22" /><rect class="tile" x="111" width="17" height="22" /><text class="digit" x="99.5" y="16.4">0</text><text class="digit" x="119.5" y="16.4">1</text><path class="hinge" d="M91 11h17M111 11h17" /></g>
-                  <g transform="translate(0 56)"><text class="label" x="0" y="15.4">DONE</text><rect class="tile" x="91" width="17" height="22" /><rect class="tile" x="111" width="17" height="22" /><text class="digit" x="99.5" y="16.4">0</text><text class="digit" x="119.5" y="16.4">2</text><path class="hinge" d="M91 11h17M111 11h17" /></g>
-                </svg>
-                <span>Docket</span>
-              </div>
-              <div class="cover__band"><span class="cartouche">LJA</span></div>
-            </div>
+          <!-- Project 1: your strongest. Copy a whole <li class="project"> block to add more. The windshield at the top
+               reads its id, data-stop-line (its line on the route placard) and data-callout (one number, and what it counts). -->
+          <li class="project" id="project-docket" data-reveal data-stop-line="Offline-first kanban board" data-callout="262" data-callout-text="automated checks, 0 axe violations">
             <div class="project__body">
-              <h3 class="project__title">Docket</h3>
-              <p class="project__lede lede">A private, offline-first kanban board: no account, no backend.</p>
+              <div class="project__head">
+                <h3 class="project__title">Docket</h3>
+                <p class="project__lede lede">A private, offline-first kanban board: no account, no backend.</p>
+              </div>
               <figure class="plates">
                 <div class="plates__row">
                   <img class="plates__wide" src="images/docket-board.webp" width="960" height="825" loading="lazy" decoding="async"
@@ -1805,45 +2211,51 @@
                 </div>
                 <figcaption>The board with Under the hood open on its journal, then a phone: the board, and the time bar stepping back through the same changes.</figcaption>
               </figure>
-              <p class="project__about">Every change is saved in the browser as you make it and kept as an operation in a log, and the board is whatever that log adds up to. That one idea gives Docket what most boards need a server for: open tabs stay in step, the app works offline after one visit, you can rewind through every change, and two devices merge their histories directly. It is styled like a station departures board, so a count flips like a split-flap display whenever the board changes.</p>
-              <ul class="project__points">
-                <li>Time travel: drag a slider back through every change, watch the board rewind, and restore any earlier version.</li>
-                <li>Device sync with no server: two devices link over WebRTC from a QR code, or swap a sync file, and changes made on both are kept.</li>
-                <li>Flow insights worked out in the browser from the log: time to finish, where cards wait, and what finished each day.</li>
-                <li>Drag and drop by mouse, touch and keyboard, with every move announced to screen readers. axe-core finds no violations in 36 states.</li>
-              </ul>
-              <dl class="project__facts">
-                <div>
-                  <dt>Outcome</dt>
-                  <dd>Works offline after one visit. 262 automated checks, 0&nbsp;axe violations.</dd>
+              <div class="project__cols">
+                <div class="project__story">
+                  <p class="project__about">Every change is saved in the browser as you make it and kept as an operation in a log, and the board is whatever that log adds up to. That one idea gives Docket what most boards need a server for: open tabs stay in step, the app works offline after one visit, you can rewind through every change, and two devices merge their histories directly. It is styled like a station departures board, so a count flips like a split-flap display whenever the board changes.</p>
+                  <ul class="project__points">
+                    <li>Time travel: drag a slider back through every change, watch the board rewind, and restore any earlier version.</li>
+                    <li>Device sync with no server: two devices link over WebRTC from a QR code, or swap a sync file, and changes made on both are kept.</li>
+                    <li>Flow insights worked out in the browser from the log: time to finish, where cards wait, and what finished each day.</li>
+                    <li>Drag and drop by mouse, touch and keyboard, with every move announced to screen readers. axe-core finds no violations in 36 states.</li>
+                  </ul>
                 </div>
-                <div>
-                  <dt>My role</dt>
-                  <dd>Solo: design, build and tests.</dd>
+                <div class="project__card">
+                  <dl class="project__facts">
+                    <div>
+                      <dt>Outcome</dt>
+                      <dd>Works offline after one visit. 262 automated checks, 0&nbsp;axe violations.</dd>
+                    </div>
+                    <div>
+                      <dt>My role</dt>
+                      <dd>Solo: design, build and tests.</dd>
+                    </div>
+                    <div>
+                      <dt>Built with</dt>
+                      <dd>JavaScript modules, IndexedDB, a service worker, WebRTC.</dd>
+                    </div>
+                    <div class="span-all">
+                      <dt>Hardest part</dt>
+                      <dd>Syncing devices with no server: one log of every change, merged.</dd>
+                    </div>
+                  </dl>
+                  <ul class="project__links">
+                    <li>
+                      <a class="link-icon" href="https://mightyljay.github.io/Docket/">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+                        Live site<span class="visually-hidden">: Docket</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="link-icon" href="https://github.com/MightyLjay/Docket">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg>
+                        Source code<span class="visually-hidden">: Docket</span>
+                      </a>
+                    </li>
+                  </ul>
                 </div>
-                <div>
-                  <dt>Built with</dt>
-                  <dd>JavaScript modules, IndexedDB, a service worker, WebRTC.</dd>
-                </div>
-                <div class="span-all">
-                  <dt>Hardest part</dt>
-                  <dd>Syncing devices with no server: one log of every change, merged.</dd>
-                </div>
-              </dl>
-              <ul class="project__links">
-                <li>
-                  <a class="link-icon" href="https://mightyljay.github.io/Docket/">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
-                    Live site<span class="visually-hidden">: Docket</span>
-                  </a>
-                </li>
-                <li>
-                  <a class="link-icon" href="https://github.com/MightyLjay/Docket">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg>
-                    Source code<span class="visually-hidden">: Docket</span>
-                  </a>
-                </li>
-              </ul>
+              </div>
               <!-- The live board loads only when asked, so the page itself still makes no outside requests. -->
               <div class="demo" data-demo="https://mightyljay.github.io/Docket/" data-demo-title="Docket, live board" data-requires-js>
                 <div class="demo__bar">
@@ -1855,23 +2267,12 @@
             </div>
           </li>
 
-          <li class="project" data-reveal>
-            <div class="cover" aria-hidden="true">
-              <div class="cover__band">No. 2</div>
-              <div class="cover__title cover__title--art">
-                <svg class="cover__art" viewBox="0 0 128 78" focusable="false">
-                  <rect class="bar" x="0" y="10" width="5" height="5" /><rect class="outline" x="7.75" y="7.75" width="3.5" height="6.5" /><rect class="outline" x="14.75" y="4.75" width="3.5" height="9.5" /><rect class="outline" x="21.75" y="1.75" width="3.5" height="12.5" />
-                  <text class="label" x="34" y="14.4">NO DATA</text>
-                  <path class="tile" d="M36 22H128V50L118 44H36Z" /><text class="word" x="82" y="38">TULONG</text>
-                  <path class="outline" d="M0.75 54.75H90.25V72.25H12L0.75 77.25Z" /><text class="label label--mid" x="45.5" y="67.6">RECEIVED</text>
-                </svg>
-                <span>Project Barangay</span>
-              </div>
-              <div class="cover__band"><span class="cartouche">LJA</span></div>
-            </div>
+          <li class="project" id="project-barangay" data-reveal data-stop-line="Disaster-response app for barangays" data-callout="5,000" data-callout-text="phones reconnecting in 60 s, in a load test">
             <div class="project__body">
-              <h3 class="project__title">Project Barangay</h3>
-              <p class="project__lede lede">A disaster-response app for Philippine barangays that keeps working when the signal doesn’t.</p>
+              <div class="project__head">
+                <h3 class="project__title">Project Barangay</h3>
+                <p class="project__lede lede">A disaster-response app for Philippine barangays that keeps working when the signal doesn’t.</p>
+              </div>
               <figure class="plates">
                 <div class="plates__row">
                   <img class="plates__wide" src="images/project-barangay-dashboard.webp" width="960" height="825" loading="lazy" decoding="async"
@@ -1883,76 +2284,67 @@
                 </div>
                 <figcaption>The responders’ dashboard during a demo typhoon, then a resident’s phone: the home screen, and a help request saved with no signal.</figcaption>
               </figure>
-              <p class="project__about">During a typhoon, residents mark themselves safe, ask for help and find open evacuation centers from a web app that works offline, or by plain text message (SMS) from any phone. Barangay responders and the municipal disaster office see every request on one dashboard, update its status, and send alerts back by app and SMS. In English and Tagalog.</p>
-              <ul class="project__points">
-                <li>Offline-first PWA: help requests are saved on the phone and sent automatically when the signal returns.</li>
-                <li>SMS fallback for phones without data: TULONG, LIGTAS, EVAC and STATUS commands in English, Tagalog and Bisaya.</li>
-                <li>Built for 2G: the resident app is about 210&nbsp;KB gzipped, and a photo sent with a help request is shrunk on the phone to about 100&nbsp;KB.</li>
-                <li>Privacy by design under the Philippine Data Privacy Act, with an audit log the database itself won’t let anyone change.</li>
-              </ul>
-              <dl class="project__facts">
-                <div>
-                  <dt>Outcome</dt>
-                  <dd>125 API and 12 end-to-end tests. Load-tested with 5,000 phones reconnecting in 60&nbsp;s.</dd>
+              <div class="project__cols">
+                <div class="project__story">
+                  <p class="project__about">During a typhoon, residents mark themselves safe, ask for help and find open evacuation centers from a web app that works offline, or by plain text message (SMS) from any phone. Barangay responders and the municipal disaster office see every request on one dashboard, update its status, and send alerts back by app and SMS. In English and Tagalog.</p>
+                  <ul class="project__points">
+                    <li>Offline-first PWA: help requests are saved on the phone and sent automatically when the signal returns.</li>
+                    <li>SMS fallback for phones without data: TULONG, LIGTAS, EVAC and STATUS commands in English, Tagalog and Bisaya.</li>
+                    <li>Built for 2G: the resident app is about 210&nbsp;KB gzipped, and a photo sent with a help request is shrunk on the phone to about 100&nbsp;KB.</li>
+                    <li>Privacy by design under the Philippine Data Privacy Act, with an audit log the database itself won’t let anyone change.</li>
+                  </ul>
                 </div>
-                <div>
-                  <dt>My role</dt>
-                  <dd>Solo project: design, build, tests and deployment.</dd>
+                <div class="project__card">
+                  <dl class="project__facts">
+                    <div>
+                      <dt>Outcome</dt>
+                      <dd>125 API and 12 end-to-end tests. Load-tested with 5,000 phones reconnecting in 60&nbsp;s.</dd>
+                    </div>
+                    <div>
+                      <dt>My role</dt>
+                      <dd>Solo project: design, build, tests and deployment.</dd>
+                    </div>
+                    <div>
+                      <dt>Built with</dt>
+                      <dd>React 19, TypeScript, Vite, Tailwind CSS, Workbox (PWA), Dexie (IndexedDB), Node.js, Express 5, Zod, Drizzle ORM, PostgreSQL (Neon), Leaflet.</dd>
+                    </div>
+                    <div class="span-all">
+                      <dt>Hardest part</dt>
+                      <dd>Retries on a bad signal: IDs made on the phone, so a resend never doubles a request.</dd>
+                    </div>
+                  </dl>
+                  <ul class="project__links">
+                    <li>
+                      <a class="link-icon" href="https://project-barangay.pages.dev/">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+                        Live demo<span class="visually-hidden">: Project Barangay</span>
+                      </a>
+                    </li>
+                    <li class="screen-only">
+                      <a class="link-icon" href="https://project-barangay.pages.dev/staff/login">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 17 5-5-5-5" /><path d="M15 12H3" /><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /></svg>
+                        Try the staff side<span class="visually-hidden">: Project Barangay</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="link-icon" href="https://github.com/MightyLjay/Project-Barangay">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg>
+                        Source code<span class="visually-hidden">: Project Barangay</span>
+                      </a>
+                    </li>
+                  </ul>
+                  <p class="project__note">The demo runs on free plans, so the first visit after a quiet spell can take about a minute while the server wakes up.</p>
                 </div>
-                <div>
-                  <dt>Built with</dt>
-                  <dd>React 19, TypeScript, Vite, Tailwind CSS, Workbox (PWA), Dexie (IndexedDB), Node.js, Express 5, Zod, Drizzle ORM, PostgreSQL (Neon), Leaflet.</dd>
-                </div>
-                <div class="span-all">
-                  <dt>Hardest part</dt>
-                  <dd>Retries on a bad signal: IDs made on the phone, so a resend never doubles a request.</dd>
-                </div>
-              </dl>
-              <ul class="project__links">
-                <li>
-                  <a class="link-icon" href="https://project-barangay.pages.dev/">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
-                    Live demo<span class="visually-hidden">: Project Barangay</span>
-                  </a>
-                </li>
-                <li class="screen-only">
-                  <a class="link-icon" href="https://project-barangay.pages.dev/staff/login">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 17 5-5-5-5" /><path d="M15 12H3" /><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" /></svg>
-                    Try the staff side<span class="visually-hidden">: Project Barangay</span>
-                  </a>
-                </li>
-                <li>
-                  <a class="link-icon" href="https://github.com/MightyLjay/Project-Barangay">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg>
-                    Source code<span class="visually-hidden">: Project Barangay</span>
-                  </a>
-                </li>
-              </ul>
-              <p class="project__note">The demo runs on free plans, so the first visit after a quiet spell can take about a minute while the server wakes up.</p>
+              </div>
             </div>
           </li>
 
-          <li class="project" data-reveal>
-            <div class="cover" aria-hidden="true">
-              <div class="cover__band">No. 3</div>
-              <div class="cover__title cover__title--art">
-                <svg class="cover__art" viewBox="0 0 128 78" focusable="false">
-                  <text class="label" x="0" y="14.4">CONFUSION</text>
-                  <rect class="outline" x="0.75" y="66.75" width="12.5" height="10.5" />
-                  <rect class="outline" x="19.75" y="60.75" width="12.5" height="16.5" />
-                  <rect class="outline" x="38.75" y="64.75" width="12.5" height="12.5" />
-                  <rect class="outline" x="57.75" y="52.75" width="12.5" height="24.5" />
-                  <rect class="outline" x="76.75" y="40.75" width="12.5" height="36.5" />
-                  <rect class="tile" x="95" y="24" width="14" height="54" />
-                  <rect class="outline" x="114.75" y="58.75" width="12.5" height="18.5" />
-                </svg>
-                <span>FrictionLens</span>
-              </div>
-              <div class="cover__band"><span class="cartouche">LJA</span></div>
-            </div>
+          <li class="project" id="project-frictionlens" data-reveal data-stop-line="AI personas test a website" data-callout="7/8" data-callout-text="planted flaws caught by its automatic checks">
             <div class="project__body">
-              <h3 class="project__title">FrictionLens</h3>
-              <p class="project__lede lede">AI personas test a website in a real browser and show where customers get stuck.</p>
+              <div class="project__head">
+                <h3 class="project__title">FrictionLens</h3>
+                <p class="project__lede lede">AI personas test a website in a real browser and show where customers get stuck.</p>
+              </div>
               <figure class="plates">
                 <div class="plates__row">
                   <img class="plates__wide" src="images/frictionlens-replay.webp" width="960" height="825" loading="lazy" decoding="async"
@@ -1964,68 +2356,62 @@
                 </div>
                 <figcaption>A replay in the dashboard: Jordan meets a surprise $7.99 fee at the review step. Then, on a phone, the report and the finding that fee became.</figcaption>
               </figure>
-              <p class="project__about">Pick personas, such as a 72-year-old with low vision, a keyboard-only user or someone on a budget phone over slow 3G, and journeys such as “reach checkout”. Each persona drives a real Chromium browser through the site, thinking aloud. Site owners get a replay of every step, the moments of confusion, and a ranked list of what to fix.</p>
-              <ul class="project__points">
-                <li>Replay of every step: the screenshot, what the persona thought, and a confusion score.</li>
-                <li>Automatic checks on every page: accessibility (axe), Web Vitals, heavy images, surprise fees and vague form errors.</li>
-                <li>The same problem found by several personas becomes one finding, and comes back flagged if a fix regresses.</li>
-                <li>Safe by design: it only tests sites whose owners proved they own them, and it stops before payment.</li>
-              </ul>
-              <dl class="project__facts">
-                <div>
-                  <dt>Outcome</dt>
-                  <dd>Automatic checks catch 7 of 8 planted flaws. 137 automated tests, run by CI on every push.</dd>
+              <div class="project__cols">
+                <div class="project__story">
+                  <p class="project__about">Pick personas, such as a 72-year-old with low vision, a keyboard-only user or someone on a budget phone over slow 3G, and journeys such as “reach checkout”. Each persona drives a real Chromium browser through the site, thinking aloud. Site owners get a replay of every step, the moments of confusion, and a ranked list of what to fix.</p>
+                  <ul class="project__points">
+                    <li>Replay of every step: the screenshot, what the persona thought, and a confusion score.</li>
+                    <li>Automatic checks on every page: accessibility (axe), Web Vitals, heavy images, surprise fees and vague form errors.</li>
+                    <li>The same problem found by several personas becomes one finding, and comes back flagged if a fix regresses.</li>
+                    <li>Safe by design: it only tests sites whose owners proved they own them, and it stops before payment.</li>
+                  </ul>
                 </div>
-                <div>
-                  <dt>My role</dt>
-                  <dd>Solo: design, build and tests.</dd>
+                <div class="project__card">
+                  <dl class="project__facts">
+                    <div>
+                      <dt>Outcome</dt>
+                      <dd>Automatic checks catch 7 of 8 planted flaws. 137 automated tests, run by CI on every push.</dd>
+                    </div>
+                    <div>
+                      <dt>My role</dt>
+                      <dd>Solo: design, build and tests.</dd>
+                    </div>
+                    <div>
+                      <dt>Built with</dt>
+                      <dd>TypeScript, Next.js, Playwright, Claude API, PostgreSQL.</dd>
+                    </div>
+                    <div class="span-all">
+                      <dt>Hardest part</dt>
+                      <dd>Letting an AI drive a real browser safely: verified sites only, no private addresses.</dd>
+                    </div>
+                  </dl>
+                  <ul class="project__links">
+                    <li>
+                      <a class="link-icon" href="https://mightyljay.github.io/FrictionLens/">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
+                        Recorded demo<span class="visually-hidden">: FrictionLens</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a class="link-icon" href="https://github.com/MightyLjay/FrictionLens">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg>
+                        Source code<span class="visually-hidden">: FrictionLens</span>
+                      </a>
+                    </li>
+                  </ul>
+                  <p class="project__note">The demo is a saved copy of one real test: every persona’s replay and the full report. Running new tests needs a server with a browser, so its README sets FrictionLens up locally in seven commands.</p>
                 </div>
-                <div>
-                  <dt>Built with</dt>
-                  <dd>TypeScript, Next.js, Playwright, Claude API, PostgreSQL.</dd>
-                </div>
-                <div class="span-all">
-                  <dt>Hardest part</dt>
-                  <dd>Letting an AI drive a real browser safely: verified sites only, no private addresses.</dd>
-                </div>
-              </dl>
-              <ul class="project__links">
-                <li>
-                  <a class="link-icon" href="https://mightyljay.github.io/FrictionLens/">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg>
-                    Recorded demo<span class="visually-hidden">: FrictionLens</span>
-                  </a>
-                </li>
-                <li>
-                  <a class="link-icon" href="https://github.com/MightyLjay/FrictionLens">
-                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg>
-                    Source code<span class="visually-hidden">: FrictionLens</span>
-                  </a>
-                </li>
-              </ul>
-              <p class="project__note">The demo is a saved copy of one real test: every persona’s replay and the full report. Running new tests needs a server with a browser, so its README sets FrictionLens up locally in seven commands.</p>
+              </div>
             </div>
           </li>
 
           <!-- HITTRACK is also the Experience entry, which the résumé prints, so this project is screen-only. -->
-          <li class="project screen-only" data-reveal>
-            <div class="cover" aria-hidden="true">
-              <div class="cover__band">No. 4</div>
-              <div class="cover__title cover__title--art">
-                <svg class="cover__art" viewBox="0 0 128 78" focusable="false">
-                  <text class="label" x="0" y="14.4">LAST 14 DAYS</text>
-                  <rect class="tile" x="0" y="22" width="16" height="16" /><rect class="tile" x="18.67" y="22" width="16" height="16" /><rect class="outline" x="38.08" y="22.75" width="14.5" height="14.5" /><rect class="tile" x="56" y="22" width="16" height="16" /><rect class="tile" x="74.67" y="22" width="16" height="16" /><rect class="tile" x="93.33" y="22" width="16" height="16" /><rect class="outline" x="112.75" y="22.75" width="14.5" height="14.5" />
-                  <rect class="tile" x="0" y="42" width="16" height="16" /><rect class="tile" x="18.67" y="42" width="16" height="16" /><rect class="tile" x="37.33" y="42" width="16" height="16" /><rect class="outline" x="56.75" y="42.75" width="14.5" height="14.5" /><rect class="tile" x="74.67" y="42" width="16" height="16" /><rect class="tile" x="93.33" y="42" width="16" height="16" /><rect class="tile" x="112" y="42" width="16" height="16" />
-                  <path class="tick" d="M4 30.5l3 3 5-6M22.67 30.5l3 3 5-6M60 30.5l3 3 5-6M78.67 30.5l3 3 5-6M97.33 30.5l3 3 5-6M4 50.5l3 3 5-6M22.67 50.5l3 3 5-6M41.33 50.5l3 3 5-6M78.67 50.5l3 3 5-6M97.33 50.5l3 3 5-6M116 50.5l3 3 5-6" />
-                  <text class="label" x="0" y="74.4">11 TRAINED</text>
-                </svg>
-                <span>HITTRACK</span>
-              </div>
-              <div class="cover__band"><span class="cartouche">LJA</span></div>
-            </div>
+          <li class="project screen-only" id="project-hittrack" data-reveal data-stop-line="Gym system for a working boxing gym" data-callout="3" data-callout-text="portals: for members, coaches and admins">
             <div class="project__body">
-              <h3 class="project__title">HITTRACK</h3>
-              <p class="project__lede lede">A gym management system for Wild Bout Boxing Gym, with its own portal for members, coaches and admins.</p>
+              <div class="project__head">
+                <h3 class="project__title">HITTRACK</h3>
+                <p class="project__lede lede">A gym management system for Wild Bout Boxing Gym, with its own portal for members, coaches and admins.</p>
+              </div>
               <figure class="plates">
                 <div class="plates__row">
                   <img class="plates__wide" src="images/project-hittrack-coach.webp" width="960" height="825" loading="lazy" decoding="async"
@@ -2037,31 +2423,37 @@
                 </div>
                 <figcaption>Shown on invented demo data. A coach’s portal with one member’s punch analytics from the phone’s camera lab, then a member’s phone: the adaptive coach, and the Beginner division of the leaderboard.</figcaption>
               </figure>
-              <p class="project__about">Members start with a 7-day trial and a short setup that gives them a 28-day training plan for their level and goal. Then they book classes and train with the team’s phone app, which counts reps by pose detection. Coaches follow each member’s sessions and leave feedback on them, and admins run memberships, payments, classes and announcements. A member’s status (trial, active, paused or expired) is never stored: it is worked out from dates, in one place.</p>
-              <ul class="project__points">
-                <li>An adaptive coach made of seven plain rules: two perfect weeks suggest a level up, two weeks under 40% ease the plan off, and missed days bring a reset day. Each decision says why it fired.</li>
-                <li>A camera training lab in the phone app: MoveNet pose detection finds 17 body points and counts jabs, hooks, squats and slips, and coaches see the results on the web as punch analytics.</li>
-                <li>No overbooked classes: one Firestore transaction checks the free spots and saves the booking, so two members can’t both take the last place.</li>
-                <li>Firestore security rules: members can’t change their own membership, role or status, only admins record payments, and a removed payment is kept in a record nobody can edit.</li>
-              </ul>
-              <dl class="project__facts">
-                <div>
-                  <dt>Outcome</dt>
-                  <dd>Deployed and tested with Wild Bout Boxing Gym. Issues from its QA round fixed.</dd>
+              <div class="project__cols">
+                <div class="project__story">
+                  <p class="project__about">Members start with a 7-day trial and a short setup that gives them a 28-day training plan for their level and goal. Then they book classes and train with the team’s phone app, which counts reps by pose detection. Coaches follow each member’s sessions and leave feedback on them, and admins run memberships, payments, classes and announcements. A member’s status (trial, active, paused or expired) is never stored: it is worked out from dates, in one place.</p>
+                  <ul class="project__points">
+                    <li>An adaptive coach made of seven plain rules: two perfect weeks suggest a level up, two weeks under 40% ease the plan off, and missed days bring a reset day. Each decision says why it fired.</li>
+                    <li>A camera training lab in the phone app: MoveNet pose detection finds 17 body points and counts jabs, hooks, squats and slips, and coaches see the results on the web as punch analytics.</li>
+                    <li>No overbooked classes: one Firestore transaction checks the free spots and saves the booking, so two members can’t both take the last place.</li>
+                    <li>Firestore security rules: members can’t change their own membership, role or status, only admins record payments, and a removed payment is kept in a record nobody can edit.</li>
+                  </ul>
                 </div>
-                <div>
-                  <dt>My role</dt>
-                  <dd>Web app: the admin, coach and member portals and their Firestore data, in a capstone team.</dd>
+                <div class="project__card">
+                  <dl class="project__facts">
+                    <div>
+                      <dt>Outcome</dt>
+                      <dd>Deployed and tested with Wild Bout Boxing Gym. Issues from its QA round fixed.</dd>
+                    </div>
+                    <div>
+                      <dt>My role</dt>
+                      <dd>Web app: the admin, coach and member portals and their Firestore data, in a capstone team.</dd>
+                    </div>
+                    <div>
+                      <dt>Built with</dt>
+                      <dd>React 19, Vite, Firebase Auth and Firestore, Vercel. Phone app: Expo, TensorFlow Lite.</dd>
+                    </div>
+                    <div class="span-all">
+                      <dt>Hardest part</dt>
+                      <dd>One level, three writers: the web, the phone app and admins each saved it, so one function now decides it everywhere.</dd>
+                    </div>
+                  </dl>
                 </div>
-                <div>
-                  <dt>Built with</dt>
-                  <dd>React 19, Vite, Firebase Auth and Firestore, Vercel. Phone app: Expo, TensorFlow Lite.</dd>
-                </div>
-                <div class="span-all">
-                  <dt>Hardest part</dt>
-                  <dd>One level, three writers: the web, the phone app and admins each saved it, so one function now decides it everywhere.</dd>
-                </div>
-              </dl>
+              </div>
             </div>
           </li>
         </ol>
@@ -2127,13 +2519,16 @@
           </li>
           <li class="entry" data-reveal>
             <h3 class="entry__title">IT Specialist: Python, Networking and Cybersecurity <span class="entry__org">· Certiport</span></h3>
+            <p class="entry__dates">Certificates</p>
           </li>
           <li class="entry" data-reveal>
             <h3 class="entry__title">Project Management <span class="entry__org">· Project Management Institute (PMI)</span></h3>
+            <p class="entry__dates">Certificate</p>
           </li>
           <!-- On screen only: the printed résumé has no room for the courses on two US Letter pages. -->
           <li class="entry screen-only" data-reveal>
             <h3 class="entry__title">Completed courses</h3>
+            <p class="entry__dates">Courses</p>
             <ul class="entry__points">
               <li>The Complete Full-Stack Web Development Bootcamp</li>
               <li>The Complete Python Bootcamp From Zero to Hero in Python</li>
@@ -2202,7 +2597,7 @@
     <div class="wrap colophon__inner">
       <span class="cartouche" aria-hidden="true">LJA</span>
       <div class="colophon__body">
-        <p class="colophon__text">Set in Cabin and Source Serif 4. Built by hand as a single HTML file. Last updated December 2026.</p>
+        <p class="colophon__text">Set in Alfa Slab One, Cabin and Source Serif 4. Built by hand as a single HTML file. Last updated December 2026.</p>
         <p class="colophon__imprint" data-imprint hidden></p>
       </div>
       <button type="button" class="btn btn--on-band btn--sm" data-proof-toggle data-label-off="See the proof" data-label-on="Close the proof" data-requires-js>
@@ -2342,6 +2737,161 @@
     }
     if (systemDark.addEventListener) systemDark.addEventListener('change', syncTheme);
     syncTheme();
+
+    /* ---------- Route board: the windshield shows one project; the placard's stops are its tabs ---------- */
+    (function () {
+      var cab = document.querySelector('[data-cab]');
+      var projects = document.querySelectorAll('.series > .project');
+      if (!cab || !projects.length) return;
+      var pane = cab.querySelector('.cab__pane');
+      var frame = cab.querySelector('[data-cab-frame]');
+      var noEl = cab.querySelector('[data-cab-no]');
+      var nameEl = cab.querySelector('[data-cab-name]');
+      var factEl = cab.querySelector('[data-cab-fact]');
+      var linksEl = cab.querySelector('[data-cab-links]');
+      var stopsEl = cab.querySelector('[data-cab-stops]');
+      var numEl = cab.querySelector('[data-cab-num]');
+      var textEl = cab.querySelector('[data-cab-text]');
+      var tabs = [];
+      var current = -1;
+      var ICON_DOWN = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg>';
+      var ICON_OUT = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10" /><path d="M7 17 17 7" /></svg>';
+      var ICON_CODE = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></svg>';
+      var narrow = window.matchMedia('(max-width: 29.9375rem)'); // phones show the project's phone screenshot
+
+      function pad(n) { return (n < 10 ? '0' : '') + n; }
+      function nameOf(p) { var t = p.querySelector('.project__title'); return t ? t.textContent.trim() : ''; }
+      function visibleText(a) { // a link's words, without its icon or its visually hidden suffix
+        var c = a.cloneNode(true);
+        forEach(c.querySelectorAll('.visually-hidden, svg'), function (x) { x.parentNode.removeChild(x); });
+        return c.textContent.replace(/\s+/g, ' ').trim();
+      }
+      function link(href, label, name, icon) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        var text = document.createElement('span');
+        var hidden = document.createElement('span');
+        a.href = href;
+        a.innerHTML = icon;
+        text.className = 'cab__label'; // on phones only the icon shows; the name stays for screen readers
+        text.textContent = label;
+        a.appendChild(text);
+        hidden.className = 'visually-hidden';
+        hidden.textContent = ': ' + name;
+        a.appendChild(hidden);
+        li.appendChild(a);
+        return li;
+      }
+
+      var shot = document.createElement('img');
+      shot.className = 'cab__shot';
+      shot.decoding = 'async';
+      shot.setAttribute('fetchpriority', 'high');
+      frame.appendChild(shot);
+      cab.querySelector('[data-cab-count]').textContent = projects.length + (projects.length === 1 ? ' project' : ' projects');
+
+      forEach(projects, function (p, i) {
+        var tab = document.createElement('button');
+        tab.type = 'button';
+        tab.className = 'stop';
+        tab.id = 'stop-' + (i + 1);
+        tab.tabIndex = -1;
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-controls', 'cab-panel');
+        tab.setAttribute('aria-selected', 'false');
+        [['stop__no', pad(i + 1)], ['stop__name', nameOf(p)], ['stop__line', p.getAttribute('data-stop-line') || '']].forEach(function (part) {
+          var span = document.createElement('span');
+          span.className = part[0];
+          span.textContent = part[1];
+          tab.appendChild(span);
+        });
+        tab.addEventListener('click', function () { select(i, true); });
+        stopsEl.appendChild(tab);
+        tabs.push(tab);
+      });
+
+      function select(i, animate) {
+        if (i === current) return;
+        current = i;
+        var p = projects[i];
+        var name = nameOf(p);
+        tabs.forEach(function (t, k) {
+          t.setAttribute('aria-selected', k === i ? 'true' : 'false');
+          t.tabIndex = k === i ? 0 : -1;
+        });
+        pane.setAttribute('aria-labelledby', tabs[i].id);
+
+        showShot(p);
+
+        noEl.textContent = 'No. ' + pad(i + 1);
+        nameEl.textContent = name;
+        var num = p.getAttribute('data-callout') || '';
+        var txt = p.getAttribute('data-callout-text') || '';
+        numEl.textContent = num;
+        textEl.textContent = txt;
+        numEl.parentNode.hidden = !num;
+        factEl.textContent = num ? num + ' ' + txt + '.' : '';
+
+        // See project, then the project's first link and its source code, if it has them.
+        linksEl.textContent = '';
+        linksEl.appendChild(link('#' + p.id, 'See project', name, ICON_DOWN));
+        var picked = [];
+        var links = p.querySelectorAll('.project__links a');
+        if (links.length) picked.push(links[0]);
+        forEach(links, function (a) { if (/^source/i.test(visibleText(a)) && picked.indexOf(a) < 0) picked.push(a); });
+        picked.forEach(function (a) {
+          var label = visibleText(a);
+          linksEl.appendChild(link(a.getAttribute('href'), label, name, /^source/i.test(label) ? ICON_CODE : ICON_OUT));
+        });
+
+        if (animate && !reduceMotion.matches) {
+          pane.classList.remove('is-wiping');
+          void pane.offsetWidth;
+          pane.classList.add('is-wiping');
+        }
+      }
+      function showShot(p) {
+        var img = (narrow.matches && p.querySelector('.plates__phone')) || p.querySelector('.plates__wide') || p.querySelector('.plates img');
+        shot.hidden = !img;
+        if (img) { shot.src = img.getAttribute('src'); shot.alt = img.alt; }
+      }
+      function onNarrow() { if (current >= 0) showShot(projects[current]); }
+      if (narrow.addEventListener) narrow.addEventListener('change', onNarrow);
+      else if (narrow.addListener) narrow.addListener(onNarrow);
+
+      pane.addEventListener('animationend', function (e) {
+        if (e.target === shot) pane.classList.remove('is-wiping');
+      });
+
+      // Arrow keys move along the route; Home and End jump to its ends.
+      stopsEl.addEventListener('keydown', function (e) {
+        var n = tabs.length;
+        var i;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') i = (current + 1) % n;
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') i = (current - 1 + n) % n;
+        else if (e.key === 'Home') i = 0;
+        else if (e.key === 'End') i = n - 1;
+        else return;
+        e.preventDefault();
+        select(i, true);
+        tabs[i].focus();
+      });
+
+      // The other screens load only once the visitor reaches for the placard.
+      var preloaded = false;
+      function preload() {
+        if (preloaded) return;
+        preloaded = true;
+        forEach(projects, function (p) {
+          var img = (narrow.matches && p.querySelector('.plates__phone')) || p.querySelector('.plates img');
+          if (img) new Image().src = img.getAttribute('src');
+        });
+      }
+      stopsEl.addEventListener('pointerenter', preload);
+      stopsEl.addEventListener('focusin', preload);
+
+      select(0, false);
+    })();
 
     /* ---------- Demos: a project's live site, loaded only when the visitor asks ---------- */
     forEach(document.querySelectorAll('[data-demo]'), function (demo) {
@@ -2589,12 +3139,52 @@
       return (scan.pass === scan.n ? 'all ' + scan.n : scan.pass + ' of ' + scan.n) + ' text elements pass WCAG AA contrast';
     }
 
+    var drawnCache = {};
+    function installed(fam) { // a local font, found by measuring it against two generic families
+      if (fam in drawnCache) return drawnCache[fam];
+      var c = document.createElement('canvas').getContext('2d');
+      var probe = 'mmmmmmmmmmlliWWxyz0123';
+      var found = ['monospace', 'serif'].some(function (g) {
+        c.font = '72px ' + g;
+        var base = c.measureText(probe).width;
+        c.font = '72px "' + fam + '", ' + g;
+        return c.measureText(probe).width !== base;
+      });
+      return (drawnCache[fam] = found);
+    }
+    function drawnFamily(stack) {
+      var list = stack.split(',').map(function (f) { return f.replace(/["']/g, '').trim(); });
+      for (var i = 0; i < list.length; i++) {
+        var fam = list[i];
+        if (/^(serif|sans-serif|monospace|cursive|fantasy|system-ui)$/i.test(fam)) return fam;
+        var faces = [];
+        if (document.fonts && document.fonts.forEach) {
+          document.fonts.forEach(function (f) { if (f.family.replace(/["']/g, '') === fam) faces.push(f); });
+        }
+        if (faces.length ? faces.some(function (f) { return f.status === 'loaded'; }) : installed(fam)) return fam;
+      }
+      return list[0];
+    }
+    function drawnWeight(family, asked) { // a web font with one weight draws that weight, whatever the page asks
+      var w = parseFloat(asked);
+      var best = null;
+      if (document.fonts && document.fonts.forEach) {
+        document.fonts.forEach(function (f) {
+          if (f.status !== 'loaded' || f.family.replace(/["']/g, '') !== family) return;
+          var r = String(f.weight).split(/\s+/).map(parseFloat);
+          var lo = r[0], hi = r.length > 1 ? r[1] : r[0];
+          var near = w < lo ? lo : (w > hi ? hi : w);
+          if (best === null || Math.abs(near - w) < Math.abs(best - w)) best = near;
+        });
+      }
+      return best === null ? asked : String(best);
+    }
     function typeOf(el) {
       var cs = getComputedStyle(el);
-      var family = cs.fontFamily.split(',')[0].replace(/["']/g, '').trim();
+      var family = drawnFamily(cs.fontFamily);
       var size = parseFloat(cs.fontSize);
       var lead = cs.lineHeight === 'normal' ? size * 1.2 : parseFloat(cs.lineHeight);
-      return family + ' ' + cs.fontWeight + ' · ' + Math.round(size) + '/' + Math.round(lead) + ' px';
+      return family + ' ' + drawnWeight(family, cs.fontWeight) + ' · ' + Math.round(size) + '/' + Math.round(lead) + ' px';
     }
     function measureOf(el, probe) {
       var cs = getComputedStyle(el);
@@ -2728,17 +3318,6 @@
       spec(document.querySelector('#experience .section__title'));
       spec(document.querySelector('#experience .entry__title'));
       spec(document.querySelector('#projects .section__title'));
-      var cover = document.querySelector('.series .cover');
-      if (cover && cover.getClientRects().length) {
-        var cr = cover.getBoundingClientRect();
-        var rows = getComputedStyle(cover).gridTemplateRows.split(/\s+/).map(parseFloat).filter(function (v) { return v > 0; });
-        var total = rows.reduce(function (a, b) { return a + b; }, 0) || 1;
-        var ratio = cr.width / cr.height;
-        mark(cr, [
-          'Cover ' + (Math.abs(ratio - 2 / 3) < 0.02 ? '2:3' : ratio.toFixed(2)),
-          'Bands ' + rows.map(function (v) { return Math.round(v / total * 100); }).join(' · ')
-        ]);
-      }
       spec(document.querySelector('#projects .project__title'));
       spec(document.querySelector('#skills .section__title'));
       spec(document.querySelector('#skills .skills__legend'));
@@ -2772,7 +3351,7 @@
         });
       }
       setRow('type', families.length
-        ? families.join(' and ') + ', ' + files + ' of ' + offered + ' font files loaded'
+        ? (families.length > 1 ? families.slice(0, -1).join(', ') + ' and ' + families[families.length - 1] : families[0]) + ', ' + files + ' of ' + offered + ' font files loaded'
         : 'System fallbacks: the web fonts did not load');
 
       setRow('contrast', passText(scan).replace(/^a/, 'A').replace(' contrast', '') +
@@ -3145,7 +3724,7 @@
       var name = textOf(document, '.hero__name');
       nameEl.textContent = name;
 
-      var title = make('section', 'slide');
+      var title = make('section', 'slide slide--title');
       title.appendChild(make('h3', 'slide__title', name));
       title.appendChild(make('p', 'slide__role', textOf(document, '.hero__role')));
       title.appendChild(make('p', 'slide__lede', projects.length + (projects.length === 1 ? ' project.' : ' projects.')));
@@ -3164,6 +3743,11 @@
           s.appendChild(head);
           s.appendChild(shotsBlock(shots, projectName, s));
           s.appendChild(body);
+        }
+        if (shots.length) {
+          var no = make('span', 'slide__no', (i < 9 ? '0' : '') + (i + 1));
+          no.setAttribute('aria-hidden', 'true');
+          head.appendChild(no);
         }
         head.appendChild(make('h3', 'slide__title', projectName));
         var lede = textOf(p, '.project__lede');

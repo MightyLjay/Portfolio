@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<!--
+  GitHub Pages shows this page for any address under /Portfolio/ that does not exist.
+  It is served at the missing address itself, so every link and font path here starts
+  with /Portfolio/ (opened straight from disk, the fonts and links will not resolve).
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Lowell Jaystyn Ang</title>
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#111418" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0A0C0F" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111418'/%3E%3Cellipse cx='32' cy='32' rx='25' ry='17.5' fill='none' stroke='%23FFC72C' stroke-width='3.5'/%3E%3Ctext x='32' y='38' font-family='Cabin,Gill Sans,sans-serif' font-size='17' font-weight='700' fill='%23FFC72C' text-anchor='middle'%3ELJA%3C/text%3E%3C/svg%3E">
+  <script>
+    /* Same theme as the main page: a saved choice wins over the system setting. */
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+      } catch (e) { /* storage unavailable */ }
+    })();
+  </script>
+  <style>
+    @font-face {
+      font-family: "Cabin";
+      font-weight: 400 700;
+      font-stretch: 75% 100%;
+      font-display: swap;
+      src: url("/Portfolio/fonts/cabin-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Alfa Slab One";
+      font-weight: 400;
+      font-display: swap;
+      src: url("/Portfolio/fonts/alfa-slab-one-latin.woff2") format("woff2");
+    }
+    @font-face {
+      font-family: "Source Serif 4";
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("/Portfolio/fonts/source-serif-4-latin.woff2") format("woff2");
+    }
+
+    /* Route board tokens, as on the main page. */
+    :root {
+      color-scheme: light;
+      --paper: #E1E5E8;
+      --ink: #111418;
+      --ink-muted: #48515A;
+      --chrome: #F3F5F7;
+      --series: #0B2B70;
+      --strip: #111418;
+      --sign: #FFC72C;
+      --livery-red: #D52B1E;
+      --livery-blue: #1F4FC2;
+      --placard: #FFFFFF;
+      --placard-ink: #111418;
+      --placard-muted: #48515A;
+      --placard-red: #B3261E;
+      --ring: #0B2B70;
+      --font-display: "Cabin", "Gill Sans", "Gill Sans MT", Seravek, Calibri, sans-serif;
+      --font-sign: "Alfa Slab One", Rockwell, "Rockwell Extra Bold", "Roboto Slab", Georgia, serif;
+      --font-text: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      --gutter: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #15191E; --ink: #E8ECEF; --ink-muted: #A7B1BA; --chrome: #3A434D;
+      --series: #0E3282; --strip: #0A0C0F; --placard: #E3E8EC; --placard-muted: #454E57; --placard-red: #A3221B;
+      --livery-red: #E0402F; --livery-blue: #3B6BE0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --paper: #15191E; --ink: #E8ECEF; --ink-muted: #A7B1BA; --chrome: #3A434D;
+        --series: #0E3282; --strip: #0A0C0F; --placard: #E3E8EC; --placard-muted: #454E57; --placard-red: #A3221B;
+        --livery-red: #E0402F; --livery-blue: #3B6BE0;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1.125rem/1.6 var(--font-text);
+    }
+    ::selection { background: var(--sign); color: var(--placard-ink); }
+    :focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+    .wrap { width: min(100% - 2 * var(--gutter), 76rem); margin-inline: auto; }
+
+    .strip { background: var(--strip); color: #FFFFFF; }
+    .strip .wrap { display: flex; align-items: center; min-height: 4rem; }
+    .strip :focus-visible { outline-color: var(--sign); }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-height: 2.75rem;
+      color: inherit;
+      font: 600 1.0625rem/1.2 var(--font-display);
+      text-decoration: none;
+    }
+    .mark {
+      display: inline-grid;
+      place-items: center;
+      width: 3rem;
+      height: 2.125rem;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+      color: var(--sign);
+      font: 700 0.8125rem/1 var(--font-display);
+      letter-spacing: 0.08em;
+    }
+
+    .signboard { background: var(--series); color: #FFFFFF; border-block: 6px solid var(--chrome); }
+    .signboard .wrap { padding-block: clamp(1.5rem, 1rem + 3vw, 2.75rem); }
+    .code {
+      margin: 0.625rem 0 0;
+      font: 700 clamp(1rem, 0.85rem + 0.6vw, 1.375rem)/1.3 var(--font-display);
+      font-stretch: 75%;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transform: skewX(-7deg);
+    }
+    .code b { color: var(--sign); }
+    h1 {
+      margin: 0;
+      font-family: var(--font-sign);
+      font-weight: 800;
+      font-size: min(clamp(2.5rem, 1rem + 6vw, 5.5rem), 13vw);
+      line-height: 1.02;
+      font-synthesis: none;
+      color: var(--sign);
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      -webkit-text-stroke: 0.05em var(--livery-red);
+      paint-order: stroke fill;
+      text-shadow: 0.06em 0.06em 0 #02102E;
+      transform: skewX(-7deg);
+      transform-origin: left bottom;
+    }
+    .stripes {
+      height: 1.875rem;
+      background: linear-gradient(var(--livery-red) 0 0.625rem, var(--sign) 0 1.125rem, var(--livery-blue) 0);
+    }
+
+    .body {
+      display: grid;
+      gap: 2rem clamp(2rem, 5vw, 4rem);
+      align-content: start;
+      padding-block: clamp(2rem, 1.5rem + 3vw, 4rem);
+    }
+    @media (min-width: 48rem) { .body { grid-template-columns: minmax(0, 34rem) minmax(18rem, 26rem); justify-content: start; align-items: start; } }
+    .lede { max-width: 40ch; margin: 0; font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem); line-height: 1.5; }
+
+    .placard {
+      --ring: #0B2B70;
+      padding: 1.125rem 1.25rem 0.75rem;
+      background: var(--placard);
+      color: var(--placard-ink);
+      transform: rotate(-1.2deg);
+      box-shadow: 0 2px 0 rgb(0 0 0 / 0.4);
+    }
+    .placard h2 {
+      margin: 0 0 0.75rem;
+      font: 700 0.9375rem/1 var(--font-display);
+      font-stretch: 75%;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--placard-red);
+    }
+    .placard ul { margin: 0; padding: 0; list-style: none; }
+    .placard a {
+      display: grid;
+      grid-template-columns: 2.75rem minmax(0, 1fr);
+      gap: 0.125rem 0.625rem;
+      align-items: center;
+      padding: 0.5rem;
+      border-top: 2px solid var(--placard-ink);
+      color: var(--placard-ink);
+      text-decoration: none;
+      transition: background-color 200ms ease;
+    }
+    .placard a:hover { background: rgb(255 199 44 / 0.3); }
+    .placard li:first-child a { background: var(--sign); }
+    .placard .no {
+      grid-row: span 2;
+      font: 700 1.875rem/1 var(--font-display);
+      font-stretch: 75%;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+    .placard .name { font: 700 1.25rem/1.1 var(--font-display); font-stretch: 75%; letter-spacing: 0.05em; text-transform: uppercase; }
+    .placard .line { font: 500 0.875rem/1.25 var(--font-display); color: var(--placard-muted); }
+    .placard li:first-child .line { color: var(--placard-ink); }
+
+    @media (forced-colors: active) {
+      .placard { border: 1px solid CanvasText; }
+      .placard li:first-child a { background: Highlight; color: HighlightText; }
+    }
+  </style>
+</head>
+<body>
+  <header class="strip">
+    <div class="wrap">
+      <a class="brand" href="/Portfolio/"><span class="mark" aria-hidden="true">LJA</span>Lowell Jaystyn Ang</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="signboard">
+      <div class="wrap">
+        <h1>Wrong route</h1>
+        <p class="code"><b>404</b> · Page not found</p>
+      </div>
+    </div>
+    <div class="stripes" aria-hidden="true"></div>
+
+    <div class="wrap body">
+      <p class="lede">This page isn’t on the route. It may have moved, or the address has a typo. These stops are still running:</p>
+      <nav class="placard" aria-labelledby="stops-title">
+        <h2 id="stops-title">Stops on this site</h2>
+        <ul>
+          <li>
+            <a href="/Portfolio/">
+              <span class="no" aria-hidden="true">01</span>
+              <span class="name">Start</span>
+              <span class="line">Name, role and four projects</span>
+            </a>
+          </li>
+          <li>
+            <a href="/Portfolio/#projects">
+              <span class="no" aria-hidden="true">02</span>
+              <span class="name">Projects</span>
+              <span class="line">Screenshots, facts and links</span>
+            </a>
+          </li>
+          <li>
+            <a href="/Portfolio/#contact">
+              <span class="no" aria-hidden="true">03</span>
+              <span class="name">Contact</span>
+              <span class="line">Email, GitHub and résumé</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </main>
+</body>
+</html>
