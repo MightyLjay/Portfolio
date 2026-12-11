@@ -44,7 +44,7 @@ not been given yet.
 
 - Skimmed on desktop during screening; opened on phones from LinkedIn and email links (inferred).
 - Shared as a link and previewed by Open Graph and Twitter cards (brief).
-- Saved as a PDF résumé through the "Download résumé" control (brief): it gives the owner's own PDF résumé, and printing the page gives a two-page résumé.
+- Saved as a PDF résumé (brief): the résumé buttons preview the owner's own PDF résumé and download it, and printing the page gives a two-page résumé.
 - Projects are presented live by the owner, one project per screen (brief + inferred).
 
 ## Capabilities and Constraints

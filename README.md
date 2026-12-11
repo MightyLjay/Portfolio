@@ -17,14 +17,14 @@ The page is styled like the front of a Manila jeepney, the "Route board". Your n
 | `index.html` | The whole site | Yes |
 | `README.md` | This file: what was built and what is left | Yes |
 | `fonts/` | The self-hosted Cabin and Source Serif 4 files (variable woff2) and Alfa Slab One (woff2), each in Latin and Latin Extended, with their SIL Open Font License texts | Yes |
-| `images/` | Project screenshots (WebP), named after their project | Yes |
+| `images/` | Project screenshots (WebP), named after their project, and `resume-preview.webp`, the picture of your résumé's page shown in the preview | Yes |
 | `.gitignore` | Keeps this machine's Impeccable state out of the repo | Yes |
 | `DESIGN.md` | The design system: colours, type, layout, components and the rules behind them | Yes |
 | `PRODUCT.md` | The product brief: who the site is for and what it must do. Lines marked "(inferred)" are assumptions to confirm | Yes |
 | `.impeccable/config.json` | Design-checker settings, including four recorded exceptions (see "Known limitations") | Yes |
 | `.impeccable/design.json` | Machine-readable copy of `DESIGN.md`, generated from it | Yes |
 | `.impeccable/surfaces/index-html.md` | The design direction the page was built to | Yes |
-| `Lowell-Jaystyn-Ang-Resume.pdf` | Your résumé (made in Canva), given by every Download résumé button | Yes |
+| `Lowell-Jaystyn-Ang-Resume.pdf` | Your résumé (made in Canva), downloaded from the résumé preview | Yes |
 | `404.html` | The page GitHub Pages shows for an address under `/Portfolio/` that does not exist | Yes |
 | `sitemap.xml` | Lists the page for search engines; submit it in Google Search Console | Yes |
 | `og-image.png` | The 1200 × 630 link-preview picture for LinkedIn, Messenger, Slack and X | Yes |
@@ -51,7 +51,7 @@ The page is styled like the front of a Manila jeepney, the "Route board". Your n
 - **Light and dark themes.** The page follows the system setting, and the toggle choice is remembered with no flash on load.
 - **Scroll reveal.** It is subtle and only starts after the first scroll, so nothing is ever hidden at rest.
 - **Present mode.** The "Present projects" button, or a link ending in `#present`, turns each project into a full-screen slide. There is a title slide, one slide per project and a contact slide. Arrow keys move between slides and Esc closes. A Full screen button appears where the browser allows it.
-- **Download résumé.** The buttons give your own résumé PDF, `Lowell-Jaystyn-Ang-Resume.pdf` (see section 19). Printing the page (Ctrl+P) still gives a clean two-page résumé from a dedicated print stylesheet, with link URLs printed in full.
+- **Résumé preview.** The Résumé and View résumé buttons show your résumé's page on screen, with Download PDF for `Lowell-Jaystyn-Ang-Resume.pdf` (see sections 19 and 20). Printing the page (Ctrl+P) still gives a clean two-page résumé from a dedicated print stylesheet, with link URLs printed in full.
 - **Copy email.** The address copies with one click.
 - **Metadata.** Open Graph and Twitter tags give link previews, and JSON-LD structured data (Person and ProfilePage) lets search engines and hiring tools read the details correctly.
 
@@ -293,6 +293,15 @@ The page is no longer a paperback series. It is now styled like the front of a M
 - **A fix found on the way:** the top bar's link styles caught the new Résumé link, so on hover it went white on white. Those styles now skip buttons. The design checker reports 0 findings again.
 - **Checks passed:** each link downloads the PDF at 1440 and 375 px (also from the phone menu); axe-core 0 violations in light and dark; nothing scrolls sideways; the printed page is still 2 pages on A4 and Letter; no console errors.
 
+### 20. Résumé preview (11 December 2026)
+
+- **What changed.** The résumé buttons now show your résumé before anyone downloads it. The top bar's button is still "Résumé"; the buttons under your pitch and in Contact now read "View résumé", with a page icon. Each opens a full-screen preview of the PDF's page, with **Download PDF** (yellow, the main action there), **Zoom** and **Close** in the black bar.
+- **The preview is a picture of the PDF,** `images/resume-preview.webp` (1600 × 2264 px, 216 KB), made by rendering your PDF in Chrome and cropping it to the page. A picture shows the same on every phone; many phone browsers cannot show a PDF inside a page. It loads only when someone opens the preview, or points at a résumé button. On a desktop it fills the width up to a reading size and scrolls; Zoom doubles it, and clicking the page zooms where you click.
+- **It reuses the screenshot viewer from Present mode,** in a "document" setting: no Previous and Next, and the title reads "Résumé · One page". Present mode's screenshots work as before.
+- **Accessibility.** The buttons announce that they open a dialog; the preview's picture has a description of what the résumé contains; Esc closes it and puts focus back on the button you used (on a phone, on the Menu button, because the menu closes). Without JavaScript the buttons open the PDF itself, and Ctrl+click or a middle click opens the PDF in a new tab.
+- **A fix found on the way:** buttons could not be hidden with the `hidden` attribute (their display rule won), so a one-screenshot viewer would have shown Previous and Next. They hide properly now.
+- **Checks passed:** the preview opens from all three buttons at 1440, 1024 and 375 px (light and dark), Download PDF downloads the file, Zoom and Esc work, and axe-core reports 0 violations with it open. The rest still pass: 0 violations on the page, in Present and in the screenshot viewer; nothing scrolls sideways; print is 2 pages on A4 and Letter; the design checker reports 0 findings.
+
 ## To develop
 
 ### Before publishing (required)
@@ -344,8 +353,8 @@ To add a project, fill in a `<li class="project">` block in the Projects section
 
 - **Edit:** open `index.html` in any editor. A comment at the top explains the placeholder conventions.
 - **Preview:** open the file in a browser. Add `#present` to the address to start the presentation, or `#proof` for the proof.
-- **Download the résumé:** click "Download résumé" for your PDF, or print the page (Ctrl+P) and choose "Save as PDF" for the page's own two-page version.
-- **Update the résumé PDF:** replace `Lowell-Jaystyn-Ang-Resume.pdf` with the new file under the same name, and change "216 KB" in the three links if its size changes (a comment at the top of `index.html` says the same).
+- **Download the résumé:** click "View résumé", then "Download PDF" for your PDF; or print the page (Ctrl+P) and choose "Save as PDF" for the page's own two-page version.
+- **Update the résumé:** replace `Lowell-Jaystyn-Ang-Resume.pdf` with the new file under the same name, and make a new `images/resume-preview.webp` from it (its one page, 1600 px wide; if the page is not A4, change the width and height in the viewer script too). Change "216 KB" on the Download PDF button if the size changes. A comment at the top of `index.html` says the same.
 - **Change the design:** follow the rules in `DESIGN.md`:
   - yellow fills only the chosen stop and the main button
   - the painted slab face only for names and titles; Cabin for labels and controls, Source Serif 4 for reading
