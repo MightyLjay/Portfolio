@@ -4,6 +4,8 @@
   - Every placeholder you still need to replace is in [square brackets].
   - Links still to replace: YOUR-HANDLE (LinkedIn).
   - "LJA" is the initials mark (header mark, number plate, favicon).
+  - The Download résumé links give Lowell-Jaystyn-Ang-Resume.pdf. When your résumé
+    changes, replace that file under the same name and update its size in the links.
   - Projects are presented in "Present" mode straight from the Projects section,
     so you only edit each project once.
 -->
@@ -556,7 +558,7 @@
     .brand__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* the signboard carries the name */
 
     .site-nav ul { list-style: none; margin: 0; padding: 0; }
-    .site-nav a {
+    .site-nav a:not(.btn) {
       position: relative;
       display: flex;
       align-items: center;
@@ -568,7 +570,7 @@
       letter-spacing: 0.01em;
       white-space: nowrap;
     }
-    .site-nav a::after {
+    .site-nav a:not(.btn)::after {
       content: "";
       position: absolute;
       left: 0.75rem;
@@ -580,11 +582,11 @@
       transform-origin: left;
       transition: transform var(--dur) var(--ease-out);
     }
-    .site-nav a:hover { color: var(--on-series); }
-    .site-nav a:hover::after { transform: scaleX(1); }
-    .site-nav a[aria-current="true"] { color: var(--on-series); }
-    .site-nav a[aria-current="true"]::after { background: var(--sign); }
-    .site-nav a[aria-current="true"]::after { transform: scaleX(1); }
+    .site-nav a:not(.btn):hover { color: var(--on-series); }
+    .site-nav a:not(.btn):hover::after { transform: scaleX(1); }
+    .site-nav a:not(.btn)[aria-current="true"] { color: var(--on-series); }
+    .site-nav a:not(.btn)[aria-current="true"]::after { background: var(--sign); }
+    .site-nav a:not(.btn)[aria-current="true"]::after { transform: scaleX(1); }
 
     .masthead__tools { display: flex; align-items: center; gap: 0.5rem; }
 
@@ -633,8 +635,8 @@
         pointer-events: none;
       }
       .site-nav.is-open ul { display: grid; margin-bottom: 1rem; }
-      .site-nav.is-open a { min-height: 3rem; font-size: 1.0625rem; padding-inline: 0; }
-      .site-nav.is-open a::after { left: 0; right: auto; width: 1.75rem; bottom: 0.55rem; }
+      .site-nav.is-open a:not(.btn) { min-height: 3rem; font-size: 1.0625rem; padding-inline: 0; }
+      .site-nav.is-open a:not(.btn)::after { left: 0; right: auto; width: 1.75rem; bottom: 0.55rem; }
 
       /* Without JS the links simply wrap under the bar */
       .no-js .masthead__bar { flex-wrap: wrap; padding-block: 0.5rem; }
@@ -1847,7 +1849,7 @@
       .placard, .cab__tag, .plate, .project__card, .facts { border: 1px solid CanvasText; }
       .js .site-nav.is-open { border-bottom: 1px solid CanvasText; }
       .js .site-nav.is-open::after { display: none; }
-      .site-nav a[aria-current="true"] { text-decoration: underline; }
+      .site-nav a:not(.btn)[aria-current="true"] { text-decoration: underline; }
       .proof-guides__line, .proof-dim, .proof-dim::before, .proof-dim::after { background: CanvasText; }
       .proof-chip, .proof-box, .proof-sheet { border: 1px solid CanvasText; }
       .proof-pad { background: none; border-block: 1px dashed CanvasText; }
@@ -2012,10 +2014,10 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
         <div class="site-nav__actions">
-          <button type="button" class="btn btn--on-band btn--sm" data-action="print" data-requires-js>
+          <a class="btn btn--on-band btn--sm" href="Lowell-Jaystyn-Ang-Resume.pdf" download="Lowell-Jaystyn-Ang-Resume.pdf" type="application/pdf" data-resume>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg>
-            Résumé
-          </button>
+            <span>Résumé<span class="visually-hidden"> (PDF, 216 KB)</span></span>
+          </a>
           <button type="button" class="btn btn--on-band btn--sm proof-toggle" aria-pressed="false" title="Show this page as a printer's proof, measured in your browser" data-proof-toggle data-requires-js>
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v4" /><path d="M2 7h4" /><path d="M17 2v4" /><path d="M22 7h-4" /><path d="M7 22v-4" /><path d="M2 17h4" /><path d="M17 22v-4" /><path d="M22 17h-4" /><circle cx="12" cy="12" r="2.5" /></svg>
             Proof
@@ -2108,10 +2110,10 @@
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /><rect x="2" y="4" width="20" height="16" rx="2" /></svg>
               Email me
             </a>
-            <button type="button" class="btn btn--outline" data-action="print" data-requires-js>
+            <a class="btn btn--outline" href="Lowell-Jaystyn-Ang-Resume.pdf" download="Lowell-Jaystyn-Ang-Resume.pdf" type="application/pdf" data-resume>
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg>
-              Download résumé
-            </button>
+              <span>Download résumé<span class="visually-hidden"> (PDF, 216 KB)</span></span>
+            </a>
           </div>
           <p class="plate" aria-hidden="true"><span class="plate__code">LJA 2027</span><span class="plate__line">Graduating · Manila</span></p>
         </div>
@@ -2583,10 +2585,10 @@
             -->
           </ul>
           <div class="contact__actions">
-            <button type="button" class="btn btn--on-band" data-action="print" data-requires-js>
+            <a class="btn btn--on-band" href="Lowell-Jaystyn-Ang-Resume.pdf" download="Lowell-Jaystyn-Ang-Resume.pdf" type="application/pdf" data-resume>
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg>
-              Download résumé
-            </button>
+              <span>Download résumé<span class="visually-hidden"> (PDF, 216 KB)</span></span>
+            </a>
           </div>
         </div>
       </div>
@@ -2986,19 +2988,17 @@
     window.addEventListener('scroll', armReveal, { once: true, passive: true });
     window.addEventListener('beforeprint', revealAll);
 
-    /* ---------- Download résumé = print to PDF ---------- */
+    /* ---------- Résumé ---------- */
+    // The Download résumé links give the owner's PDF (Lowell-Jaystyn-Ang-Resume.pdf, made
+    // in Canva). Printing the page (Ctrl+P) still gives the two-page résumé laid out below.
     // Project links print their address without the scheme, like the hero links, so a
     // pair fits on one line and a relative link prints where it lives. A link can set a
     // shorter data-print-url of its own.
     forEach(document.querySelectorAll('.project__links a:not([data-print-url])'), function (a) {
       a.setAttribute('data-print-url', a.href.replace(/^https?:\/\//, '').replace(/\/$/, ''));
     });
-    forEach(document.querySelectorAll('[data-action="print"]'), function (btn) {
-      btn.addEventListener('click', function () {
-        setMenu(false);
-        revealAll();
-        window.print();
-      });
+    forEach(document.querySelectorAll('[data-resume]'), function (a) {
+      a.addEventListener('click', function () { setMenu(false); });
     });
 
     /* ---------- Copy email ---------- */

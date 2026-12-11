@@ -21,9 +21,10 @@ The page is styled like the front of a Manila jeepney, the "Route board". Your n
 | `.gitignore` | Keeps this machine's Impeccable state out of the repo | Yes |
 | `DESIGN.md` | The design system: colours, type, layout, components and the rules behind them | Yes |
 | `PRODUCT.md` | The product brief: who the site is for and what it must do. Lines marked "(inferred)" are assumptions to confirm | Yes |
-| `.impeccable/config.json` | Design-checker settings, including three recorded exceptions (see "Known limitations") | Yes |
+| `.impeccable/config.json` | Design-checker settings, including four recorded exceptions (see "Known limitations") | Yes |
 | `.impeccable/design.json` | Machine-readable copy of `DESIGN.md`, generated from it | Yes |
 | `.impeccable/surfaces/index-html.md` | The design direction the page was built to | Yes |
+| `Lowell-Jaystyn-Ang-Resume.pdf` | Your résumé (made in Canva), given by every Download résumé button | Yes |
 | `404.html` | The page GitHub Pages shows for an address under `/Portfolio/` that does not exist | Yes |
 | `sitemap.xml` | Lists the page for search engines; submit it in Google Search Console | Yes |
 | `og-image.png` | The 1200 × 630 link-preview picture for LinkedIn, Messenger, Slack and X | Yes |
@@ -50,7 +51,7 @@ The page is styled like the front of a Manila jeepney, the "Route board". Your n
 - **Light and dark themes.** The page follows the system setting, and the toggle choice is remembered with no flash on load.
 - **Scroll reveal.** It is subtle and only starts after the first scroll, so nothing is ever hidden at rest.
 - **Present mode.** The "Present projects" button, or a link ending in `#present`, turns each project into a full-screen slide. There is a title slide, one slide per project and a contact slide. Arrow keys move between slides and Esc closes. A Full screen button appears where the browser allows it.
-- **Download résumé.** This is the browser's print dialog with a dedicated print stylesheet, which gives a clean two-page résumé with link URLs printed in full.
+- **Download résumé.** The buttons give your own résumé PDF, `Lowell-Jaystyn-Ang-Resume.pdf` (see section 19). Printing the page (Ctrl+P) still gives a clean two-page résumé from a dedicated print stylesheet, with link URLs printed in full.
 - **Copy email.** The address copies with one click.
 - **Metadata.** Open Graph and Twitter tags give link previews, and JSON-LD structured data (Person and ProfilePage) lets search engines and hiring tools read the details correctly.
 
@@ -281,6 +282,17 @@ The page is no longer a paperback series. It is now styled like the front of a M
 
 ---
 
+### 19. Your résumé PDF on the site (11 December 2026)
+
+- **What changed.** Your new résumé, `Resume.pdf` from 11 December, is now on the site as `Lowell-Jaystyn-Ang-Resume.pdf` (216 KB, one A4 page). The three Download résumé controls (the top bar's Résumé, the button under your pitch and the one in Contact) are now links that download it. They no longer open the print dialog, and they work without JavaScript.
+- **Accessibility.** Each link tells screen readers it is a PDF of 216 KB. On the phone menu the link closes the menu, as the old button did.
+- **The page's own résumé stays.** Printing the page still gives the two-page résumé on A4 and Letter.
+- **The page text already matched the new résumé:** the summary, HITTRACK's six points, the four certifications, the skills, the four courses and your degree. Nothing else on the page changed.
+- **Public now:** the PDF carries your photo, phone number and street address. Anyone who downloads it can see them. The page itself still shows neither the phone nor the address.
+- **To fix in Canva, then replace the file:** the degree line says "Bacherlor" (should be "Bachelor"), and the PDF's title is Canva's template name, "White and Dark Grey Minimalistic Profesional Cv Resume", which some browsers show as the tab title when the PDF opens. Rename the design in Canva before downloading it again.
+- **A fix found on the way:** the top bar's link styles caught the new Résumé link, so on hover it went white on white. Those styles now skip buttons. The design checker reports 0 findings again.
+- **Checks passed:** each link downloads the PDF at 1440 and 375 px (also from the phone menu); axe-core 0 violations in light and dark; nothing scrolls sideways; the printed page is still 2 pages on A4 and Letter; no console errors.
+
 ## To develop
 
 ### Before publishing (required)
@@ -332,7 +344,8 @@ To add a project, fill in a `<li class="project">` block in the Projects section
 
 - **Edit:** open `index.html` in any editor. A comment at the top explains the placeholder conventions.
 - **Preview:** open the file in a browser. Add `#present` to the address to start the presentation, or `#proof` for the proof.
-- **Download the résumé:** click "Download résumé" and choose "Save as PDF" in the print dialog.
+- **Download the résumé:** click "Download résumé" for your PDF, or print the page (Ctrl+P) and choose "Save as PDF" for the page's own two-page version.
+- **Update the résumé PDF:** replace `Lowell-Jaystyn-Ang-Resume.pdf` with the new file under the same name, and change "216 KB" in the three links if its size changes (a comment at the top of `index.html` says the same).
 - **Change the design:** follow the rules in `DESIGN.md`:
   - yellow fills only the chosen stop and the main button
   - the painted slab face only for names and titles; Cabin for labels and controls, Source Serif 4 for reading
