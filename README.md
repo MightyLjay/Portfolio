@@ -255,7 +255,7 @@ Present mode now shows each project's screenshots, and any of them opens full si
 - **Viewer.** Selecting a screenshot opens it as large as the screen allows, with its description underneath. Zoom, or a click on the image, doubles its size on the point you clicked. You can then drag it with a mouse, or scroll or swipe. Previous, Next and the ← → keys move through that project's screenshots, and Esc goes back to the slide.
 - **Built from the page.** The slides copy the screenshots and their alt text from each project's plates, so a new project with plates gets this automatically.
 - **Checks passed:** axe-core 0 violations on the slides, in the viewer and while zoomed (light and dark, 375, 1366 and 1898 px), plus the usual 320–1440 px page checks with Proof off and on. Nothing scrolls sideways, there are no console errors, and the résumé still prints on 2 pages on A4 and Letter.
-- **Still says it:** the Projects section intro on the page keeps "Four projects, strongest first."
+- **Still says it:** the Projects section intro on the page kept "Four projects, strongest first." until section 21 removed it.
 
 ### 18. Redesign: the Route board (11 December 2026)
 
@@ -302,6 +302,14 @@ The page is no longer a paperback series. It is now styled like the front of a M
 - **A fix found on the way:** buttons could not be hidden with the `hidden` attribute (their display rule won), so a one-screenshot viewer would have shown Previous and Next. They hide properly now.
 - **Checks passed:** the preview opens from all three buttons at 1440, 1024 and 375 px (light and dark), Download PDF downloads the file, Zoom and Esc work, and axe-core reports 0 violations with it open. The rest still pass: 0 violations on the page, in Present and in the screenshot viewer; nothing scrolls sideways; print is 2 pages on A4 and Letter; the design checker reports 0 findings.
 
+### 21. No date placeholders, no ranking (12 December 2026)
+
+- **HITTRACK in Experience** no longer shows `[Mon YYYY] – [Mon YYYY]`. Its left column now reads "Capstone project", like the labels in Education, so the row keeps its shape. Your résumé gives no dates for it either. If you want dates later, put them back in that column.
+- **Projects intro** now reads "Four projects. I designed, built and tested the first three on my own, and HITTRACK with a capstone team." It no longer says "strongest first". The comment above project 1 no longer calls it "your strongest", and `PRODUCT.md` no longer asks for that order.
+- **Why FrictionLens has a recorded demo, not a live one.** A live FrictionLens needs a server that runs a real browser for each persona, with about 2 GB of memory, plus a database. No free host offers that without a card. Its `DEPLOY.md` has a one-container live demo ready for a Hugging Face Docker Space, but since late 2026 Docker Spaces need Hugging Face's paid PRO plan. Any Docker host with about 2 GB of memory can run the same image. Until then, the "Recorded demo" link opens a saved copy of one real test on GitHub Pages: all 18 runs with their replays and the full report.
+- **Why HITTRACK has no links.** HITTRACK is the gym's real system: its web app is on Vercel for Wild Bout Boxing Gym, behind a login, with real members' data. Visitors could not sign in, and they should not see that data. Its code is in a groupmate's repositories, which are not public. A public demo would need a separate copy running on made-up data (as the screenshots do), and your team's agreement to publish it.
+- **Checks passed:** axe-core 0 violations in light and dark; nothing scrolls sideways; the résumé prints on 2 pages on A4 and Letter.
+
 ## To develop
 
 ### Before publishing (required)
@@ -311,7 +319,6 @@ The page is no longer a paperback series. It is now styled like the front of a M
    grep -nE '\[([A-Z]|e\.g\.|front-end|open to)|YOUR-HANDLE' index.html
    ```
    - **LinkedIn:** replace `YOUR-HANDLE` in the hero, the Contact section and the JSON-LD `sameAs`. If you have no LinkedIn, remove those three links instead.
-   - **HITTRACK's dates:** `[Mon YYYY] – [Mon YYYY]` in Experience.
    - **Contact line:** what you are open to (internship, junior role, remote or on-site) and how fast you reply.
    - **Optional:** a portrait (commented out in About) and your phone number (commented out in Contact).
    - When you publish, update `dateModified` in the JSON-LD and "Last updated" in the footer.
@@ -324,7 +331,7 @@ The page is no longer a paperback series. It is now styled like the front of a M
 
 ### Next: a fifth project, or a stronger third
 
-Docket is project No. 1, Project Barangay No. 2, FrictionLens No. 3 and HITTRACK No. 4. FrictionLens links to a recorded demo; if it is ever hosted live, swap that link for "Live demo". Other ideas (projects are ordered strongest first, so reorder if a new one is stronger):
+Docket is project No. 1, Project Barangay No. 2, FrictionLens No. 3 and HITTRACK No. 4. FrictionLens links to a recorded demo; if it is ever hosted live, swap that link for "Live demo" (section 21 says why it is not live). The page does not rank the projects; put first the one you most want a visitor to see, since the windshield opens on it. Other ideas:
 - **Accessible colour-palette builder** that only produces colours passing WCAG contrast. It is small and pairs naturally with Proof mode.
 - **Dashboard on a public data source** (transit, weather or open government data) with fast tables and charts.
 

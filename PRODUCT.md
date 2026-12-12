@@ -49,8 +49,8 @@ not been given yet.
 
 ## Capabilities and Constraints
 
-- Section order is fixed: hero (name, role, pitch, primary CTA) → about → experience → projects,
-  strongest first → skills → education → contact. A sticky nav highlights the current section
+- Section order is fixed: hero (name, role, pitch, primary CTA) → about → experience → projects
+  → skills → education → contact. A sticky nav highlights the current section
   (brief).
 - Light and dark modes, following `prefers-color-scheme` with a manual toggle (brief).
 - Motion is a subtle scroll reveal only. Nothing may delay reading, and `prefers-reduced-motion`
